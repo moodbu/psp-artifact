@@ -1,0 +1,94 @@
+\section{Supporting Results}
+\label{app:support}
+\subsection{Optical-flow detector robustness}
+\label{app:flow}
+The result does not rest on the Gaussian noise or on the exact settings. We reran the detector with heavy-tailed flow noise (Student-$t$, three degrees of freedom) and with correlated noise (a first-order autoregressive process, correlation 0.8), both at the same \FlowSigma\,m/s per-axis spread. Heavy tails changed little (\FlowRobTDet\% of constant and \FlowRobTRampDet\% of ramped spoofs flagged at a \FlowRobTFa\% false alarm). Correlated noise is the harder case: it produces longer excursions, so the calibrated threshold rises to \FlowRobArThr\,m/s and detection falls to \FlowRobArDet\% and \FlowRobArRampDet\% at a \FlowRobArFa\% false alarm, still high. Over the \FlowSetCells{} combinations of averaging window (\FlowSetWinLo{} to \FlowSetWinHi\,s) and persistence (\FlowSetPerLo{} to \FlowSetPerHi\,s), the constant-rate spoof was flagged in \FlowSetConstMin\% of flights in every case, at false-alarm rates of \FlowSetFaLo{} to \FlowSetFaHi\%, so the detector is not tuned to one setting. Across the three spoof rates of Section~\ref{sec:sensitivity}, it flagged \FlowRQuarterDet\% of the 0.25\,m/s spoof (\FlowRQuarterN{} flights, median latency \FlowRQuarterLat\,s), \FlowConstDet\% of the 0.5\,m/s spoof and \FlowROneDet\% of the 1\,m/s spoof (latency \FlowROneLat\,s): detection extends down to the slowest rate we fly, with longer latency as the rate falls.
+
+\subsection{Correction from the optical-flow estimate}
+\label{app:flowcorr}
+We fed the flow residual of Section~\ref{sec:flow} into the in-place correction of Section~\ref{sec:defence}, in replay, at \FlowSigma\,m/s flow noise. When the flow detector has fired before the loss, the velocity offset is the mean residual over the detector's \FlowWin\,s window ending at the loss, and the position offset is the residual integrated from the start of the detector's last sustained run, less its window, to the loss. Both are subtracted from EKF2's state at the loss, and the inertial bias comes from a context window that ends before that start. No step is assumed, and no setting was added or tuned: the window, persistence and threshold are the detector's, calibrated on held-out overt flights. Dead reckoning's median horizon rose from \FcThreeBase{} to \FcThreeCorr\,s after a 3\,s spoof, \FcSixBase{} to \FcSixCorr\,s after 6\,s (paired gain \FcSixGain\,s, CI \FcSixGainLo{} to \FcSixGainHi), \FcNineBase{} to \FcNineCorr\,s after 9\,s, and \FcRampBase{} to \FcRampCorr\,s after the ramped-rate spoof (gain \FcRampGain\,s, CI \FcRampGainLo{} to \FcRampGainHi). The share of flights within 5\,m for 5\,s rose from \FcSixUseBase\% to \FcSixUseCorr\% and from \FcRampUseBase\% to \FcRampUseCorr\%. The median position error at the loss fell from \FcSixPosBefore{} to \FcSixPosAfter\,m. On \FcOvertN{} overt flights it fired on \FcOvertFired\%, the median stayed at \FcOvertCorr\,s and the share within 5\,m for 5\,s went from \FcOvertUseBase\% to \FcOvertUseCorr\%. The corrected horizons stay below the overt \FcOvertBase\,s: a velocity error of about \FcSixVelAfter\,m/s remains at the loss, from flow noise and scale error. For the constant-rate spoof the step-based estimate did better (\DefSixDrOacFive\,s), since it fits a noise-free step; the flow estimate is the one that carries over to the ramp. This is replay on simulated flow, not a closed-loop test.
+
+\subsection{In-EKF2 implementation of the correction}
+\label{app:inekf}
+This is the in-EKF2 version of the correction of Section~\ref{sec:defence}. EKF2 keeps a buffer of 220 samples of GNSS velocity and of its output-predictor acceleration, the bias-corrected, gravity-compensated IMU acceleration in the earth frame. This signal is not pulled toward GNSS by the fusion, but its bias and attitude estimates are learned with GNSS. When GNSS has been absent for 0.3\,s it runs the change-point fit once and, if the step exceeds the threshold, resets its horizontal position and velocity states by the estimated offset. The buffer is filled on EKF2 update ticks, which in our flights came every 104\,ms rather than the nominal 100\,ms. The windows are therefore about 4\% longer than in the replay (22.9\,s of history, a 15.6\,s search and $\pm$1.04\,s around each candidate), and the residual, which assumes 100\,ms, keeps about 4\% of any true velocity change. Calibration and test flights share this behaviour, so the reported rates are as flown, but it may add to the false alarms. Unlike the replayed version, it does not re-estimate the accelerometer bias from a pre-onset window, because EKF2 keeps its own bias state. PX4's failsafe then flies on the corrected estimate.
+
+\subsection{Detector calibration}
+\label{app:roc}
+The \ClOvertFired\% false-alarm rate of Section~\ref{sec:defence} is a property of the chosen threshold, not of the detector. The statistic itself separates the two cases well: over the logged values on \RocTestN{} held-out overt flights and \RocSpoofN{} 6\,s-spoof flights, the area under its ROC curve is \RocAuc{} (CI \RocAucLo{} to \RocAucHi). The high closed-loop rate came instead from fixing the threshold on too few flights: the 95th percentile of \ClCalN{} calibration flights is a noisy estimate. Setting the threshold on \RocCalN{} held-out overt flights and evaluating it on \RocTestN{} disjoint overt flights, it fires on \RocTestFaFive\% of them while still flagging \RocDetSixFive\% of 6\,s spoofs. The operating curve itself shows the ceiling: at the threshold that gives exactly 5\% false alarms on the test overt flights, detection is \RocOpDetSix\% of 6\,s spoofs, \RocOpDetThree\% of 3\,s spoofs and \RocOpDetNine\% of 9\,s spoofs. A deployment would calibrate on a larger set still, and could choose its operating point on this curve. The onset test of Section~\ref{sec:rollback}, which uses mid-mission clean data, remains miscalibrated for the moment of loss. This calibration uses overt losses, the same event the detector runs at.
+
+\subsection{Locating the onset}
+\label{app:onset}
+Our change-point test fits an offset, a slope and a step to the GNSS-minus-inertial velocity residual over $\pm 1$\,s around each candidate time in the 15\,s before the loss. Its threshold, \OnsetThr\,m/s, is the 95th percentile of the statistic on \OnsetCalN{} clean flights. It flagged \OnsetFlagged\% of spoofed flights, and in \OnsetHit\% of all spoofed flights it located the onset within 1\,s (\OnsetHitThree, \OnsetHitSix{} and \OnsetHitNine\% for 3, 6 and 9\,s), with a median error of \OnsetErrMed\,s when it fired. It also fired on \OnsetFalse\% of overt flights, against the 5\% its calibration targets, so the threshold does not transfer from mid-mission clean data to the moment of loss. A false rollback is not free: on overt flights, restarting at the located onset cut dead reckoning from \EThreeZeroBZeroDr{} to \EThreeZeroBOnsetDr\,s. Restarting 1\,s before the located onset gave dead reckoning \EThreeSixBOnsetDr\,s at $t_\text{pre} = 6$\,s, about the same as the oracle: locating the onset accurately does not help when the oracle itself is no better than not rolling back. The test runs once, at the loss. It assumes a velocity step at onset and was not evaluated on other spoof profiles.
+
+\subsection{Confirmation of the correction on fresh seeds}
+\label{app:fresh}
+The design of the correction was developed on replays of seeds 2000 to 2099, and the closed-loop baselines of Section~\ref{sec:defence} come from an earlier batch. We therefore flew a confirmation on seeds never used before, 2200 to 2319 with an overt loss and 2200 to 2259 with a 6\,s spoof, with both arms in the same batch and binary. In the ``off'' arm the correction runs with an unreachable threshold, so it logs its statistic but never resets the state. After a 6\,s spoof the correction fired on \FrSixFiredK{} of \FrSixN{} flights and the share that left the corridor within 5\,s fell from \FrSixFailOff\% to \FrSixFailOn\% (difference \FrSixFailDiff{} points, CI \FrSixFailDiffLo{} to \FrSixFailDiffHi). EKF2's median horizon rose from \FrSixHOff{} to \FrSixHOn\,s (seed-matched gain \FrSixDh\,s, CI \FrSixDhLo{} to \FrSixDhHi). On \FrOvertN{} overt seeds (one flight failed to start) it fired on \FrOvertFiredK{} (\FrOvertFired\%, Clopper--Pearson CI \FrOvertFiredLo{} to \FrOvertFiredHi\%). Of those, \FrOvertFailOnFired\% left the corridor within 5\,s against \FrOvertFailOffFired\% of their twins, so each false alarm is costly. Averaged over all overt flights this is an expected cost of about \FrCostPts{} points, too small to resolve here: the measured overall difference was \FrOvertFailDiff{} points (CI \FrOvertFailDiffLo{} to \FrOvertFailDiffHi). Using the expected cost, the correction pays off when more than about \FrBreakEven\% of GNSS losses follow an undetected 6\,s spoof. Using the measured overall difference instead, the break-even share is 0 with a 95\% bootstrap interval up to \FrBreakEvenDirectHi\%, so the data are consistent with a break-even anywhere from 0 to about \FrBreakEvenDirectHi\%.
+
+\subsection{Corridor sensitivity}
+\label{app:corridor}
+Table~\ref{tab:corridor} gives the corridor comparison of Section~\ref{sec:sensitivity}.
+
+\begin{table}[t]
+\caption{Median safe horizon (s) after an overt loss and after a 6\,s, 0.5\,m/s spoof, and the seed-matched median loss with its 95\% bootstrap CI, for three corridor widths. \ESixN{} seeds.}
+\label{tab:corridor}
+\small
+\begin{tabular}{llccc}
+\toprule
+ & & 2\,m & 5\,m & 10\,m \\
+\midrule
+EKF2 & overt / spoofed & \ESixEkfTwoBase{} / \ESixEkfTwoSpoof & \ESixEkfFiveBase{} / \ESixEkfFiveSpoof & \ESixEkfTenBase{} / \ESixEkfTenSpoof \\
+ & loss & \ESixEkfTwoLoss{} (\ESixEkfTwoLossLo--\ESixEkfTwoLossHi) & \ESixEkfFiveLoss{} (\ESixEkfFiveLossLo--\ESixEkfFiveLossHi) & \ESixEkfTenLoss{} (\ESixEkfTenLossLo--\ESixEkfTenLossHi) \\
+DR & overt / spoofed & \ESixDrTwoBase{} / \ESixDrTwoSpoof & \ESixDrFiveBase{} / \ESixDrFiveSpoof & \ESixDrTenBase{} / \ESixDrTenSpoof \\
+ & loss & \ESixDrTwoLoss{} (\ESixDrTwoLossLo--\ESixDrTwoLossHi) & \ESixDrFiveLoss{} (\ESixDrFiveLossLo--\ESixDrFiveLossHi) & \ESixDrTenLoss{} (\ESixDrTenLossLo--\ESixDrTenLossHi) \\
+Physics & overt / spoofed & \ESixPhyTwoBase{} / \ESixPhyTwoSpoof & \ESixPhyFiveBase{} / \ESixPhyFiveSpoof & \ESixPhyTenBase{} / \ESixPhyTenSpoof \\
+ & loss & \ESixPhyTwoLoss{} (\ESixPhyTwoLossLo--\ESixPhyTwoLossHi) & \ESixPhyFiveLoss{} (\ESixPhyFiveLossLo--\ESixPhyFiveLossHi) & \ESixPhyTenLoss{} (\ESixPhyTenLossLo--\ESixPhyTenLossHi) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Second airframe}
+\label{app:airframe}
+To check that the effect is not particular to the default SIH quadrotor, we repeated the core measurement on a different vehicle: 2\,kg instead of 1\,kg, larger arms and inertia, double the drag coefficient (so a similar drag per unit mass, since SIH's drag acceleration scales as the coefficient divided by the mass), and higher per-motor thrust (thrust-to-weight 2.4 against 2.0 on the default quad). The drag law stays linear, as in our model, so this varies the vehicle's parameters rather than the form of its aerodynamics. We identified the physics model afresh on the \VtwoFitN{} overt flights' pre-loss segments (\VtwoCT{} and \VtwoCD{} for the thrust and drag coefficients, against \PhyCT{} and \PhyCD{} on the default quad). On \VtwoOvertN{} overt and \VtwoSixN{} spoofed flights (seeds 3000 onward), an overt loss left EKF2 a median \VtwoOvertEkf\,s of horizon, and a 6\,s spoof cut it to \VtwoSixEkf\,s. Matched by seed, the loss was \VtwoMatchEkf\,s (CI \VtwoMatchEkfLo{} to \VtwoMatchEkfHi), close to the \MatchSixEkfDiff\,s on the default quad, with the same \VtwoSixErrLoss\,m error at the loss, which the geometry of the spoof fixes regardless of the vehicle. Dead reckoning lost \VtwoMatchDr\,s (CI \VtwoMatchDrLo{} to \VtwoMatchDrHi). The physics model, re-identified for this vehicle, still lost horizon (\VtwoOvertPhy\,s overt to \VtwoSixPhy\,s after the spoof), so the recovery results are not specific to the default vehicle's mass and thrust. The result does not, however, test a different \emph{form} of drag: both the simulator and our model use linear drag throughout. The dose-response matched the default quad: EKF2's median horizon fell \VtwoOvertEkf, \VtwoThreeEkf, \VtwoSixEkf{} and \VtwoNineEkf\,s for spoofs of 0, 3, 6 and 9\,s.
+
+\subsection{Model capacity}
+\label{app:capacity}
+The world models of Section~\ref{sec:estimators} are small recurrent ensembles, so their flat result could be an artefact of size rather than a property of the task. We retrained them larger on the same \NClean{} clean flights, for 700 iterations (more than the 500 the paper's models use, so the larger models are, if anything, favoured), keeping the training objective, warm-up and five-member ensemble unchanged: a wider version with 256 hidden units (\GenBigParamsK\,k parameters per member, \GenBigX$\times$ the paper's \GenPaperParamsK\,k) and a two-layer version with 160 units (\GenDeepParamsK\,k, \GenDeepX$\times$). Table~\ref{tab:capacity} scores every size in the E1 and E4 harness. With a healthy IMU (E1), no world model reaches dead reckoning's \GenDrEOne\,s at any size: the small, \GenBigX$\times$ and \GenDeepX$\times$ hybrid models give \GenHybEOne, \GenBigHybEOne{} and \GenDeepHybEOne\,s, and the no-accelerometer models \GenNoaccEOne, \GenBigNoaccEOne{} and \GenDeepNoaccEOne\,s. Under accelerometer injection (E4), the no-accelerometer model's advantage over physics (\GenPhyEFour\,s) is already present at the small size and does not grow with capacity: \GenNoaccEFour, \GenBigNoaccEFour{} and \GenDeepNoaccEFour\,s. Neither more width nor a second layer changed the ranking.
+
+One objection is that dead reckoning's edge comes from the explicit accelerometer-bias estimate it removes (Section~\ref{sec:e1}), which the world models see only implicitly through their warm-up. We therefore trained the hybrid model with that same context-window bias estimate as an extra input. It reached \GenBiasHybEOne\,s on E1, still short of dead reckoning's \GenDrEOne\,s, so the gap is not explained by withholding the bias estimate. The result that a learned world model does not beat dead reckoning with a healthy IMU, and helps only when the accelerometer is attacked, is therefore not an artefact of the models' size or of a handicapped baseline, within this simulator.
+
+\begin{table}[t]
+\caption{Model capacity. Median safe horizon (s) on the same test flights for recovery models of increasing size. E1: overt loss, healthy IMU. E4: 1.5\,m/s$^2$ accelerometer injection. Size is parameters per ensemble member relative to the paper's \GenPaperParamsK\,k.}
+\label{tab:capacity}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Estimator & Size & E1 (s) & E4 (s) \\
+\midrule
+IMU dead reckoning & --- & \GenDrEOne & \GenDrEFour \\
+Identified physics + DO & --- & \GenPhyEOne & \GenPhyEFour \\
+Hybrid world model & 1$\times$ & \GenHybEOne & \GenHybEFour \\
+\quad wider, 256 units & \GenBigX$\times$ & \GenBigHybEOne & \GenBigHybEFour \\
+\quad two-layer, 160 units & \GenDeepX$\times$ & \GenDeepHybEOne & \GenDeepHybEFour \\
+\quad + explicit bias input & 1$\times$ & \GenBiasHybEOne & \GenBiasHybEFour \\
+World model, no accel. & 1$\times$ & \GenNoaccEOne & \GenNoaccEFour \\
+\quad wider, 256 units & \GenBigX$\times$ & \GenBigNoaccEOne & \GenBigNoaccEFour \\
+\quad two-layer, 160 units & \GenDeepX$\times$ & \GenDeepNoaccEOne & \GenDeepNoaccEFour \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Can a model tell when to stop trusting it?}
+\label{sec:e2}
+PX4 nominally trusts dead reckoning for 5\,s, and in our overt-loss test flights EKF2 stays within 5\,m for those 5\,s in \ETwopxfiveEkfCov\% of flights. A fixed horizon calibrated on \NCal{} separate flights to 90\% coverage is \ETwofixedEkfH\,s for EKF2 and \ETwofixedDrH\,s for dead reckoning, with test coverage of \ETwofixedEkfCov\% and \ETwofixedDrCov\%. A per-flight horizon from the hybrid ensemble's spread, scaled by split conformal prediction~\cite{angelopoulos2023}, reached \ETwoadaptiveHybCov\% coverage but allowed only \ETwoadaptiveHybUse\,s on average, against \ETwofixedHybH\,s for a fixed horizon on the same model, and its predicted horizons barely tracked the true ones (Spearman \ETwoadaptiveHybRho). The ensemble members share the warm-up history and the bias information, so they drift together. None of these horizons accounts for a poisoned start: after a 6\,s spoof, PX4's 5\,s window was too long in \EThreeSixEkfFailNoaid\% of flights.
+
+\subsection{GNSS loss with accelerometer injection}
+\label{sec:e4}
+When the accelerometer is also attacked from the moment of loss (Figure~\ref{fig:survival}b), the estimators that integrate it collapse: EKF2 to \EFourEkfMed\,s, dead reckoning to \EFourDrMed\,s and the hybrid model to \EFourHybMed\,s. The physics model, which uses motor commands and EKF2's attitude, reaches \EFourPhyMed\,s, and the world model that does not read the accelerometer \EFourNoaccMed\,s. Its paired advantage over physics is \EFourNoaccvsPhyDiff\,s (CI \EFourNoaccvsPhyLo{} to \EFourNoaccvsPhyHi, $p = \EFourNoaccvsPhyP$), and it is longer on \EFourNoaccvsPhyBetter\% of the \EFourN{} flights. Both still use EKF2's attitude, which EKF2 fuses from the gyroscope and the attacked accelerometer, so they are not fully independent of the attack.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig5_survival.png}
+\Description{Two survival plots of the share of flights still within 5 m against time since GNSS loss. With a healthy IMU the estimators overlap and physics is lowest. With accelerometer injection, the world model without the accelerometer stays within 5 m far longer than the others.}
+\caption{Fraction of flights still within 5\,m after GNSS loss. (a) Overt loss with a healthy IMU, \NTest{} test flights. (b) GNSS loss with a 1.5\,m/s$^2$ accelerometer injection, \EFourN{} flights. Dotted line: PX4's 5\,s window.}
+\label{fig:survival}
+\end{figure*}

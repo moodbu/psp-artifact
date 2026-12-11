@@ -1,0 +1,133 @@
+{
+  "sigma": 0.2,
+  "win_s": 2.0,
+  "persist_s": 2.0,
+  "noise_model": {
+    "gaussian": {
+      "threshold": 0.17248361742922924,
+      "overt_fa": 0.04,
+      "constant": {
+        "n": 100,
+        "detected": 1.0,
+        "latency_median": 2.7
+      },
+      "ramped": {
+        "n": 100,
+        "detected": 1.0,
+        "latency_median": 3.9000000000000004
+      }
+    },
+    "studentt": {
+      "threshold": 0.18220485568063313,
+      "overt_fa": 0.04,
+      "constant": {
+        "n": 100,
+        "detected": 1.0,
+        "latency_median": 2.7
+      },
+      "ramped": {
+        "n": 100,
+        "detected": 1.0,
+        "latency_median": 3.9000000000000004
+      }
+    },
+    "ar1": {
+      "threshold": 0.3206686960666295,
+      "overt_fa": 0.04,
+      "constant": {
+        "n": 100,
+        "detected": 0.96,
+        "latency_median": 3.25
+      },
+      "ramped": {
+        "n": 100,
+        "detected": 0.94,
+        "latency_median": 4.65
+      }
+    }
+  },
+  "rate_capability": {
+    "threshold": 0.17248361742922924,
+    "floor_note": "offset must stay above threshold for persist window",
+    "0.25": {
+      "n": 40,
+      "detected": 0.95,
+      "latency_median": 3.4000000000000004
+    },
+    "0.50": {
+      "n": 100,
+      "detected": 1.0,
+      "latency_median": 2.7
+    },
+    "1.00": {
+      "n": 40,
+      "detected": 1.0,
+      "latency_median": 2.3000000000000003
+    }
+  },
+  "setting_sensitivity": {
+    "w10_p10": {
+      "win_s": 1.0,
+      "persist_s": 1.0,
+      "threshold": 0.22801995876313166,
+      "overt_fa": 0.07,
+      "const_detect": 1.0
+    },
+    "w10_p20": {
+      "win_s": 1.0,
+      "persist_s": 2.0,
+      "threshold": 0.17233775160098927,
+      "overt_fa": 0.03,
+      "const_detect": 1.0
+    },
+    "w10_p30": {
+      "win_s": 1.0,
+      "persist_s": 3.0,
+      "threshold": 0.14432931076681968,
+      "overt_fa": 0.01,
+      "const_detect": 1.0
+    },
+    "w20_p10": {
+      "win_s": 2.0,
+      "persist_s": 1.0,
+      "threshold": 0.1978409916261967,
+      "overt_fa": 0.06,
+      "const_detect": 1.0
+    },
+    "w20_p20": {
+      "win_s": 2.0,
+      "persist_s": 2.0,
+      "threshold": 0.17248361742922924,
+      "overt_fa": 0.04,
+      "const_detect": 1.0
+    },
+    "w20_p30": {
+      "win_s": 2.0,
+      "persist_s": 3.0,
+      "threshold": 0.13827132693327798,
+      "overt_fa": 0.04,
+      "const_detect": 1.0
+    },
+    "w30_p10": {
+      "win_s": 3.0,
+      "persist_s": 1.0,
+      "threshold": 0.1834132509375513,
+      "overt_fa": 0.07,
+      "const_detect": 1.0
+    },
+    "w30_p20": {
+      "win_s": 3.0,
+      "persist_s": 2.0,
+      "threshold": 0.15880199357009714,
+      "overt_fa": 0.05,
+      "const_detect": 1.0
+    },
+    "w30_p30": {
+      "win_s": 3.0,
+      "persist_s": 3.0,
+      "threshold": 0.14396412717640994,
+      "overt_fa": 0.05,
+      "const_detect": 1.0
+    }
+  }
+}

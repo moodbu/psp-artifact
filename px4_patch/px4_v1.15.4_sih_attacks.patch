@@ -1,0 +1,453 @@
+diff --git a/src/lib/version/px_update_git_header.py b/src/lib/version/px_update_git_header.py
+index 3a4fdff..c389c00 100755
+--- a/src/lib/version/px_update_git_header.py
++++ b/src/lib/version/px_update_git_header.py
+@@ -132,7 +132,7 @@ if (os.path.exists('src/modules/mavlink/mavlink/.git')):
+ 
+ 
+ # NuttX
+-if (os.path.exists('platforms/nuttx/NuttX/nuttx/.git')):
++if False:
+     nuttx_git_tags = subprocess.check_output('git -c versionsort.suffix=- tag --sort=v:refname'.split(),
+                                   cwd='platforms/nuttx/NuttX/nuttx', stderr=subprocess.STDOUT).decode('utf-8').strip()
+     nuttx_git_tag = re.findall(r'nuttx-[0-9]+\.[0-9]+\.[0-9]+', nuttx_git_tags)[-1].replace("nuttx-", "v")
+diff --git a/src/modules/ekf2/EKF/ekf.h b/src/modules/ekf2/EKF/ekf.h
+index b0ca385..2884077 100644
+--- a/src/modules/ekf2/EKF/ekf.h
++++ b/src/modules/ekf2/EKF/ekf.h
+@@ -511,6 +511,13 @@ public:
+ 
+ 	friend class AuxGlobalPosition;
+ 
++	// research: subtract an estimated GNSS spoof offset from the horizontal position and velocity states
++	void applyHorizontalOffsetCorrection(const Vector2f &dpos, const Vector2f &dvel)
++	{
++		resetHorizontalPositionTo(Vector2f(_state.pos.xy()) - dpos);
++		resetHorizontalVelocityTo(Vector2f(_state.vel.xy()) - dvel, Vector2f(NAN, NAN));
++	}
++
+ private:
+ 
+ 	// set the internal states and status to their default value
+diff --git a/src/modules/ekf2/EKF2.cpp b/src/modules/ekf2/EKF2.cpp
+index f531d99..0a77ece 100644
+--- a/src/modules/ekf2/EKF2.cpp
++++ b/src/modules/ekf2/EKF2.cpp
+@@ -705,6 +705,8 @@ void EKF2::Run()
+ 		if (_ekf.update()) {
+ 			perf_set_elapsed(_ekf_update_perf, hrt_elapsed_time(&ekf_update_start));
+ 
++			OacStep(now);
++
+ 			PublishLocalPosition(now);
+ 			PublishOdometry(now, imu_sample_new);
+ 			PublishGlobalPosition(now);
+@@ -2397,6 +2399,11 @@ void EKF2::UpdateGpsSample(ekf2_timestamps_s &ekf2_timestamps)
+ 
+ 		Vector3f vel_ned;
+ 
++		if (vehicle_gps_position.vel_ned_valid && vehicle_gps_position.fix_type >= 3) {
++			_oac_last_gps_vel = Vector2f(vehicle_gps_position.vel_n_m_s, vehicle_gps_position.vel_e_m_s);
++			_oac_last_gps_t = vehicle_gps_position.timestamp;
++		}
++
+ 		if (vehicle_gps_position.vel_ned_valid) {
+ 			vel_ned = Vector3f(vehicle_gps_position.vel_n_m_s,
+ 					   vehicle_gps_position.vel_e_m_s,
+@@ -3035,3 +3042,121 @@ extern "C" __EXPORT int ekf2_main(int argc, char *argv[])
+ 
+ 	return ret;
+ }
++
++
++// ---------------------------------------------------------------------------------------------
++// Research: onset-aware offset correction (OAC).
++// Keeps 220 samples of GNSS velocity and IMU-derived earth-frame acceleration, one per EKF2 update
++// tick at least 100 ms after the last (104 ms in our SITL flights; the residual assumes 100 ms). When GNSS has been
++// absent for 0.3 s it fits, at each candidate onset in the last 15 s, an offset, a slope and a
++// step to the cumulative GNSS-minus-inertial velocity residual over +-1 s. If the largest step
++// exceeds OAC_THR it subtracts the step from the horizontal velocity and step * (time since
++// onset) from the horizontal position. Runs once per flight. OAC_EN = 0 disables it.
++void EKF2::OacStep(const hrt_abstime &now)
++{
++	const Vector3f vd = _ekf.getVelocityDerivative();
++	_oac_acc_sum += Vector2f(vd(0), vd(1));
++	_oac_acc_n++;
++
++	if (now < _oac_last_tick + 100000) {
++		return;
++	}
++
++	_oac_last_tick = now;
++	const int i = _oac_count % OAC_N;
++	const bool gv_ok = (_oac_last_gps_t != 0) && (now < _oac_last_gps_t + 150000);
++	_oac_gv[i] = _oac_last_gps_vel;
++	_oac_gv_ok[i] = gv_ok;
++	_oac_acc[i] = _oac_acc_sum / (float)math::max(_oac_acc_n, 1);
++	_oac_t[i] = now;
++	_oac_acc_sum.zero();
++	_oac_acc_n = 0;
++	_oac_count++;
++
++	if (_oac_done || _oac_last_gps_t == 0 || now < _oac_last_gps_t + 300000 || _oac_count < OAC_N) {
++		return;
++	}
++
++	_oac_done = true;
++
++	int32_t en = 0;
++	float thr = 1e9f;
++	param_t h_en = param_find("OAC_EN");
++	param_t h_thr = param_find("OAC_THR");
++
++	if (h_en != PARAM_INVALID) { param_get(h_en, &en); }
++
++	if (h_thr != PARAM_INVALID) { param_get(h_thr, &thr); }
++
++	if (en == 0) {
++		return;
++	}
++
++	// chronological copy
++	static Vector2f gv[OAC_N], acc[OAC_N], c[OAC_N];
++	static hrt_abstime t[OAC_N];
++	static bool ok[OAC_N];
++
++	for (int k = 0; k < OAC_N; k++) {
++		const int j = (_oac_count + k) % OAC_N;
++		gv[k] = _oac_gv[j]; acc[k] = _oac_acc[j]; t[k] = _oac_t[j]; ok[k] = _oac_gv_ok[j];
++	}
++
++	// loss index: first sample after the last valid GNSS sample
++	int kc = OAC_N - 1;
++
++	while (kc > 0 && !ok[kc - 1]) { kc--; }
++
++	const float DT = 0.1f;
++	c[0].zero();
++
++	for (int k = 1; k < OAC_N; k++) {
++		Vector2f e{};
++
++		if (ok[k] && ok[k - 1]) { e = (gv[k] - gv[k - 1]) - acc[k] * DT; }
++
++		c[k] = c[k - 1] + e;
++	}
++
++	// pseudo-inverse row for the step coefficient of A = [1, j, (j >= 0)], j = -H..H-1 (constant)
++	float AtA[3][3] {};
++	const int H = OAC_H;
++
++	for (int j = -H; j < H; j++) {
++		const float r[3] {1.f, (float)j, j >= 0 ? 1.f : 0.f};
++
++		for (int a = 0; a < 3; a++) for (int b = 0; b < 3; b++) { AtA[a][b] += r[a] * r[b]; }
++	}
++
++	matrix::SquareMatrix<float, 3> M;
++
++	for (int a = 0; a < 3; a++) for (int b = 0; b < 3; b++) { M(a, b) = AtA[a][b]; }
++
++	matrix::SquareMatrix<float, 3> Mi;
++
++	if (!matrix::inv(M, Mi)) { return; }
++
++	float best = 0.f; int kb = -1; Vector2f sbest{};
++	const int lo = math::max(kc - 150, H + 1);
++
++	for (int k = lo; k < kc - H; k++) {
++		Vector2f s{};
++
++		for (int j = -H; j < H; j++) {
++			const float r[3] {1.f, (float)j, j >= 0 ? 1.f : 0.f};
++			const float w = Mi(2, 0) * r[0] + Mi(2, 1) * r[1] + Mi(2, 2) * r[2];
++			s += c[k + j] * w;
++		}
++
++		if (s.norm() > best) { best = s.norm(); kb = k; sbest = s; }
++	}
++
++	const bool apply = (kb >= 0) && (best >= thr);
++	const float age = (kb >= 0) ? (float)(now - t[kb]) * 1e-6f : NAN;
++	PX4_INFO("OAC stat %.4f onset_age %.2f step %.3f %.3f applied %d", (double)best, (double)age,
++		 (double)sbest(0), (double)sbest(1), (int)apply);
++
++	if (apply) {
++		_ekf.applyHorizontalOffsetCorrection(sbest * age, sbest);
++	}
++}
+diff --git a/src/modules/ekf2/EKF2.hpp b/src/modules/ekf2/EKF2.hpp
+index 28c76dd..7a0ebdb 100644
+--- a/src/modules/ekf2/EKF2.hpp
++++ b/src/modules/ekf2/EKF2.hpp
+@@ -156,6 +156,22 @@ public:
+ 	int instance() const { return _instance; }
+ 
+ private:
++	// ---- research: onset-aware offset correction (OAC) at GNSS loss
++	void OacStep(const hrt_abstime &now);
++	static constexpr int OAC_N = 220;          // history samples, one per tick of at least 100 ms
++	static constexpr int OAC_H = 10;           // +-1 s change-point window
++	matrix::Vector2f _oac_gv[OAC_N] {};
++	matrix::Vector2f _oac_acc[OAC_N] {};
++	hrt_abstime _oac_t[OAC_N] {};
++	bool _oac_gv_ok[OAC_N] {};
++	int _oac_count{0};
++	hrt_abstime _oac_last_tick{0};
++	matrix::Vector2f _oac_acc_sum{};
++	int _oac_acc_n{0};
++	matrix::Vector2f _oac_last_gps_vel{};
++	hrt_abstime _oac_last_gps_t{0};
++	bool _oac_done{false};
++
+ 
+ 	static constexpr uint8_t MAX_NUM_IMUS = 4;
+ 	static constexpr uint8_t MAX_NUM_MAGS = 4;
+diff --git a/src/modules/simulation/sensor_gps_sim/SensorGpsSim.cpp b/src/modules/simulation/sensor_gps_sim/SensorGpsSim.cpp
+index 5641706..1dcd036 100644
+--- a/src/modules/simulation/sensor_gps_sim/SensorGpsSim.cpp
++++ b/src/modules/simulation/sensor_gps_sim/SensorGpsSim.cpp
+@@ -120,6 +120,25 @@ void SensorGpsSim::Run()
+ 
+ 		Vector3f gps_vel = Vector3f{lpos.vx, lpos.vy, lpos.vz} + noiseGauss3f(0.06f, 0.077f, 0.158f);
+ 
++		// ---- research attack injection ----
++		const float t_now = (float)(hrt_absolute_time() * 1e-6);
++
++		if (_atk_tcut.get() >= 0.f && t_now >= _atk_tcut.get()) {
++			perf_end(_loop_perf);
++			return; // jamming: no GPS messages at all
++		}
++
++		if (_atk_t0.get() >= 0.f && t_now >= _atk_t0.get()) {
++			const float tau = t_now - _atk_t0.get();
++			const float d = _atk_rate.get() * tau + 0.5f * _atk_acc.get() * tau * tau;
++			const float rate = _atk_rate.get() + _atk_acc.get() * tau;
++			const float dir = math::radians(_atk_dir.get());
++			latitude += math::degrees((double)(d * cosf(dir)) / CONSTANTS_RADIUS_OF_EARTH);
++			longitude += math::degrees((double)(d * sinf(dir)) / CONSTANTS_RADIUS_OF_EARTH) / cos(math::radians(gpos.lat));
++			gps_vel(0) += rate * cosf(dir);
++			gps_vel(1) += rate * sinf(dir);
++		}
++
+ 		// device id
+ 		device::Device::DeviceId device_id;
+ 		device_id.devid_s.bus_type = device::Device::DeviceBusType::DeviceBusType_SIMULATION;
+diff --git a/src/modules/simulation/sensor_gps_sim/SensorGpsSim.hpp b/src/modules/simulation/sensor_gps_sim/SensorGpsSim.hpp
+index fac4e52..bf7d1f2 100644
+--- a/src/modules/simulation/sensor_gps_sim/SensorGpsSim.hpp
++++ b/src/modules/simulation/sensor_gps_sim/SensorGpsSim.hpp
+@@ -83,6 +83,11 @@ private:
+ 	perf_counter_t _loop_perf{perf_alloc(PC_ELAPSED, MODULE_NAME": cycle")};
+ 
+ 	DEFINE_PARAMETERS(
+-		(ParamInt<px4::params::SIM_GPS_USED>) _sim_gps_used
++		(ParamInt<px4::params::SIM_GPS_USED>) _sim_gps_used,
++		(ParamFloat<px4::params::ATK_GPS_T0>) _atk_t0,
++		(ParamFloat<px4::params::ATK_GPS_TCUT>) _atk_tcut,
++		(ParamFloat<px4::params::ATK_GPS_RATE>) _atk_rate,
++		(ParamFloat<px4::params::ATK_GPS_ACC>) _atk_acc,
++		(ParamFloat<px4::params::ATK_GPS_DIR>) _atk_dir
+ 	)
+ };
+diff --git a/src/modules/simulation/sensor_gps_sim/parameters.c b/src/modules/simulation/sensor_gps_sim/parameters.c
+index c9d9c74..986bd01 100644
+--- a/src/modules/simulation/sensor_gps_sim/parameters.c
++++ b/src/modules/simulation/sensor_gps_sim/parameters.c
+@@ -50,3 +50,46 @@ PARAM_DEFINE_INT32(SENS_EN_GPSSIM, 0);
+  * @group Simulator
+  */
+ PARAM_DEFINE_INT32(SIM_GPS_USED, 10);
++
++/**
++ * Research attack: GPS spoof start time (s since boot), negative disables
++ * @group Simulator
++ */
++PARAM_DEFINE_FLOAT(ATK_GPS_T0, -1.0f);
++/**
++ * Research attack: GPS cut (jamming) time (s since boot), negative disables
++ * @group Simulator
++ */
++PARAM_DEFINE_FLOAT(ATK_GPS_TCUT, -1.0f);
++/**
++ * Research attack: GPS spoof drift rate (m/s)
++ * @group Simulator
++ */
++PARAM_DEFINE_FLOAT(ATK_GPS_RATE, 0.5f);
++
++/**
++ * Research: rate of change of the spoof offset rate (m/s^2). 0 gives a constant-rate offset.
++ *
++ * @group Simulator
++ */
++PARAM_DEFINE_FLOAT(ATK_GPS_ACC, 0.0f);
++/**
++ * Research attack: GPS spoof drift direction (deg from north)
++ * @group Simulator
++ */
++PARAM_DEFINE_FLOAT(ATK_GPS_DIR, 0.0f);
++
++/**
++ * Research: enable the onset-aware offset correction in EKF2 at GNSS loss.
++ *
++ * @boolean
++ * @group Simulator
++ */
++PARAM_DEFINE_INT32(OAC_EN, 0);
++
++/**
++ * Research: step threshold (m/s) for the onset-aware offset correction.
++ *
++ * @group Simulator
++ */
++PARAM_DEFINE_FLOAT(OAC_THR, 1000.0f);
+diff --git a/src/modules/simulation/simulator_sih/sih.cpp b/src/modules/simulation/simulator_sih/sih.cpp
+index 1fa0765..41be256 100644
+--- a/src/modules/simulation/simulator_sih/sih.cpp
++++ b/src/modules/simulation/simulator_sih/sih.cpp
+@@ -268,7 +268,11 @@ void Sih::parameters_updated()
+ 
+ void Sih::init_variables()
+ {
+-	srand(1234);    // initialize the random seed once before calling generate_wgn()
++	srand(1234 + _sih_seed.get());    // initialize the random seed once before calling generate_wgn()
++	_lcg = 2654435761u * (uint32_t)(_sih_seed.get() + 7);
++	const float bsd = _sih_acc_bsd.get();
++	_acc_bias = Vector3f(bsd * lcg_gauss(), bsd * lcg_gauss(), bsd * lcg_gauss());
++	_wind_I = Vector3f(_sih_wind_n.get(), _sih_wind_e.get(), 0.f);
+ 
+ 	_p_I = Vector3f(0.0f, 0.0f, 0.0f);
+ 	_v_I = Vector3f(0.0f, 0.0f, 0.0f);
+@@ -304,7 +308,7 @@ void Sih::generate_force_and_torques()
+ 		_Mt_B = Vector3f(_L_ROLL * _T_MAX * (-_u[0] + _u[1] + _u[2] - _u[3]),
+ 				 _L_PITCH * _T_MAX * (+_u[0] - _u[1] + _u[2] - _u[3]),
+ 				 _Q_MAX * (+_u[0] + _u[1] - _u[2] - _u[3]));
+-		_Fa_I = -_KDV * _v_I;   // first order drag to slow down the aircraft
++		_Fa_I = -_KDV * (_v_I - _wind_I);   // first order drag relative to the air (research: wind)
+ 		_Ma_B = -_KDW * _w_B;   // first order angular damper
+ 
+ 	} else if (_vehicle == VehicleType::FW) {
+@@ -370,8 +374,24 @@ void Sih::generate_ts_aerodynamics()
+ 	_Ma_B = _C_BS * Ma_ts - _KDW * _w_B; 	// aerodynamic moments
+ }
+ 
++float Sih::lcg_gauss()
++{
++	// Box-Muller on a private LCG so research draws do not touch libc rand()
++	_lcg = _lcg * 1664525u + 1013904223u; float u1 = ((_lcg >> 8) + 1.0f) / 16777217.0f;
++	_lcg = _lcg * 1664525u + 1013904223u; float u2 = ((_lcg >> 8) + 1.0f) / 16777217.0f;
++	return sqrtf(-2.0f * logf(u1)) * cosf(2.0f * M_PI_F * u2);
++}
++
+ void Sih::equations_of_motion(const float dt)
+ {
++	{
++		// research: Ornstein-Uhlenbeck wind gusts around the mean wind, tau = 3 s
++		const Vector3f mean(_sih_wind_n.get(), _sih_wind_e.get(), 0.f);
++		const float sig = _sih_wind_sig.get();
++		const float k = sqrtf(2.f * dt / 3.f) * sig;
++		_wind_I = _wind_I - (_wind_I - mean) * (dt / 3.f) + Vector3f(k * lcg_gauss(), k * lcg_gauss(), 0.3f * k * lcg_gauss());
++	}
++
+ 	_C_IB = matrix::Dcm<float>(_q); // body to inertial transformation
+ 
+ 	// Equations of motion of a rigid body
+@@ -438,6 +458,18 @@ void Sih::reconstruct_sensors_signals(const hrt_abstime &time_now_us)
+ 
+ 	// IMU
+ 	Vector3f acc = _C_IB.transpose() * (_v_I_dot - Vector3f(0.0f, 0.0f, CONSTANTS_ONE_G)) + noiseGauss3f(0.5f, 1.7f, 1.4f);
++	acc += _acc_bias; // research: constant accelerometer bias
++
++	{
++		// research: accelerometer injection attack (acoustic-style)
++		const float t = (float)(time_now_us * 1e-6);
++		const float t0 = _atk_acc_t0.get();
++
++		if (t0 >= 0.f && t >= t0) {
++			const float a = _atk_acc_amp.get();
++			acc += Vector3f(a * sinf(2.f * M_PI_F * 0.7f * t + 1.f) + 0.6f * a, a * cosf(2.f * M_PI_F * 0.45f * t), 0.f);
++		}
++	}
+ 	Vector3f gyro = _w_B + noiseGauss3f(0.14f, 0.07f, 0.03f);
+ 
+ 	// update IMU every iteration
+diff --git a/src/modules/simulation/simulator_sih/sih.hpp b/src/modules/simulation/simulator_sih/sih.hpp
+index a422797..b4d5ed6 100644
+--- a/src/modules/simulation/simulator_sih/sih.hpp
++++ b/src/modules/simulation/simulator_sih/sih.hpp
+@@ -193,6 +193,10 @@ private:
+ 	matrix::Vector3f    _v_B{};           // body frame velocity [m/s]
+ 	matrix::Vector3f    _p_I_dot{};       // inertial position differential
+ 	matrix::Vector3f    _v_I_dot{};       // inertial velocity differential
++	matrix::Vector3f    _wind_I{};        // research: wind
++	matrix::Vector3f    _acc_bias{};      // research: accelerometer bias
++	uint32_t            _lcg{1};          // research: private RNG state
++	float lcg_gauss();
+ 	matrix::Quatf       _q{};             // quaternion attitude
+ 	matrix::Dcmf        _C_IB{};          // body to inertial transformation
+ 	matrix::Vector3f    _w_B{};           // body rates in body frame [rad/s]
+@@ -280,6 +284,13 @@ private:
+ 		(ParamFloat<px4::params::SIH_DISTSNSR_MAX>) _sih_distance_snsr_max,
+ 		(ParamFloat<px4::params::SIH_DISTSNSR_OVR>) _sih_distance_snsr_override,
+ 		(ParamFloat<px4::params::SIH_T_TAU>) _sih_thrust_tau,
+-		(ParamInt<px4::params::SIH_VEHICLE_TYPE>) _sih_vtype
++		(ParamInt<px4::params::SIH_VEHICLE_TYPE>) _sih_vtype,
++		(ParamFloat<px4::params::SIH_WIND_N>) _sih_wind_n,
++		(ParamFloat<px4::params::SIH_WIND_E>) _sih_wind_e,
++		(ParamFloat<px4::params::SIH_WIND_SIG>) _sih_wind_sig,
++		(ParamFloat<px4::params::SIH_ACC_BSD>) _sih_acc_bsd,
++		(ParamFloat<px4::params::ATK_ACC_T0>) _atk_acc_t0,
++		(ParamFloat<px4::params::ATK_ACC_AMP>) _atk_acc_amp,
++		(ParamInt<px4::params::SIH_SEED>) _sih_seed
+ 	)
+ };
+diff --git a/src/modules/simulation/simulator_sih/sih_params.c b/src/modules/simulation/simulator_sih/sih_params.c
+index 60dd336..f9e2bd9 100644
+--- a/src/modules/simulation/simulator_sih/sih_params.c
++++ b/src/modules/simulation/simulator_sih/sih_params.c
+@@ -338,3 +338,45 @@ PARAM_DEFINE_FLOAT(SIH_T_TAU, 0.05f);
+  * @group Simulation In Hardware
+  */
+ PARAM_DEFINE_INT32(SIH_VEHICLE_TYPE, 0);
++
++/**
++ * Mean wind north (m/s)
++ * @group Simulation In Hardware
++ */
++PARAM_DEFINE_FLOAT(SIH_WIND_N, 0.0f);
++
++/**
++ * Mean wind east (m/s)
++ * @group Simulation In Hardware
++ */
++PARAM_DEFINE_FLOAT(SIH_WIND_E, 0.0f);
++
++/**
++ * Wind gust std (m/s), OU process tau 3 s
++ * @group Simulation In Hardware
++ */
++PARAM_DEFINE_FLOAT(SIH_WIND_SIG, 0.0f);
++
++/**
++ * Std of constant accelerometer bias per axis (m/s^2)
++ * @group Simulation In Hardware
++ */
++PARAM_DEFINE_FLOAT(SIH_ACC_BSD, 0.0f);
++
++/**
++ * Research attack: accelerometer injection start (s since boot), negative disables
++ * @group Simulation In Hardware
++ */
++PARAM_DEFINE_FLOAT(ATK_ACC_T0, -1.0f);
++
++/**
++ * Research attack: accelerometer injection amplitude (m/s^2)
++ * @group Simulation In Hardware
++ */
++PARAM_DEFINE_FLOAT(ATK_ACC_AMP, 1.5f);
++
++/**
++ * Seed for wind and IMU bias draws
++ * @group Simulation In Hardware
++ */
++PARAM_DEFINE_INT32(SIH_SEED, 1);

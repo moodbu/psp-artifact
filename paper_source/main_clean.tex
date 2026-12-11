@@ -1,0 +1,2214 @@
+\documentclass[sigconf,review,anonymous]{acmart}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xspace}
+% ===== generated macros (inlined from numbers.tex) =====
+\newcommand{\NTotal}{710}
+\newcommand{\NClean}{150}
+\newcommand{\NTest}{100}
+\newcommand{\NCal}{100}
+\newcommand{\PhyCT}{1.46}
+\newcommand{\PhyCD}{0.28}
+\newcommand{\NEThree}{60}
+\newcommand{\OnsetThr}{0.37}
+\newcommand{\OnsetCalN}{150}
+\newcommand{\FigOneSeed}{2053}
+\newcommand{\FigOneTwinDiff}{0.2}
+\newcommand{\EOneEkfMed}{7.1}
+\newcommand{\EOneEkfLo}{6.5}
+\newcommand{\EOneEkfHi}{7.7}
+\newcommand{\EOneEkfInFive}{85}
+\newcommand{\EOneEkfErrFive}{2.9}
+\newcommand{\EOneDrMed}{7.6}
+\newcommand{\EOneDrLo}{7.3}
+\newcommand{\EOneDrHi}{8.0}
+\newcommand{\EOneDrInFive}{94}
+\newcommand{\EOneDrErrFive}{2.3}
+\newcommand{\EOnePhyMed}{5.6}
+\newcommand{\EOnePhyLo}{5.2}
+\newcommand{\EOnePhyHi}{6.1}
+\newcommand{\EOnePhyInFive}{62}
+\newcommand{\EOnePhyErrFive}{4.0}
+\newcommand{\EOneHybMed}{7.1}
+\newcommand{\EOneHybLo}{6.7}
+\newcommand{\EOneHybHi}{7.7}
+\newcommand{\EOneHybInFive}{87}
+\newcommand{\EOneHybErrFive}{2.9}
+\newcommand{\EOneNoaccMed}{7.4}
+\newcommand{\EOneNoaccLo}{6.7}
+\newcommand{\EOneNoaccHi}{8.3}
+\newcommand{\EOneNoaccInFive}{81}
+\newcommand{\EOneNoaccErrFive}{3.2}
+\newcommand{\EOneDrvsEkfDiff}{0.6}
+\newcommand{\EOneDrvsEkfLo}{0.1}
+\newcommand{\EOneDrvsEkfHi}{1.3}
+\newcommand{\EOneDrvsEkfP}{0.014}
+\newcommand{\EOneDrvsEkfBetter}{59}
+\newcommand{\EOneDrvsEkfWorse}{37}
+\newcommand{\EOneHybvsDrDiff}{-0.6}
+\newcommand{\EOneHybvsDrLo}{-1.4}
+\newcommand{\EOneHybvsDrHi}{0.0}
+\newcommand{\EOneHybvsDrP}{0.1}
+\newcommand{\EOneHybvsDrBetter}{41}
+\newcommand{\EOneHybvsDrWorse}{59}
+\newcommand{\EOneHybvsPhyDiff}{1.5}
+\newcommand{\EOneHybvsPhyLo}{1.1}
+\newcommand{\EOneHybvsPhyHi}{1.9}
+\newcommand{\EOneHybvsPhyP}{1.2\times 10^{-5}}
+\newcommand{\EOneHybvsPhyBetter}{70}
+\newcommand{\EOneHybvsPhyWorse}{27}
+\newcommand{\EOnePhyvsDrDiff}{-2.2}
+\newcommand{\EOnePhyvsDrLo}{-2.8}
+\newcommand{\EOnePhyvsDrHi}{-1.5}
+\newcommand{\EOnePhyvsDrP}{1.3\times 10^{-9}}
+\newcommand{\EOnePhyvsDrBetter}{16}
+\newcommand{\EOnePhyvsDrWorse}{82}
+\newcommand{\EOneNoaccvsPhyDiff}{2.0}
+\newcommand{\EOneNoaccvsPhyLo}{0.8}
+\newcommand{\EOneNoaccvsPhyHi}{2.6}
+\newcommand{\EOneNoaccvsPhyP}{4.1\times 10^{-6}}
+\newcommand{\EOneNoaccvsPhyBetter}{74}
+\newcommand{\EOneNoaccvsPhyWorse}{26}
+\newcommand{\EOneNoaccvsDrDiff}{-0.9}
+\newcommand{\EOneNoaccvsDrLo}{-1.3}
+\newcommand{\EOneNoaccvsDrHi}{-0.1}
+\newcommand{\EOneNoaccvsDrP}{0.45}
+\newcommand{\EOneNoaccvsDrBetter}{39}
+\newcommand{\EOneNoaccvsDrWorse}{60}
+\newcommand{\ETwofixedEkfH}{4.5}
+\newcommand{\ETwofixedEkfCov}{94}
+\newcommand{\ETwopxfiveEkfH}{5.0}
+\newcommand{\ETwopxfiveEkfCov}{85}
+\newcommand{\ETwofixedDrH}{5.1}
+\newcommand{\ETwofixedDrCov}{94}
+\newcommand{\ETwopxfiveDrH}{5.0}
+\newcommand{\ETwopxfiveDrCov}{94}
+\newcommand{\ETwofixedPhyH}{3.9}
+\newcommand{\ETwofixedPhyCov}{91}
+\newcommand{\ETwopxfivePhyH}{5.0}
+\newcommand{\ETwopxfivePhyCov}{62}
+\newcommand{\ETwofixedHybH}{4.8}
+\newcommand{\ETwofixedHybCov}{92}
+\newcommand{\ETwopxfiveHybH}{5.0}
+\newcommand{\ETwopxfiveHybCov}{87}
+\newcommand{\ETwofixedNoaccH}{4.2}
+\newcommand{\ETwofixedNoaccCov}{92}
+\newcommand{\ETwopxfiveNoaccH}{5.0}
+\newcommand{\ETwopxfiveNoaccCov}{81}
+\newcommand{\ETwoadaptiveHybC}{16.6}
+\newcommand{\ETwoadaptiveHybUse}{3.3}
+\newcommand{\ETwoadaptiveHybCov}{98}
+\newcommand{\ETwoadaptiveHybRho}{0.12}
+\newcommand{\ETwoadaptiveNoaccC}{13.2}
+\newcommand{\ETwoadaptiveNoaccUse}{3.3}
+\newcommand{\ETwoadaptiveNoaccCov}{98}
+\newcommand{\ETwoadaptiveNoaccRho}{-0.19}
+\newcommand{\EThreeZeroBZeroEkf}{7.3}
+\newcommand{\EThreeZeroEkfLo}{6.8}
+\newcommand{\EThreeZeroEkfHi}{8.1}
+\newcommand{\EThreeZeroBZeroDr}{7.6}
+\newcommand{\EThreeZeroDrLo}{6.8}
+\newcommand{\EThreeZeroDrHi}{8.0}
+\newcommand{\EThreeZeroBZeroPhy}{5.7}
+\newcommand{\EThreeZeroPhyLo}{5.3}
+\newcommand{\EThreeZeroPhyHi}{6.3}
+\newcommand{\EThreeZeroBZeroHyb}{7.7}
+\newcommand{\EThreeZeroHybLo}{6.9}
+\newcommand{\EThreeZeroHybHi}{8.7}
+\newcommand{\EThreeZeroBZeroNoacc}{7.7}
+\newcommand{\EThreeZeroNoaccLo}{7.0}
+\newcommand{\EThreeZeroNoaccHi}{8.5}
+\newcommand{\EThreeZeroErrCut}{0.3}
+\newcommand{\EThreeZeroEkfFailNoaid}{13}
+\newcommand{\EThreeZeroBOnsetDr}{6.4}
+\newcommand{\EThreeZeroBOnsetPhy}{5.2}
+\newcommand{\EThreeZeroBOnsetHyb}{6.6}
+\newcommand{\EThreeZeroBOnsetNoacc}{7.1}
+\newcommand{\EThreeThreeBZeroEkf}{4.4}
+\newcommand{\EThreeThreeEkfLo}{3.8}
+\newcommand{\EThreeThreeEkfHi}{5.0}
+\newcommand{\EThreeThreeBZeroDr}{4.0}
+\newcommand{\EThreeThreeDrLo}{3.6}
+\newcommand{\EThreeThreeDrHi}{4.4}
+\newcommand{\EThreeThreeBZeroPhy}{5.5}
+\newcommand{\EThreeThreePhyLo}{4.0}
+\newcommand{\EThreeThreePhyHi}{5.8}
+\newcommand{\EThreeThreeBZeroHyb}{4.2}
+\newcommand{\EThreeThreeHybLo}{3.8}
+\newcommand{\EThreeThreeHybHi}{4.7}
+\newcommand{\EThreeThreeBZeroNoacc}{5.1}
+\newcommand{\EThreeThreeNoaccLo}{4.5}
+\newcommand{\EThreeThreeNoaccHi}{6.5}
+\newcommand{\EThreeThreeErrCut}{1.5}
+\newcommand{\EThreeThreeEkfFailNoaid}{63}
+\newcommand{\EThreeThreeBHalfDr}{3.9}
+\newcommand{\EThreeThreeBHalfPhy}{4.9}
+\newcommand{\EThreeThreeBHalfHyb}{4.1}
+\newcommand{\EThreeThreeBHalfNoacc}{5.0}
+\newcommand{\EThreeThreeBThreeDr}{4.4}
+\newcommand{\EThreeThreeBThreePhy}{2.5}
+\newcommand{\EThreeThreeBThreeHyb}{4.8}
+\newcommand{\EThreeThreeBThreeNoacc}{4.7}
+\newcommand{\EThreeThreeBSixDr}{1.6}
+\newcommand{\EThreeThreeBSixPhy}{0.1}
+\newcommand{\EThreeThreeBSixHyb}{2.5}
+\newcommand{\EThreeThreeBSixNoacc}{2.4}
+\newcommand{\EThreeThreeBNineDr}{0.1}
+\newcommand{\EThreeThreeBNinePhy}{0.1}
+\newcommand{\EThreeThreeBNineHyb}{0.1}
+\newcommand{\EThreeThreeBNineNoacc}{1.1}
+\newcommand{\EThreeThreeBOnsetDr}{3.2}
+\newcommand{\EThreeThreeBOnsetPhy}{1.5}
+\newcommand{\EThreeThreeBOnsetHyb}{4.4}
+\newcommand{\EThreeThreeBOnsetNoacc}{4.5}
+\newcommand{\EThreeThreeBOracleDr}{4.3}
+\newcommand{\EThreeThreeBOraclePhy}{2.4}
+\newcommand{\EThreeThreeBOracleHyb}{4.7}
+\newcommand{\EThreeThreeBOracleNoacc}{4.6}
+\newcommand{\EThreeSixBZeroEkf}{2.8}
+\newcommand{\EThreeSixEkfLo}{2.5}
+\newcommand{\EThreeSixEkfHi}{3.0}
+\newcommand{\EThreeSixBZeroDr}{3.0}
+\newcommand{\EThreeSixDrLo}{2.6}
+\newcommand{\EThreeSixDrHi}{3.6}
+\newcommand{\EThreeSixBZeroPhy}{4.1}
+\newcommand{\EThreeSixPhyLo}{2.6}
+\newcommand{\EThreeSixPhyHi}{4.9}
+\newcommand{\EThreeSixBZeroHyb}{3.0}
+\newcommand{\EThreeSixHybLo}{2.6}
+\newcommand{\EThreeSixHybHi}{3.6}
+\newcommand{\EThreeSixBZeroNoacc}{2.7}
+\newcommand{\EThreeSixNoaccLo}{2.5}
+\newcommand{\EThreeSixNoaccHi}{3.2}
+\newcommand{\EThreeSixErrCut}{3.1}
+\newcommand{\EThreeSixEkfFailNoaid}{78}
+\newcommand{\EThreeSixBHalfDr}{2.7}
+\newcommand{\EThreeSixBHalfPhy}{3.6}
+\newcommand{\EThreeSixBHalfHyb}{3.1}
+\newcommand{\EThreeSixBHalfNoacc}{3.1}
+\newcommand{\EThreeSixBThreeDr}{1.2}
+\newcommand{\EThreeSixBThreePhy}{2.0}
+\newcommand{\EThreeSixBThreeHyb}{2.3}
+\newcommand{\EThreeSixBThreeNoacc}{3.6}
+\newcommand{\EThreeSixBSixDr}{1.2}
+\newcommand{\EThreeSixBSixPhy}{0.1}
+\newcommand{\EThreeSixBSixHyb}{2.3}
+\newcommand{\EThreeSixBSixNoacc}{2.7}
+\newcommand{\EThreeSixBNineDr}{0.1}
+\newcommand{\EThreeSixBNinePhy}{0.1}
+\newcommand{\EThreeSixBNineHyb}{0.2}
+\newcommand{\EThreeSixBNineNoacc}{0.1}
+\newcommand{\EThreeSixBOnsetDr}{1.0}
+\newcommand{\EThreeSixBOnsetPhy}{0.1}
+\newcommand{\EThreeSixBOnsetHyb}{1.3}
+\newcommand{\EThreeSixBOnsetNoacc}{2.0}
+\newcommand{\EThreeSixBOracleDr}{1.0}
+\newcommand{\EThreeSixBOraclePhy}{0.1}
+\newcommand{\EThreeSixBOracleHyb}{2.3}
+\newcommand{\EThreeSixBOracleNoacc}{2.7}
+\newcommand{\EThreeNineBZeroEkf}{0.8}
+\newcommand{\EThreeNineEkfLo}{0.7}
+\newcommand{\EThreeNineEkfHi}{1.1}
+\newcommand{\EThreeNineBZeroDr}{0.8}
+\newcommand{\EThreeNineDrLo}{0.7}
+\newcommand{\EThreeNineDrHi}{1.1}
+\newcommand{\EThreeNineBZeroPhy}{0.8}
+\newcommand{\EThreeNinePhyLo}{0.6}
+\newcommand{\EThreeNinePhyHi}{1.1}
+\newcommand{\EThreeNineBZeroHyb}{0.9}
+\newcommand{\EThreeNineHybLo}{0.6}
+\newcommand{\EThreeNineHybHi}{1.1}
+\newcommand{\EThreeNineBZeroNoacc}{0.9}
+\newcommand{\EThreeNineNoaccLo}{0.6}
+\newcommand{\EThreeNineNoaccHi}{1.1}
+\newcommand{\EThreeNineErrCut}{4.6}
+\newcommand{\EThreeNineEkfFailNoaid}{88}
+\newcommand{\EThreeNineBHalfDr}{0.8}
+\newcommand{\EThreeNineBHalfPhy}{0.8}
+\newcommand{\EThreeNineBHalfHyb}{0.9}
+\newcommand{\EThreeNineBHalfNoacc}{0.7}
+\newcommand{\EThreeNineBThreeDr}{0.4}
+\newcommand{\EThreeNineBThreePhy}{0.7}
+\newcommand{\EThreeNineBThreeHyb}{0.1}
+\newcommand{\EThreeNineBThreeNoacc}{1.3}
+\newcommand{\EThreeNineBSixDr}{0.1}
+\newcommand{\EThreeNineBSixPhy}{0.1}
+\newcommand{\EThreeNineBSixHyb}{0.1}
+\newcommand{\EThreeNineBSixNoacc}{1.2}
+\newcommand{\EThreeNineBNineDr}{0.1}
+\newcommand{\EThreeNineBNinePhy}{0.1}
+\newcommand{\EThreeNineBNineHyb}{0.1}
+\newcommand{\EThreeNineBNineNoacc}{0.1}
+\newcommand{\EThreeNineBOnsetDr}{0.1}
+\newcommand{\EThreeNineBOnsetPhy}{0.1}
+\newcommand{\EThreeNineBOnsetHyb}{0.1}
+\newcommand{\EThreeNineBOnsetNoacc}{0.1}
+\newcommand{\EThreeNineBOracleDr}{0.1}
+\newcommand{\EThreeNineBOraclePhy}{0.1}
+\newcommand{\EThreeNineBOracleHyb}{0.1}
+\newcommand{\EThreeNineBOracleNoacc}{0.1}
+\newcommand{\SlopeEkf}{0.66}
+\newcommand{\SlopeEkfLo}{0.56}
+\newcommand{\SlopeEkfHi}{0.75}
+\newcommand{\MatchSixEkfDiff}{4.1}
+\newcommand{\MatchSixEkfWorse}{88}
+\newcommand{\MatchSixEkfP}{2.2\times 10^{-8}}
+\newcommand{\MatchThreeEkfDiff}{2.7}
+\newcommand{\MatchThreeEkfLo}{1.5}
+\newcommand{\MatchThreeEkfHi}{4.0}
+\newcommand{\MatchThreeEkfWorse}{72}
+\newcommand{\MatchThreeEkfP}{0.0005}
+\newcommand{\SlopeDr}{0.66}
+\newcommand{\SlopeDrLo}{0.60}
+\newcommand{\SlopeDrHi}{0.73}
+\newcommand{\MatchSixDrDiff}{3.9}
+\newcommand{\MatchSixDrWorse}{88}
+\newcommand{\MatchSixDrP}{3.8\times 10^{-8}}
+\newcommand{\MatchThreeDrDiff}{3.3}
+\newcommand{\MatchThreeDrLo}{2.9}
+\newcommand{\MatchThreeDrHi}{4.0}
+\newcommand{\MatchThreeDrWorse}{87}
+\newcommand{\MatchThreeDrP}{3.4\times 10^{-7}}
+\newcommand{\SlopePhy}{0.51}
+\newcommand{\SlopePhyLo}{0.47}
+\newcommand{\SlopePhyHi}{0.57}
+\newcommand{\MatchSixPhyDiff}{1.8}
+\newcommand{\MatchSixPhyWorse}{75}
+\newcommand{\MatchSixPhyP}{1.5\times 10^{-5}}
+\newcommand{\MatchThreePhyDiff}{0.7}
+\newcommand{\MatchThreePhyLo}{-0.1}
+\newcommand{\MatchThreePhyHi}{1.6}
+\newcommand{\MatchThreePhyWorse}{55}
+\newcommand{\MatchThreePhyP}{0.044}
+\newcommand{\SlopeHyb}{0.65}
+\newcommand{\SlopeHybLo}{0.57}
+\newcommand{\SlopeHybHi}{0.75}
+\newcommand{\MatchSixHybDiff}{4.0}
+\newcommand{\MatchSixHybWorse}{82}
+\newcommand{\MatchSixHybP}{1.4\times 10^{-6}}
+\newcommand{\MatchThreeHybDiff}{3.2}
+\newcommand{\MatchThreeHybLo}{2.3}
+\newcommand{\MatchThreeHybHi}{4.4}
+\newcommand{\MatchThreeHybWorse}{82}
+\newcommand{\MatchThreeHybP}{4.2\times 10^{-7}}
+\newcommand{\SlopeNoacc}{0.71}
+\newcommand{\SlopeNoaccLo}{0.57}
+\newcommand{\SlopeNoaccHi}{0.86}
+\newcommand{\MatchSixNoaccDiff}{4.4}
+\newcommand{\MatchSixNoaccWorse}{85}
+\newcommand{\MatchSixNoaccP}{5.2\times 10^{-7}}
+\newcommand{\MatchThreeNoaccDiff}{2.0}
+\newcommand{\MatchThreeNoaccLo}{0.6}
+\newcommand{\MatchThreeNoaccHi}{3.1}
+\newcommand{\MatchThreeNoaccWorse}{68}
+\newcommand{\MatchThreeNoaccP}{0.0012}
+\newcommand{\AblPoisDr}{3.0}
+\newcommand{\AblCPosDr}{6.3}
+\newcommand{\AblCVelDr}{6.9}
+\newcommand{\AblCPosVelDr}{7.6}
+\newcommand{\BiasErrTpThreeBZero}{0.100}
+\newcommand{\BiasErrTpSixBZero}{0.000}
+\newcommand{\BiasErrTpSixBThree}{0.100}
+\newcommand{\BiasErrTpNineBZero}{0.000}
+\newcommand{\BiasErrTpNineBSix}{0.100}
+\newcommand{\OnsetFlagged}{96}
+\newcommand{\OnsetHit}{92}
+\newcommand{\OnsetFalse}{28}
+\newcommand{\OnsetErrMed}{0.1}
+\newcommand{\OnsetHitThree}{87}
+\newcommand{\OnsetHitSix}{95}
+\newcommand{\OnsetHitNine}{93}
+\newcommand{\RateQuarterEkf}{6.1}
+\newcommand{\RateQuarterDr}{6.4}
+\newcommand{\RateQuarterPhy}{6.3}
+\newcommand{\RateQuarterHyb}{6.1}
+\newcommand{\RateQuarterNoacc}{7.3}
+\newcommand{\RateQuarterRej}{0}
+\newcommand{\RateQuarterErrCut}{1.5}
+\newcommand{\RateQuarterN}{40}
+\newcommand{\RateQuarterEkfFailNoaid}{40}
+\newcommand{\RateOneEkf}{0.1}
+\newcommand{\RateOneDr}{0.1}
+\newcommand{\RateOnePhy}{0.1}
+\newcommand{\RateOneHyb}{0.1}
+\newcommand{\RateOneNoacc}{0.1}
+\newcommand{\RateOneRej}{0}
+\newcommand{\RateOneErrCut}{6.1}
+\newcommand{\RateOneN}{40}
+\newcommand{\RateOneEkfFailNoaid}{100}
+\newcommand{\EFourN}{100}
+\newcommand{\EFourEkfMed}{3.5}
+\newcommand{\EFourEkfLo}{3.4}
+\newcommand{\EFourEkfHi}{3.6}
+\newcommand{\EFourDrMed}{3.4}
+\newcommand{\EFourDrLo}{3.3}
+\newcommand{\EFourDrHi}{3.5}
+\newcommand{\EFourPhyMed}{4.3}
+\newcommand{\EFourPhyLo}{4.0}
+\newcommand{\EFourPhyHi}{4.8}
+\newcommand{\EFourHybMed}{3.7}
+\newcommand{\EFourHybLo}{3.6}
+\newcommand{\EFourHybHi}{3.9}
+\newcommand{\EFourNoaccMed}{6.1}
+\newcommand{\EFourNoaccLo}{5.5}
+\newcommand{\EFourNoaccHi}{7.1}
+\newcommand{\EFourNoaccvsPhyDiff}{1.5}
+\newcommand{\EFourNoaccvsPhyLo}{1.1}
+\newcommand{\EFourNoaccvsPhyHi}{2.1}
+\newcommand{\EFourNoaccvsPhyP}{7.5\times 10^{-12}}
+\newcommand{\EFourNoaccvsPhyBetter}{88}
+\newcommand{\EFourNoaccvsDrDiff}{2.6}
+\newcommand{\EFourNoaccvsDrLo}{2.0}
+\newcommand{\EFourNoaccvsDrHi}{3.6}
+\newcommand{\EFourNoaccvsDrP}{2.7\times 10^{-16}}
+\newcommand{\EFourNoaccvsDrBetter}{94}
+\newcommand{\EFourPhyvsEkfDiff}{1.0}
+\newcommand{\EFourPhyvsEkfLo}{0.6}
+\newcommand{\EFourPhyvsEkfHi}{1.3}
+\newcommand{\EFourPhyvsEkfP}{3.8\times 10^{-11}}
+\newcommand{\EFourPhyvsEkfBetter}{79}
+\newcommand{\EFourNoaccvsEkfDiff}{2.6}
+\newcommand{\EFourNoaccvsEkfLo}{2.0}
+\newcommand{\EFourNoaccvsEkfHi}{3.4}
+\newcommand{\EFourNoaccvsEkfP}{6.7\times 10^{-17}}
+\newcommand{\EFourNoaccvsEkfBetter}{95}
+\newcommand{\DetThreeRej}{0}
+\newcommand{\DetThreeRatio}{0.09}
+\newcommand{\DetThreeOvertRatio}{0.05}
+\newcommand{\DetThreeN}{60}
+\newcommand{\DetSixRej}{0}
+\newcommand{\DetSixRatio}{0.09}
+\newcommand{\DetSixOvertRatio}{0.06}
+\newcommand{\DetSixN}{60}
+\newcommand{\DetNineRej}{0}
+\newcommand{\DetNineRatio}{0.10}
+\newcommand{\DetNineOvertRatio}{0.07}
+\newcommand{\DetNineN}{60}
+\newcommand{\ExtraSixN}{40}
+\newcommand{\ExtraSixEkf}{2.9}
+\newcommand{\ExtraSixEkfFailNoaid}{85}
+\newcommand{\OacThr}{0.41}
+\newcommand{\OacCalN}{100}
+\newcommand{\DefOvertN}{100}
+\newcommand{\DefOvertFlag}{6}
+\newcommand{\DefOvertErrLoss}{0.4}
+\newcommand{\DefOvertEkfTwo}{4.0}
+\newcommand{\DefOvertEkfFive}{7.1}
+\newcommand{\DefOvertEkfTen}{10.7}
+\newcommand{\DefOvertEkfLo}{6.5}
+\newcommand{\DefOvertEkfHi}{7.7}
+\newcommand{\DefOvertEkfUsable}{85}
+\newcommand{\DefOvertDrTwo}{4.6}
+\newcommand{\DefOvertDrFive}{7.6}
+\newcommand{\DefOvertDrTen}{10.8}
+\newcommand{\DefOvertDrLo}{7.2}
+\newcommand{\DefOvertDrHi}{8.0}
+\newcommand{\DefOvertDrUsable}{94}
+\newcommand{\DefOvertPhyTwo}{3.3}
+\newcommand{\DefOvertPhyFive}{5.6}
+\newcommand{\DefOvertPhyTen}{8.1}
+\newcommand{\DefOvertPhyLo}{5.2}
+\newcommand{\DefOvertPhyHi}{6.0}
+\newcommand{\DefOvertPhyUsable}{62}
+\newcommand{\DefOvertDrOacTwo}{4.6}
+\newcommand{\DefOvertDrOacFive}{7.6}
+\newcommand{\DefOvertDrOacTen}{10.8}
+\newcommand{\DefOvertDrOacLo}{7.2}
+\newcommand{\DefOvertDrOacHi}{8.0}
+\newcommand{\DefOvertDrOacUsable}{92}
+\newcommand{\DefOvertPhyOacTwo}{3.2}
+\newcommand{\DefOvertPhyOacFive}{5.6}
+\newcommand{\DefOvertPhyOacTen}{8.1}
+\newcommand{\DefOvertPhyOacLo}{5.2}
+\newcommand{\DefOvertPhyOacHi}{6.0}
+\newcommand{\DefOvertPhyOacUsable}{62}
+\newcommand{\DefOvertDrGain}{0.0}
+\newcommand{\DefOvertDrGainLo}{0.0}
+\newcommand{\DefOvertDrGainHi}{0.0}
+\newcommand{\DefOvertDrBetter}{2}
+\newcommand{\DefOvertDrWorse}{4}
+\newcommand{\DefOvertDrP}{0.6}
+\newcommand{\DefOvertPhyGain}{0.0}
+\newcommand{\DefOvertPhyGainLo}{0.0}
+\newcommand{\DefOvertPhyGainHi}{0.0}
+\newcommand{\DefOvertPhyBetter}{1}
+\newcommand{\DefOvertPhyWorse}{5}
+\newcommand{\DefOvertPhyP}{0.25}
+\newcommand{\DefThreeN}{60}
+\newcommand{\DefThreeFlag}{75}
+\newcommand{\DefThreeOnsetHit}{98}
+\newcommand{\DefThreeErrLoss}{1.5}
+\newcommand{\DefThreeEkfTwo}{1.0}
+\newcommand{\DefThreeEkfFive}{4.4}
+\newcommand{\DefThreeEkfTen}{7.8}
+\newcommand{\DefThreeEkfLo}{3.9}
+\newcommand{\DefThreeEkfHi}{5.0}
+\newcommand{\DefThreeEkfUsable}{37}
+\newcommand{\DefThreeDrTwo}{0.9}
+\newcommand{\DefThreeDrFive}{4.0}
+\newcommand{\DefThreeDrTen}{7.4}
+\newcommand{\DefThreeDrLo}{3.6}
+\newcommand{\DefThreeDrHi}{4.4}
+\newcommand{\DefThreeDrUsable}{23}
+\newcommand{\DefThreePhyTwo}{1.1}
+\newcommand{\DefThreePhyFive}{5.5}
+\newcommand{\DefThreePhyTen}{8.3}
+\newcommand{\DefThreePhyLo}{4.1}
+\newcommand{\DefThreePhyHi}{5.8}
+\newcommand{\DefThreePhyUsable}{55}
+\newcommand{\DefThreeDrOacTwo}{2.7}
+\newcommand{\DefThreeDrOacFive}{5.4}
+\newcommand{\DefThreeDrOacTen}{8.6}
+\newcommand{\DefThreeDrOacLo}{4.8}
+\newcommand{\DefThreeDrOacHi}{6.2}
+\newcommand{\DefThreeDrOacUsable}{53}
+\newcommand{\DefThreePhyOacTwo}{3.0}
+\newcommand{\DefThreePhyOacFive}{5.9}
+\newcommand{\DefThreePhyOacTen}{8.4}
+\newcommand{\DefThreePhyOacLo}{5.1}
+\newcommand{\DefThreePhyOacHi}{6.3}
+\newcommand{\DefThreePhyOacUsable}{65}
+\newcommand{\DefThreeDrGain}{1.1}
+\newcommand{\DefThreeDrGainLo}{0.5}
+\newcommand{\DefThreeDrGainHi}{2.0}
+\newcommand{\DefThreeDrBetter}{67}
+\newcommand{\DefThreeDrWorse}{8}
+\newcommand{\DefThreeDrP}{1.4\times 10^{-5}}
+\newcommand{\DefThreePhyGain}{0.0}
+\newcommand{\DefThreePhyGainLo}{0.0}
+\newcommand{\DefThreePhyGainHi}{0.3}
+\newcommand{\DefThreePhyBetter}{43}
+\newcommand{\DefThreePhyWorse}{32}
+\newcommand{\DefThreePhyP}{0.44}
+\newcommand{\DefSixN}{100}
+\newcommand{\DefSixFlag}{89}
+\newcommand{\DefSixOnsetHit}{99}
+\newcommand{\DefSixErrLoss}{3.1}
+\newcommand{\DefSixEkfTwo}{0.1}
+\newcommand{\DefSixEkfFive}{2.8}
+\newcommand{\DefSixEkfTen}{7.0}
+\newcommand{\DefSixEkfLo}{2.5}
+\newcommand{\DefSixEkfHi}{3.0}
+\newcommand{\DefSixEkfUsable}{19}
+\newcommand{\DefSixDrTwo}{0.1}
+\newcommand{\DefSixDrFive}{3.1}
+\newcommand{\DefSixDrTen}{8.5}
+\newcommand{\DefSixDrLo}{2.8}
+\newcommand{\DefSixDrHi}{3.6}
+\newcommand{\DefSixDrUsable}{20}
+\newcommand{\DefSixPhyTwo}{0.1}
+\newcommand{\DefSixPhyFive}{3.8}
+\newcommand{\DefSixPhyTen}{7.9}
+\newcommand{\DefSixPhyLo}{3.1}
+\newcommand{\DefSixPhyHi}{4.7}
+\newcommand{\DefSixPhyUsable}{35}
+\newcommand{\DefSixDrOacTwo}{3.3}
+\newcommand{\DefSixDrOacFive}{6.7}
+\newcommand{\DefSixDrOacTen}{9.8}
+\newcommand{\DefSixDrOacLo}{6.1}
+\newcommand{\DefSixDrOacHi}{7.3}
+\newcommand{\DefSixDrOacUsable}{76}
+\newcommand{\DefSixPhyOacTwo}{2.7}
+\newcommand{\DefSixPhyOacFive}{5.6}
+\newcommand{\DefSixPhyOacTen}{8.6}
+\newcommand{\DefSixPhyOacLo}{4.9}
+\newcommand{\DefSixPhyOacHi}{6.2}
+\newcommand{\DefSixPhyOacUsable}{56}
+\newcommand{\DefSixDrGain}{3.2}
+\newcommand{\DefSixDrGainLo}{2.8}
+\newcommand{\DefSixDrGainHi}{3.8}
+\newcommand{\DefSixDrBetter}{73}
+\newcommand{\DefSixDrWorse}{16}
+\newcommand{\DefSixDrP}{5.8\times 10^{-10}}
+\newcommand{\DefSixPhyGain}{1.5}
+\newcommand{\DefSixPhyGainLo}{0.6}
+\newcommand{\DefSixPhyGainHi}{1.8}
+\newcommand{\DefSixPhyBetter}{66}
+\newcommand{\DefSixPhyWorse}{23}
+\newcommand{\DefSixPhyP}{8.6\times 10^{-7}}
+\newcommand{\DefNineN}{60}
+\newcommand{\DefNineFlag}{90}
+\newcommand{\DefNineOnsetHit}{98}
+\newcommand{\DefNineErrLoss}{4.6}
+\newcommand{\DefNineEkfTwo}{0.1}
+\newcommand{\DefNineEkfFive}{0.8}
+\newcommand{\DefNineEkfTen}{8.6}
+\newcommand{\DefNineEkfLo}{0.7}
+\newcommand{\DefNineEkfHi}{1.1}
+\newcommand{\DefNineEkfUsable}{12}
+\newcommand{\DefNineDrTwo}{0.1}
+\newcommand{\DefNineDrFive}{0.8}
+\newcommand{\DefNineDrTen}{9.0}
+\newcommand{\DefNineDrLo}{0.7}
+\newcommand{\DefNineDrHi}{1.1}
+\newcommand{\DefNineDrUsable}{12}
+\newcommand{\DefNinePhyTwo}{0.1}
+\newcommand{\DefNinePhyFive}{0.8}
+\newcommand{\DefNinePhyTen}{7.0}
+\newcommand{\DefNinePhyLo}{0.6}
+\newcommand{\DefNinePhyHi}{1.1}
+\newcommand{\DefNinePhyUsable}{15}
+\newcommand{\DefNineDrOacTwo}{2.9}
+\newcommand{\DefNineDrOacFive}{6.7}
+\newcommand{\DefNineDrOacTen}{9.7}
+\newcommand{\DefNineDrOacLo}{5.8}
+\newcommand{\DefNineDrOacHi}{7.3}
+\newcommand{\DefNineDrOacUsable}{73}
+\newcommand{\DefNinePhyOacTwo}{2.2}
+\newcommand{\DefNinePhyOacFive}{5.5}
+\newcommand{\DefNinePhyOacTen}{8.2}
+\newcommand{\DefNinePhyOacLo}{4.3}
+\newcommand{\DefNinePhyOacHi}{5.9}
+\newcommand{\DefNinePhyOacUsable}{52}
+\newcommand{\DefNineDrGain}{5.2}
+\newcommand{\DefNineDrGainLo}{4.5}
+\newcommand{\DefNineDrGainHi}{5.8}
+\newcommand{\DefNineDrBetter}{77}
+\newcommand{\DefNineDrWorse}{12}
+\newcommand{\DefNineDrP}{3.4\times 10^{-9}}
+\newcommand{\DefNinePhyGain}{4.3}
+\newcommand{\DefNinePhyGainLo}{3.0}
+\newcommand{\DefNinePhyGainHi}{5.1}
+\newcommand{\DefNinePhyBetter}{78}
+\newcommand{\DefNinePhyWorse}{12}
+\newcommand{\DefNinePhyP}{2\times 10^{-7}}
+\newcommand{\DefRampN}{100}
+\newcommand{\DefRampFlag}{4}
+\newcommand{\DefRampOnsetHit}{50}
+\newcommand{\DefRampErrLoss}{3.0}
+\newcommand{\DefRampEkfTwo}{0.1}
+\newcommand{\DefRampEkfFive}{2.0}
+\newcommand{\DefRampEkfTen}{5.2}
+\newcommand{\DefRampEkfLo}{1.8}
+\newcommand{\DefRampEkfHi}{2.2}
+\newcommand{\DefRampEkfUsable}{6}
+\newcommand{\DefRampDrTwo}{0.1}
+\newcommand{\DefRampDrFive}{1.9}
+\newcommand{\DefRampDrTen}{4.8}
+\newcommand{\DefRampDrLo}{1.7}
+\newcommand{\DefRampDrHi}{2.0}
+\newcommand{\DefRampDrUsable}{1}
+\newcommand{\DefRampPhyTwo}{0.1}
+\newcommand{\DefRampPhyFive}{2.2}
+\newcommand{\DefRampPhyTen}{6.3}
+\newcommand{\DefRampPhyLo}{2.0}
+\newcommand{\DefRampPhyHi}{2.7}
+\newcommand{\DefRampPhyUsable}{15}
+\newcommand{\DefRampDrOacTwo}{0.1}
+\newcommand{\DefRampDrOacFive}{1.9}
+\newcommand{\DefRampDrOacTen}{4.8}
+\newcommand{\DefRampDrOacLo}{1.7}
+\newcommand{\DefRampDrOacHi}{2.0}
+\newcommand{\DefRampDrOacUsable}{1}
+\newcommand{\DefRampPhyOacTwo}{0.1}
+\newcommand{\DefRampPhyOacFive}{2.2}
+\newcommand{\DefRampPhyOacTen}{6.2}
+\newcommand{\DefRampPhyOacLo}{2.0}
+\newcommand{\DefRampPhyOacHi}{2.6}
+\newcommand{\DefRampPhyOacUsable}{14}
+\newcommand{\DefRampDrGain}{0.0}
+\newcommand{\DefRampDrGainLo}{0.0}
+\newcommand{\DefRampDrGainHi}{0.0}
+\newcommand{\DefRampDrBetter}{1}
+\newcommand{\DefRampDrWorse}{3}
+\newcommand{\DefRampDrP}{0.27}
+\newcommand{\DefRampPhyGain}{0.0}
+\newcommand{\DefRampPhyGainLo}{0.0}
+\newcommand{\DefRampPhyGainHi}{0.0}
+\newcommand{\DefRampPhyBetter}{2}
+\newcommand{\DefRampPhyWorse}{2}
+\newcommand{\DefRampPhyP}{0.47}
+\newcommand{\ESixN}{100}
+\newcommand{\ESixEkfTwoBase}{4.0}
+\newcommand{\ESixEkfTwoSpoof}{0.1}
+\newcommand{\ESixEkfTwoLoss}{3.9}
+\newcommand{\ESixEkfTwoLossLo}{3.6}
+\newcommand{\ESixEkfTwoLossHi}{4.2}
+\newcommand{\ESixEkfFiveBase}{7.1}
+\newcommand{\ESixEkfFiveSpoof}{2.8}
+\newcommand{\ESixEkfFiveLoss}{4.0}
+\newcommand{\ESixEkfFiveLossLo}{3.4}
+\newcommand{\ESixEkfFiveLossHi}{4.5}
+\newcommand{\ESixEkfTenBase}{10.7}
+\newcommand{\ESixEkfTenSpoof}{7.0}
+\newcommand{\ESixEkfTenLoss}{3.1}
+\newcommand{\ESixEkfTenLossLo}{2.5}
+\newcommand{\ESixEkfTenLossHi}{4.0}
+\newcommand{\ESixDrTwoBase}{4.6}
+\newcommand{\ESixDrTwoSpoof}{0.1}
+\newcommand{\ESixDrTwoLoss}{4.5}
+\newcommand{\ESixDrTwoLossLo}{3.9}
+\newcommand{\ESixDrTwoLossHi}{5.0}
+\newcommand{\ESixDrFiveBase}{7.6}
+\newcommand{\ESixDrFiveSpoof}{3.1}
+\newcommand{\ESixDrFiveLoss}{4.0}
+\newcommand{\ESixDrFiveLossLo}{3.6}
+\newcommand{\ESixDrFiveLossHi}{4.9}
+\newcommand{\ESixDrTenBase}{10.8}
+\newcommand{\ESixDrTenSpoof}{8.5}
+\newcommand{\ESixDrTenLoss}{2.1}
+\newcommand{\ESixDrTenLossLo}{1.5}
+\newcommand{\ESixDrTenLossHi}{2.5}
+\newcommand{\ESixPhyTwoBase}{3.3}
+\newcommand{\ESixPhyTwoSpoof}{0.1}
+\newcommand{\ESixPhyTwoLoss}{3.2}
+\newcommand{\ESixPhyTwoLossLo}{2.9}
+\newcommand{\ESixPhyTwoLossHi}{3.4}
+\newcommand{\ESixPhyFiveBase}{5.6}
+\newcommand{\ESixPhyFiveSpoof}{3.8}
+\newcommand{\ESixPhyFiveLoss}{1.9}
+\newcommand{\ESixPhyFiveLossLo}{1.4}
+\newcommand{\ESixPhyFiveLossHi}{2.3}
+\newcommand{\ESixPhyTenBase}{8.1}
+\newcommand{\ESixPhyTenSpoof}{7.9}
+\newcommand{\ESixPhyTenLoss}{0.8}
+\newcommand{\ESixPhyTenLossLo}{0.1}
+\newcommand{\ESixPhyTenLossHi}{1.7}
+\newcommand{\ESevenN}{100}
+\newcommand{\ESevenEkfDiff}{-0.7}
+\newcommand{\ESevenEkfLo}{-0.9}
+\newcommand{\ESevenEkfHi}{-0.5}
+\newcommand{\ESevenEkfP}{6.7\times 10^{-9}}
+\newcommand{\ESevenDrDiff}{-1.2}
+\newcommand{\ESevenDrLo}{-1.6}
+\newcommand{\ESevenDrHi}{-0.8}
+\newcommand{\ESevenDrP}{1.6\times 10^{-15}}
+\newcommand{\ESevenPhyDiff}{-0.9}
+\newcommand{\ESevenPhyLo}{-1.3}
+\newcommand{\ESevenPhyHi}{-0.6}
+\newcommand{\ESevenPhyP}{3\times 10^{-9}}
+\newcommand{\ESevenDrOacDiff}{-4.6}
+\newcommand{\ESevenDrOacLo}{-5.2}
+\newcommand{\ESevenDrOacHi}{-4.2}
+\newcommand{\ESevenDrOacP}{2.8\times 10^{-17}}
+\newcommand{\ModAEkf}{0.21}
+\newcommand{\ModADr}{0.13}
+\newcommand{\ModCalN}{100}
+\newcommand{\ModCells}{45}
+\newcommand{\ModRsq}{0.92}
+\newcommand{\ModCellMae}{0.64}
+\newcommand{\ModCoreCells}{26}
+\newcommand{\ModCoreRsq}{0.83}
+\newcommand{\ModRhoOvert}{0.03}
+\newcommand{\ModRhoThree}{0.65}
+\newcommand{\ModRhoSix}{0.72}
+\newcommand{\ModRhoNine}{0.97}
+\newcommand{\ModRhoRamp}{0.91}
+\newcommand{\ModPerfectOvert}{17.0}
+\newcommand{\ModPerfectThree}{5.8}
+\newcommand{\ModPerfectSix}{3.0}
+\newcommand{\ModPerfectNine}{0.7}
+\newcommand{\ModPerfectRamp}{2.2}
+\newcommand{\ModEkfTwoRho}{0.99}
+\newcommand{\ModEkfTwoMae}{0.0}
+\newcommand{\ModEkfTwoWithin}{88}
+\newcommand{\ModEkfFiveRho}{0.87}
+\newcommand{\ModEkfFiveMae}{0.4}
+\newcommand{\ModEkfFiveWithin}{70}
+\newcommand{\ModEkfTenRho}{0.66}
+\newcommand{\ModEkfTenMae}{1.5}
+\newcommand{\ModEkfTenWithin}{40}
+\newcommand{\ModEkfOvertAct}{7.1}
+\newcommand{\ModEkfOvertPred}{5.6}
+\newcommand{\ModEkfOvertDp}{0.4}
+\newcommand{\ModEkfOvertDv}{0.28}
+\newcommand{\ModEkfThreeAct}{4.4}
+\newcommand{\ModEkfThreePred}{3.8}
+\newcommand{\ModEkfThreeDp}{1.5}
+\newcommand{\ModEkfThreeDv}{0.58}
+\newcommand{\ModEkfSixAct}{2.8}
+\newcommand{\ModEkfSixPred}{2.3}
+\newcommand{\ModEkfSixDp}{3.1}
+\newcommand{\ModEkfSixDv}{0.65}
+\newcommand{\ModEkfNineAct}{0.8}
+\newcommand{\ModEkfNinePred}{0.7}
+\newcommand{\ModEkfNineDp}{4.6}
+\newcommand{\ModEkfNineDv}{0.54}
+\newcommand{\ModEkfRampAct}{2.0}
+\newcommand{\ModEkfRampPred}{1.9}
+\newcommand{\ModEkfRampDp}{3.0}
+\newcommand{\ModEkfRampDv}{0.94}
+\newcommand{\ModDrTwoRho}{0.99}
+\newcommand{\ModDrTwoMae}{0.0}
+\newcommand{\ModDrTwoWithin}{87}
+\newcommand{\ModDrFiveRho}{0.86}
+\newcommand{\ModDrFiveMae}{0.4}
+\newcommand{\ModDrFiveWithin}{69}
+\newcommand{\ModDrTenRho}{0.52}
+\newcommand{\ModDrTenMae}{1.6}
+\newcommand{\ModDrTenWithin}{34}
+\newcommand{\ModDrOvertAct}{7.6}
+\newcommand{\ModDrOvertPred}{6.8}
+\newcommand{\ModDrOvertDp}{0.4}
+\newcommand{\ModDrOvertDv}{0.28}
+\newcommand{\ModDrThreeAct}{4.0}
+\newcommand{\ModDrThreePred}{4.3}
+\newcommand{\ModDrThreeDp}{1.5}
+\newcommand{\ModDrThreeDv}{0.58}
+\newcommand{\ModDrSixAct}{3.1}
+\newcommand{\ModDrSixPred}{2.5}
+\newcommand{\ModDrSixDp}{3.1}
+\newcommand{\ModDrSixDv}{0.65}
+\newcommand{\ModDrNineAct}{0.8}
+\newcommand{\ModDrNinePred}{0.8}
+\newcommand{\ModDrNineDp}{4.6}
+\newcommand{\ModDrNineDv}{0.54}
+\newcommand{\ModDrRampAct}{1.9}
+\newcommand{\ModDrRampPred}{2.0}
+\newcommand{\ModDrRampDp}{3.0}
+\newcommand{\ModDrRampDv}{0.94}
+\newcommand{\ModDrOacTwoRho}{0.85}
+\newcommand{\ModDrOacTwoMae}{0.3}
+\newcommand{\ModDrOacTwoWithin}{72}
+\newcommand{\ModDrOacFiveRho}{0.68}
+\newcommand{\ModDrOacFiveMae}{0.9}
+\newcommand{\ModDrOacFiveWithin}{54}
+\newcommand{\ModDrOacTenRho}{0.54}
+\newcommand{\ModDrOacTenMae}{1.8}
+\newcommand{\ModDrOacTenWithin}{33}
+\newcommand{\ModDrOacOvertAct}{7.6}
+\newcommand{\ModDrOacOvertPred}{6.8}
+\newcommand{\ModDrOacOvertDp}{0.4}
+\newcommand{\ModDrOacOvertDv}{0.28}
+\newcommand{\ModDrOacThreeAct}{5.4}
+\newcommand{\ModDrOacThreePred}{6.2}
+\newcommand{\ModDrOacThreeDp}{0.7}
+\newcommand{\ModDrOacThreeDv}{0.35}
+\newcommand{\ModDrOacSixAct}{6.7}
+\newcommand{\ModDrOacSixPred}{6.2}
+\newcommand{\ModDrOacSixDp}{0.7}
+\newcommand{\ModDrOacSixDv}{0.35}
+\newcommand{\ModDrOacNineAct}{6.7}
+\newcommand{\ModDrOacNinePred}{6.1}
+\newcommand{\ModDrOacNineDp}{1.0}
+\newcommand{\ModDrOacNineDv}{0.32}
+\newcommand{\ModDrOacRampAct}{1.9}
+\newcommand{\ModDrOacRampPred}{2.0}
+\newcommand{\ModDrOacRampDp}{3.0}
+\newcommand{\ModDrOacRampDv}{0.94}
+\newcommand{\ClThr}{0.375}
+\newcommand{\ClCalN}{60}
+\newcommand{\ClOvertN}{60}
+\newcommand{\ClOvertFired}{10}
+\newcommand{\ClOvertFiredN}{6}
+\newcommand{\ClOvertBase}{7.3}
+\newcommand{\ClOvertOac}{7.3}
+\newcommand{\ClOvertBaseFail}{13}
+\newcommand{\ClOvertOacFail}{23}
+\newcommand{\ClOvertDiff}{-0.9}
+\newcommand{\ClOvertDiffLo}{-1.7}
+\newcommand{\ClOvertDiffHi}{0.6}
+\newcommand{\ClOvertDiffP}{0.41}
+\newcommand{\ClOvertBetter}{40}
+\newcommand{\ClOvertFiredBaseFail}{17}
+\newcommand{\ClOvertFiredOacFail}{83}
+\newcommand{\ClOvertQuietBaseFail}{13}
+\newcommand{\ClOvertQuietOacFail}{17}
+\newcommand{\ClThreeN}{60}
+\newcommand{\ClThreeFired}{97}
+\newcommand{\ClThreeFiredN}{58}
+\newcommand{\ClThreeBase}{4.4}
+\newcommand{\ClThreeOac}{6.7}
+\newcommand{\ClThreeBaseFail}{63}
+\newcommand{\ClThreeOacFail}{18}
+\newcommand{\ClThreeDiff}{1.7}
+\newcommand{\ClThreeDiffLo}{1.0}
+\newcommand{\ClThreeDiffHi}{2.4}
+\newcommand{\ClThreeDiffP}{0.0017}
+\newcommand{\ClThreeBetter}{70}
+\newcommand{\ClThreeFiredBaseFail}{62}
+\newcommand{\ClThreeFiredOacFail}{16}
+\newcommand{\ClThreeQuietBaseFail}{100}
+\newcommand{\ClThreeQuietOacFail}{100}
+\newcommand{\ClThreeOnsetHit}{100}
+\newcommand{\ClSixN}{60}
+\newcommand{\ClSixFired}{92}
+\newcommand{\ClSixFiredN}{55}
+\newcommand{\ClSixBase}{2.8}
+\newcommand{\ClSixOac}{6.6}
+\newcommand{\ClSixBaseFail}{78}
+\newcommand{\ClSixOacFail}{23}
+\newcommand{\ClSixDiff}{3.2}
+\newcommand{\ClSixDiffLo}{1.9}
+\newcommand{\ClSixDiffHi}{4.3}
+\newcommand{\ClSixDiffP}{1.7\times 10^{-7}}
+\newcommand{\ClSixBetter}{82}
+\newcommand{\ClSixFiredBaseFail}{76}
+\newcommand{\ClSixFiredOacFail}{16}
+\newcommand{\ClSixQuietBaseFail}{100}
+\newcommand{\ClSixQuietOacFail}{100}
+\newcommand{\ClSixOnsetHit}{98}
+\newcommand{\ClNineN}{60}
+\newcommand{\ClNineFired}{93}
+\newcommand{\ClNineFiredN}{56}
+\newcommand{\ClNineBase}{0.8}
+\newcommand{\ClNineOac}{5.9}
+\newcommand{\ClNineBaseFail}{88}
+\newcommand{\ClNineOacFail}{40}
+\newcommand{\ClNineDiff}{3.8}
+\newcommand{\ClNineDiffLo}{2.7}
+\newcommand{\ClNineDiffHi}{5.4}
+\newcommand{\ClNineDiffP}{3.4\times 10^{-7}}
+\newcommand{\ClNineBetter}{78}
+\newcommand{\ClNineFiredBaseFail}{89}
+\newcommand{\ClNineFiredOacFail}{38}
+\newcommand{\ClNineQuietBaseFail}{75}
+\newcommand{\ClNineQuietOacFail}{75}
+\newcommand{\ClNineOnsetHit}{98}
+\newcommand{\ClRampN}{60}
+\newcommand{\ClRampFired}{12}
+\newcommand{\ClRampFiredN}{7}
+\newcommand{\ClRampBase}{2.1}
+\newcommand{\ClRampOac}{2.0}
+\newcommand{\ClRampBaseFail}{90}
+\newcommand{\ClRampOacFail}{97}
+\newcommand{\ClRampDiff}{-0.1}
+\newcommand{\ClRampDiffLo}{-0.4}
+\newcommand{\ClRampDiffHi}{0.2}
+\newcommand{\ClRampDiffP}{0.16}
+\newcommand{\ClRampBetter}{47}
+\newcommand{\ClRampFiredBaseFail}{100}
+\newcommand{\ClRampFiredOacFail}{86}
+\newcommand{\ClRampQuietBaseFail}{89}
+\newcommand{\ClRampQuietOacFail}{98}
+\newcommand{\ClRampOnsetHit}{29}
+\newcommand{\WinOvertN}{100}
+\newcommand{\WinOvertMed}{5.0}
+\newcommand{\WinOvertLo}{4.9}
+\newcommand{\WinOvertHi}{5.0}
+\newcommand{\WinOvertLeft}{15}
+\newcommand{\WinOvertLeftFive}{15}
+\newcommand{\WinOvertBlind}{5.1}
+\newcommand{\WinThreeN}{60}
+\newcommand{\WinThreeMed}{5.0}
+\newcommand{\WinThreeLo}{5.0}
+\newcommand{\WinThreeHi}{5.0}
+\newcommand{\WinThreeLeft}{63}
+\newcommand{\WinThreeLeftFive}{63}
+\newcommand{\WinThreeBlind}{5.0}
+\newcommand{\WinSixN}{100}
+\newcommand{\WinSixMed}{5.0}
+\newcommand{\WinSixLo}{5.0}
+\newcommand{\WinSixHi}{5.0}
+\newcommand{\WinSixLeft}{81}
+\newcommand{\WinSixLeftFive}{81}
+\newcommand{\WinSixBlind}{5.1}
+\newcommand{\WinNineN}{60}
+\newcommand{\WinNineMed}{5.0}
+\newcommand{\WinNineLo}{5.0}
+\newcommand{\WinNineHi}{5.0}
+\newcommand{\WinNineLeft}{88}
+\newcommand{\WinNineLeftFive}{88}
+\newcommand{\WinNineBlind}{5.0}
+\newcommand{\WinRampN}{100}
+\newcommand{\WinRampMed}{5.0}
+\newcommand{\WinRampLo}{5.0}
+\newcommand{\WinRampHi}{5.0}
+\newcommand{\WinRampLeft}{94}
+\newcommand{\WinRampLeftFive}{94}
+\newcommand{\WinRampBlind}{5.0}
+\newcommand{\RbThreeBThreeDr}{0.1}
+\newcommand{\RbThreeBThreeDrLo}{-0.4}
+\newcommand{\RbThreeBThreeDrHi}{0.9}
+\newcommand{\RbThreeBThreePhy}{-2.5}
+\newcommand{\RbThreeBThreePhyLo}{-3.2}
+\newcommand{\RbThreeBThreePhyHi}{-1.5}
+\newcommand{\RbThreeBThreeHyb}{0.2}
+\newcommand{\RbThreeBThreeHybLo}{-0.3}
+\newcommand{\RbThreeBThreeHybHi}{0.9}
+\newcommand{\RbThreeBThreeNoacc}{-0.3}
+\newcommand{\RbThreeBThreeNoaccLo}{-0.8}
+\newcommand{\RbThreeBThreeNoaccHi}{0.1}
+\newcommand{\RbThreeOracleDr}{0.2}
+\newcommand{\RbThreeOracleDrLo}{-0.4}
+\newcommand{\RbThreeOracleDrHi}{0.9}
+\newcommand{\RbThreeOraclePhy}{-2.7}
+\newcommand{\RbThreeOraclePhyLo}{-3.3}
+\newcommand{\RbThreeOraclePhyHi}{-1.7}
+\newcommand{\RbThreeOracleHyb}{0.2}
+\newcommand{\RbThreeOracleHybLo}{-0.4}
+\newcommand{\RbThreeOracleHybHi}{0.9}
+\newcommand{\RbThreeOracleNoacc}{-0.4}
+\newcommand{\RbThreeOracleNoaccLo}{-1.1}
+\newcommand{\RbThreeOracleNoaccHi}{0.2}
+\newcommand{\RbSixBThreeDr}{-1.7}
+\newcommand{\RbSixBThreeDrLo}{-2.2}
+\newcommand{\RbSixBThreeDrHi}{-1.4}
+\newcommand{\RbSixBThreePhy}{-1.6}
+\newcommand{\RbSixBThreePhyLo}{-2.6}
+\newcommand{\RbSixBThreePhyHi}{-0.9}
+\newcommand{\RbSixBThreeHyb}{-1.1}
+\newcommand{\RbSixBThreeHybLo}{-1.2}
+\newcommand{\RbSixBThreeHybHi}{-0.5}
+\newcommand{\RbSixBThreeNoacc}{-0.3}
+\newcommand{\RbSixBThreeNoaccLo}{-1.3}
+\newcommand{\RbSixBThreeNoaccHi}{1.0}
+\newcommand{\RbSixOracleDr}{-2.2}
+\newcommand{\RbSixOracleDrLo}{-2.5}
+\newcommand{\RbSixOracleDrHi}{-1.2}
+\newcommand{\RbSixOraclePhy}{-3.3}
+\newcommand{\RbSixOraclePhyLo}{-4.3}
+\newcommand{\RbSixOraclePhyHi}{-2.2}
+\newcommand{\RbSixOracleHyb}{-1.0}
+\newcommand{\RbSixOracleHybLo}{-1.6}
+\newcommand{\RbSixOracleHybHi}{-0.5}
+\newcommand{\RbSixOracleNoacc}{-1.2}
+\newcommand{\RbSixOracleNoaccLo}{-2.3}
+\newcommand{\RbSixOracleNoaccHi}{-0.1}
+\newcommand{\FrOvertN}{119}
+\newcommand{\FrOvertFired}{10}
+\newcommand{\FrOvertFiredK}{12}
+\newcommand{\FrOvertFiredLo}{5}
+\newcommand{\FrOvertFiredHi}{17}
+\newcommand{\FrOvertFailOff}{17}
+\newcommand{\FrOvertFailOn}{17}
+\newcommand{\FrOvertFailDiff}{0}
+\newcommand{\FrOvertFailDiffLo}{-9}
+\newcommand{\FrOvertFailDiffHi}{9}
+\newcommand{\FrOvertHOff}{6.9}
+\newcommand{\FrOvertHOn}{7.1}
+\newcommand{\FrOvertDh}{0.2}
+\newcommand{\FrOvertDhLo}{-0.3}
+\newcommand{\FrOvertDhHi}{0.9}
+\newcommand{\FrOvertDhP}{0.79}
+\newcommand{\FrOvertFailOnFired}{67}
+\newcommand{\FrOvertFailOffFired}{8}
+\newcommand{\FrSixN}{60}
+\newcommand{\FrSixFired}{98}
+\newcommand{\FrSixFiredK}{59}
+\newcommand{\FrSixFiredLo}{91}
+\newcommand{\FrSixFiredHi}{100}
+\newcommand{\FrSixFailOff}{87}
+\newcommand{\FrSixFailOn}{18}
+\newcommand{\FrSixFailDiff}{-68}
+\newcommand{\FrSixFailDiffLo}{-80}
+\newcommand{\FrSixFailDiffHi}{-55}
+\newcommand{\FrSixHOff}{2.8}
+\newcommand{\FrSixHOn}{6.1}
+\newcommand{\FrSixDh}{3.2}
+\newcommand{\FrSixDhLo}{2.8}
+\newcommand{\FrSixDhHi}{4.3}
+\newcommand{\FrSixDhP}{5.5\times 10^{-9}}
+\newcommand{\FrSixFailOnFired}{17}
+\newcommand{\FrSixFailOffFired}{86}
+\newcommand{\FrCostPts}{6}
+\newcommand{\FrBreakEven}{8}
+\newcommand{\FrBreakEvenDirectHi}{12}
+\newcommand{\RocCalN}{159}
+\newcommand{\RocTestN}{140}
+\newcommand{\RocSpoofN}{180}
+\newcommand{\RocAuc}{0.99}
+\newcommand{\RocAucLo}{0.98}
+\newcommand{\RocAucHi}{0.99}
+\newcommand{\RocThrFive}{0.40}
+\newcommand{\RocTestFaFive}{1}
+\newcommand{\RocDetSixFive}{89}
+\newcommand{\RocThrTen}{0.37}
+\newcommand{\RocTestFaTen}{9}
+\newcommand{\RocDetSixTen}{96}
+\newcommand{\RocOpThr}{0.38}
+\newcommand{\RocOpDetSix}{93}
+\newcommand{\RocOpDetThree}{97}
+\newcommand{\RocOpDetNine}{93}
+\newcommand{\VtwoFitN}{40}
+\newcommand{\VtwoCT}{1.57}
+\newcommand{\VtwoCD}{0.22}
+\newcommand{\VtwoOvertN}{40}
+\newcommand{\VtwoOvertErrLoss}{0.3}
+\newcommand{\VtwoOvertEkf}{7.8}
+\newcommand{\VtwoOvertEkfLo}{6.7}
+\newcommand{\VtwoOvertEkfHi}{9.0}
+\newcommand{\VtwoOvertEkfFail}{5}
+\newcommand{\VtwoOvertDr}{7.7}
+\newcommand{\VtwoOvertDrLo}{7.1}
+\newcommand{\VtwoOvertDrHi}{9.5}
+\newcommand{\VtwoOvertDrFail}{8}
+\newcommand{\VtwoOvertPhy}{5.5}
+\newcommand{\VtwoOvertPhyLo}{5.1}
+\newcommand{\VtwoOvertPhyHi}{6.7}
+\newcommand{\VtwoOvertPhyFail}{35}
+\newcommand{\VtwoThreeN}{30}
+\newcommand{\VtwoThreeErrLoss}{1.5}
+\newcommand{\VtwoThreeEkf}{4.6}
+\newcommand{\VtwoThreeEkfLo}{3.8}
+\newcommand{\VtwoThreeEkfHi}{5.5}
+\newcommand{\VtwoThreeEkfFail}{53}
+\newcommand{\VtwoThreeDr}{3.9}
+\newcommand{\VtwoThreeDrLo}{3.7}
+\newcommand{\VtwoThreeDrHi}{4.6}
+\newcommand{\VtwoThreeDrFail}{70}
+\newcommand{\VtwoThreePhy}{5.0}
+\newcommand{\VtwoThreePhyLo}{3.9}
+\newcommand{\VtwoThreePhyHi}{7.5}
+\newcommand{\VtwoThreePhyFail}{53}
+\newcommand{\VtwoSixN}{40}
+\newcommand{\VtwoSixErrLoss}{3.1}
+\newcommand{\VtwoSixEkf}{3.0}
+\newcommand{\VtwoSixEkfLo}{2.4}
+\newcommand{\VtwoSixEkfHi}{3.7}
+\newcommand{\VtwoSixEkfFail}{75}
+\newcommand{\VtwoSixDr}{3.2}
+\newcommand{\VtwoSixDrLo}{2.8}
+\newcommand{\VtwoSixDrHi}{4.1}
+\newcommand{\VtwoSixDrFail}{70}
+\newcommand{\VtwoSixPhy}{4.0}
+\newcommand{\VtwoSixPhyLo}{2.7}
+\newcommand{\VtwoSixPhyHi}{6.1}
+\newcommand{\VtwoSixPhyFail}{60}
+\newcommand{\VtwoNineN}{30}
+\newcommand{\VtwoNineErrLoss}{4.6}
+\newcommand{\VtwoNineEkf}{0.9}
+\newcommand{\VtwoNineEkfLo}{0.7}
+\newcommand{\VtwoNineEkfHi}{1.3}
+\newcommand{\VtwoNineEkfFail}{87}
+\newcommand{\VtwoNineDr}{0.9}
+\newcommand{\VtwoNineDrLo}{0.7}
+\newcommand{\VtwoNineDrHi}{1.5}
+\newcommand{\VtwoNineDrFail}{83}
+\newcommand{\VtwoNinePhy}{0.8}
+\newcommand{\VtwoNinePhyLo}{0.6}
+\newcommand{\VtwoNinePhyHi}{1.5}
+\newcommand{\VtwoNinePhyFail}{80}
+\newcommand{\VtwoMatchN}{40}
+\newcommand{\VtwoMatchEkf}{4.3}
+\newcommand{\VtwoMatchEkfLo}{4.0}
+\newcommand{\VtwoMatchEkfHi}{5.9}
+\newcommand{\VtwoMatchDr}{4.4}
+\newcommand{\VtwoMatchDrLo}{2.8}
+\newcommand{\VtwoMatchDrHi}{5.0}
+\newcommand{\VtwoMatchPhy}{1.2}
+\newcommand{\VtwoMatchPhyLo}{0.0}
+\newcommand{\VtwoMatchPhyHi}{3.0}
+\newcommand{\GenPaperParamsK}{66}
+\newcommand{\GenBigParamsK}{463}
+\newcommand{\GenDeepParamsK}{336}
+\newcommand{\GenBigX}{7}
+\newcommand{\GenDeepX}{5}
+\newcommand{\GenTrainIters}{700}
+\newcommand{\GenDrEOne}{7.6}
+\newcommand{\GenDrEFour}{3.4}
+\newcommand{\GenPhyEOne}{5.6}
+\newcommand{\GenPhyEFour}{4.3}
+\newcommand{\GenHybEOne}{7.1}
+\newcommand{\GenHybEFour}{3.7}
+\newcommand{\GenNoaccEOne}{7.4}
+\newcommand{\GenNoaccEFour}{6.1}
+\newcommand{\GenBigHybEOne}{7.1}
+\newcommand{\GenBigHybEFour}{3.6}
+\newcommand{\GenBigNoaccEOne}{7.5}
+\newcommand{\GenBigNoaccEFour}{5.5}
+\newcommand{\GenDeepHybEOne}{7.0}
+\newcommand{\GenDeepHybEFour}{3.7}
+\newcommand{\GenDeepNoaccEOne}{7.5}
+\newcommand{\GenDeepNoaccEFour}{6.2}
+\newcommand{\GenBiasHybEOne}{7.0}
+\newcommand{\GenBiasHybEFour}{3.7}
+\newcommand{\EkfVN}{40}
+\newcommand{\EkfVOvertN}{20}
+\newcommand{\EkfVFlag}{0}
+\newcommand{\EkfVFlagHi}{9}
+\newcommand{\EkfVInnovMed}{0.01}
+\newcommand{\EkfVInnovHi}{0.02}
+\newcommand{\EkfVErrLoss}{3.6}
+\newcommand{\EkfVHorizon}{2.3}
+\newcommand{\EkfVOvertHorizon}{6.4}
+\newcommand{\RampKinkDet}{5}
+\newcommand{\RampStepDet}{4}
+\newcommand{\RampKinkFa}{9}
+\newcommand{\FlowSigma}{0.20}
+\newcommand{\FlowThr}{0.175}
+\newcommand{\FlowWin}{2}
+\newcommand{\FlowPersist}{2}
+\newcommand{\FlowFa}{4}
+\newcommand{\FlowConstDet}{100}
+\newcommand{\FlowRampDet}{100}
+\newcommand{\FlowConstLat}{2.7}
+\newcommand{\FlowRampLat}{3.9}
+\newcommand{\FlowOffErr}{0.09}
+\newcommand{\FlowFaLo}{2}
+\newcommand{\FlowFaHi}{6}
+\newcommand{\FlowNoiseLo}{0.10}
+\newcommand{\FlowNoiseHi}{0.30}
+\newcommand{\FlowSweepN}{100}
+\newcommand{\FlowRobTDet}{100}
+\newcommand{\FlowRobTRampDet}{100}
+\newcommand{\FlowRobTFa}{4}
+\newcommand{\FlowRobArDet}{96}
+\newcommand{\FlowRobArRampDet}{94}
+\newcommand{\FlowRobArThr}{0.32}
+\newcommand{\FlowRobArFa}{4}
+\newcommand{\FlowRQuarterDet}{95}
+\newcommand{\FlowRQuarterLat}{3.4}
+\newcommand{\FlowRQuarterN}{40}
+\newcommand{\FlowROneDet}{100}
+\newcommand{\FlowROneLat}{2.3}
+\newcommand{\FlowFloor}{0.17}
+\newcommand{\FlowSetCells}{9}
+\newcommand{\FlowSetConstMin}{100}
+\newcommand{\FlowSetFaLo}{1}
+\newcommand{\FlowSetFaHi}{7}
+\newcommand{\FlowSetWinLo}{1}
+\newcommand{\FlowSetWinHi}{3}
+\newcommand{\FlowSetPerLo}{1}
+\newcommand{\FlowSetPerHi}{3}
+\newcommand{\FcOvertFired}{4}
+\newcommand{\FcOvertBase}{7.6}
+\newcommand{\FcOvertCorr}{7.6}
+\newcommand{\FcOvertUseBase}{94}
+\newcommand{\FcOvertUseCorr}{93}
+\newcommand{\FcOvertGain}{0.0}
+\newcommand{\FcOvertGainLo}{0.0}
+\newcommand{\FcOvertGainHi}{0.0}
+\newcommand{\FcOvertN}{100}
+\newcommand{\FcThreeFired}{95}
+\newcommand{\FcThreeBase}{4.0}
+\newcommand{\FcThreeCorr}{5.6}
+\newcommand{\FcThreeUseBase}{23}
+\newcommand{\FcThreeUseCorr}{58}
+\newcommand{\FcThreeGain}{1.4}
+\newcommand{\FcThreeGainLo}{0.9}
+\newcommand{\FcThreeGainHi}{2.0}
+\newcommand{\FcThreeN}{60}
+\newcommand{\FcSixFired}{100}
+\newcommand{\FcSixBase}{3.1}
+\newcommand{\FcSixCorr}{5.3}
+\newcommand{\FcSixUseBase}{20}
+\newcommand{\FcSixUseCorr}{56}
+\newcommand{\FcSixGain}{2.1}
+\newcommand{\FcSixGainLo}{1.6}
+\newcommand{\FcSixGainHi}{2.6}
+\newcommand{\FcSixN}{100}
+\newcommand{\FcNineFired}{100}
+\newcommand{\FcNineBase}{0.8}
+\newcommand{\FcNineCorr}{5.4}
+\newcommand{\FcNineUseBase}{12}
+\newcommand{\FcNineUseCorr}{58}
+\newcommand{\FcNineGain}{4.1}
+\newcommand{\FcNineGainLo}{3.6}
+\newcommand{\FcNineGainHi}{4.8}
+\newcommand{\FcNineN}{60}
+\newcommand{\FcRampFired}{100}
+\newcommand{\FcRampBase}{1.9}
+\newcommand{\FcRampCorr}{5.5}
+\newcommand{\FcRampUseBase}{1}
+\newcommand{\FcRampUseCorr}{61}
+\newcommand{\FcRampGain}{3.7}
+\newcommand{\FcRampGainLo}{3.1}
+\newcommand{\FcRampGainHi}{4.0}
+\newcommand{\FcRampN}{100}
+\newcommand{\FcSixPosBefore}{3.1}
+\newcommand{\FcSixPosAfter}{0.6}
+\newcommand{\FcRampPosAfter}{0.5}
+\newcommand{\FcRampVelAfter}{0.31}
+\newcommand{\FcSixVelAfter}{0.33}
+
+\settopmatter{printacmref=false}
+\acmConference[AsiaCCS '27]{ACM Asia Conference on Computer and Communications Security}{2027}{}
+
+\begin{document}
+\title{Poisoned Starting Points: How Undetected GNSS Spoofing Undermines History-Based Recovery in PX4 Drones}
+
+\author{Anonymous Author(s)}
+\affiliation{\institution{Submission under review}\country{}}
+
+\begin{abstract}
+When a drone loses GNSS, its autopilot and the recovery schemes proposed in the security literature rebuild its state from recent history. They assume this history is clean. A spoofer that moves the reported position slowly is not detected at once, and while it is not detected the navigation filter follows it. We call the resulting attack on recovery warm-start poisoning and measure it on PX4 v1.15.4 in software-in-the-loop, over 1709 flights on two airframes. EKF2 and the failsafe logic are stock in all measurements and modified only to add our defence. On the same seeds, 6\,s of undetected 0.5\,m/s spoofing cut EKF2's median safe horizon from \EThreeZeroBZeroEkf{} to \EThreeSixBZeroEkf\,s, and while PX4 still reported a valid position, EKF2 had already left a 5\,m corridor in \EThreeSixEkfFailNoaid\% of flights, against \EThreeZeroEkfFailNoaid\% after an overt loss. No GNSS consistency check flagged the spoof, on v1.15.4 or on v1.16 with all nine of EKF2's GNSS consistency checks enabled. Dead reckoning, an identified physics model and learned world models all lose horizon, and rolling back to older history does not help: after a 6\,s spoof even an oracle restart at the true onset shortens it. A two-term kinematic model explains why: the offset and velocity error at the loss use up the corridor, which a better recovery model does not remove. We then ask what is recoverable. Removing the estimated offset in place, rather than rolling back, restored most of the horizon for a constant-rate spoof, cutting corridor exits after a 6\,s spoof from \FrSixFailOff\% to \FrSixFailOn\% on fresh seeds, but it did not fire against a spoof whose rate ramps up from zero, which leaves no velocity step to estimate, and it false-alarmed on \FrOvertFired\% of overt losses. The recoverable damage is the offset; estimating it from GNSS alone, not removing it, is the open problem, because GNSS is the only absolute horizontal reference and carries the offset. An independent reference breaks this: on simulated optical flow, a persistence test on the GNSS-minus-flow velocity residual flagged every 6\,s spoof, at 0.5\,m/s constant rate or with a ramped rate, at a \FlowFa\% false-alarm rate, and its offset estimate, fed to the correction, raised dead reckoning's horizon after the ramped spoof from \FcRampBase{} to \FcRampCorr\,s.
+\end{abstract}
+
+\begin{CCSXML}
+<ccs2012>
+<concept><concept_id>10002978.10003001.10003003</concept_id><concept_desc>Security and privacy~Embedded systems security</concept_desc><concept_significance>500</concept_significance></concept>
+<concept><concept_id>10010520.10010553.10010554</concept_id><concept_desc>Computer systems organization~Robotics</concept_desc><concept_significance>300</concept_significance></concept>
+</ccs2012>
+\end{CCSXML}
+\ccsdesc[500]{Security and privacy~Embedded systems security}
+\ccsdesc[300]{Computer systems organization~Robotics}
+
+\keywords{UAV security, GNSS spoofing, attack recovery, PX4, EKF2, world models}
+
+\maketitle
+
+% ===== sections/intro.tex =====
+\section{Introduction}
+\label{sec:intro}
+
+When a drone loses GNSS, its autopilot keeps flying on what it has left: the inertial unit, the barometer, its own motor commands and a model of how it moves. PX4, an open-source autopilot~\cite{meier2015}, trusts its inertial dead reckoning for 5\,s after the last GNSS fix before it gives up on position control and descends blind. A large body of security work goes further. Recovery schemes rebuild the vehicle state after a sensor attack is detected, from system-identified models~\cite{choi2020}, saved historic states~\cite{dash2024delorean}, checkpoints sized to the detector's delay~\cite{kong2018,zhang2020rtss,zhang2021tecs}, learned predictors and controllers~\cite{akowuah2021,liu2023l2r,dash2021pidpiper,dash2024specguard} and physics-based estimators~\cite{wang2024vimu,meng2025mars}.
+
+All of these start from history: the last state, bias and disturbance estimates recorded before the alarm. They assume this history is clean, and they make the assumption hold with a bound on detection delay. A GNSS spoofer that moves the reported position slowly enough is not detected at once~\cite{kerns2014,shen2020}. While it is not detected, the navigation filter follows it, and adjusts its inertial bias estimate to make the false track consistent~\cite{liu2018impact}. When the attack is finally noticed, or when the attacker simply switches to jamming, recovery starts from a point the attacker chose. We call this \emph{warm-start poisoning} (Figure~\ref{fig:overview}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig0_overview.png}
+\Description{Two stacked panels sharing a time axis centred on the moment GNSS is lost. The top panel shows the GNSS innovation test ratio staying near zero, far below the rejection gate at one, throughout the spoof. The bottom panel shows EKF2's horizontal error for a spoofed flight and for an overt loss of the same seed; the spoofed error rises during the spoof and is already several metres off at the loss, then crosses the five-metre corridor far sooner than the overt flight does.}
+\caption{\textbf{Warm-start poisoning, one flight.} A PX4 SITL flight from before the spoof onset to after GNSS is denied (time~0). \textbf{Top:} the largest GNSS innovation test ratio stays far below EKF2's rejection gate during the spoof, so the slow drift is never flagged. \textbf{Bottom:} EKF2's horizontal error for this flight (red) and for an overt loss of the same seed (blue). The filter follows the spoof and is already about 3\,m off at the loss, a poisoned starting point from which dead-reckoning recovery leaves the 5\,m corridor in about 4\,s, against about 11\,s for the overt loss. Grey band: PX4's 5\,s dead-reckoning window. Section~\ref{sec:e3} reports the distribution over \NTest{} flights.}
+\label{fig:overview}
+\end{figure*}
+
+Prior work knows that detection delay can contaminate recovery history. The checkpointing line sizes its trusted window to the worst-case delay~\cite{kong2018,zhang2021tecs}, and DeLorean shows that gradual stealthy attacks corrupt its saved states, while reporting the effect on its altitude-hold and mission metrics as negligible~\cite{dash2024delorean}. What is missing is a measurement of what poisoning costs on a production estimator when GNSS is denied, which parts of the poisoned history cause the cost, and whether rolling back to older history recovers it.
+
+This paper provides that measurement. We analyse \NTotal{} flights, \NClean{} of them clean training flights, add \ExtraSixN{} further 6\,s spoof flights, and fly \ESevenN{} with a second spoof profile, of PX4 v1.15.4 in software-in-the-loop, with its stock EKF2 and failsafe logic, after adding wind, inertial bias, GNSS spoofing and denial, and accelerometer injection to its simulator. We score EKF2 and four recovery estimators replayed on the logged data against ground truth. Our findings:
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Poisoning removes PX4's dead-reckoning margin.} On the same seeds, EKF2 stays within 5\,m of the truth for a median of \EThreeZeroBZeroEkf\,s after an overt GNSS loss. After \emph{6\,s of undetected 0.5\,m/s spoofing} the median falls to \EThreeSixBZeroEkf\,s, and in \EThreeSixEkfFailNoaid\% of flights EKF2 is more than 5\,m off before its own 5\,s trust window closes, while the vehicle is still flying its mission on the estimate (Section~\ref{sec:e3}).
+\item \textbf{The damage is general.} Bias-aware dead reckoning, an identified physics model with a disturbance observer, and two learned world models all lose horizon as the undetected spoof grows longer. The physics model loses the least: after a 3\,s spoof the bootstrap interval of its loss includes zero, although an uncorrected Wilcoxon test gives $p = \MatchThreePhyP$, and its loss per second of spoof is the smallest (Section~\ref{sec:e3}).
+\item \textbf{Both the offset position and the offset velocity matter.} Restoring either one recovers most of the lost horizon, and restoring both recovers all of it. A window-based bias estimate is unaffected when the window lies inside a constant-rate spoof, but picks up an error of the spoof rate divided by the window length when the window straddles the onset, which is where a rollback tends to land (Section~\ref{sec:ablation}).
+\item \textbf{Rollback does not buy the horizon back.} Restarting from older history trades a poisoned state for open-loop drift. Even an oracle that knows the true onset is left with roughly the clean horizon minus the spoof duration. After a 3\,s spoof the oracle changes dead reckoning by \RbThreeOracleDr\,s (CI \RbThreeOracleDrLo{} to \RbThreeOracleDrHi). After a 6\,s spoof it gives dead reckoning \EThreeSixBOracleDr\,s, less than not rolling back at all (\EThreeSixBZeroDr\,s, paired difference \RbSixOracleDr\,s, CI \RbSixOracleDrLo{} to \RbSixOracleDrHi). After a 6\,s spoof the best rollback for any estimator stays well below its overt-loss horizon (Section~\ref{sec:rollback}).
+\item \textbf{Learned world models do not change this.} With a healthy IMU they are no better than bias-aware dead reckoning, and the one without the accelerometer is slightly worse. Their ensemble spread does not predict which flights will last longer. Under a combined GNSS and accelerometer attack, a world model that does not read the accelerometer is the most robust estimator we tested, with a paired median difference of \EFourNoaccvsPhyDiff\,s over the physics model (Section~\ref{sec:e1}, Appendix~\ref{sec:e4}).
+\item \textbf{The recoverable damage is the offset; estimating it is the open problem.} As a diagnostic, not a deployable defence, we remove the offset in place instead of rolling back. An onset-aware correction that estimates the spoof's velocity step and subtracts the accumulated offset raised dead reckoning from \DefSixDrFive{} to \DefSixDrOacFive\,s after a 6\,s spoof, and inside EKF2 it cut corridor exits within PX4's 5\,s window from \ClSixBaseFail\% to \ClSixOacFail\%, confirmed on fresh seeds (\FrSixFailOff\% to \FrSixFailOn\%). But the estimate is the hard part: it does not fire against a ramped-rate spoof, which leaves no step, and false-alarms on \FrOvertFired\% of overt flights. Supplying a profile-agnostic offset estimate from GNSS alone is the open problem (Section~\ref{sec:defence}).
+\item \textbf{An independent velocity reference recovers detection.} The slow spoof is undetectable from GNSS alone because GNSS is the only absolute horizontal reference: the detectors above all compare GNSS against a signal it can reach. A downward optical-flow sensor measures ground-relative velocity and is not fused toward GNSS, so it exposes the offset directly. On simulated flow with a stated noise model, a persistence test on the GNSS-minus-flow residual flagged every 6\,s spoof, 0.5\,m/s constant-rate and ramped-rate (\FlowConstDet\% and \FlowRampDet\%), at a \FlowFa\% false-alarm rate and within \FlowConstLat{} to \FlowRampLat\,s of onset. Its offset estimate, fed to the correction, raised dead reckoning's horizon after the ramped spoof from \FcRampBase{} to \FcRampCorr\,s. Detection held under heavy-tailed and correlated flow noise and across the spoof rates we fly, down to a floor set by the sensor noise (Section~\ref{sec:flow}).
+\item \textbf{A two-term kinematic model explains the losses.} Treating the error after a restart as the offset at the loss, carried forward by the velocity error, plus one drift acceleration per estimator fitted on held-out overt flights, reproduces the measured horizons once the errors at the loss are known: pooled over all conditions, its per-flight rank correlation with the measured horizon at 5\,m is \ModDrFiveRho{} for dead reckoning, and across the \ModCoreCells{} non-redundant combinations of estimator, corridor and condition it explains the medians with $R^2 = \ModCoreRsq$ (Section~\ref{sec:model}).
+\item \textbf{The effect holds across corridors and profiles.} With 2 and 10\,m corridors a 6\,s spoof cost EKF2 \ESixEkfTwoLoss{} and \ESixEkfTenLoss\,s of median horizon. A ramped-rate spoof with the same offset at the loss did more damage than the constant-rate one, and the same horizon loss appeared on a second, heavier airframe with re-identified dynamics (Section~\ref{sec:sensitivity}).
+\end{itemize}
+
+The lesson for defenders is that recovery quality is bounded by detection latency in a way a fixed rollback window cannot repair. Detectors that estimate the offset of a slow drift, not only flag it, and failsafes that shorten the dead-reckoning window when a spoof cannot be ruled out, matter more than better recovery models. Estimating the offset needs a horizontal reference the spoofer does not control; GNSS alone cannot provide it, and an independent one such as optical flow can. We release the simulator patch, the flight logs, the analysis code and the trained models.
+% ===== sections/background.tex =====
+\section{Background}
+\label{sec:background}
+
+\paragraph{Navigation in PX4.}
+PX4~\cite{meier2015} estimates position, velocity, attitude, inertial sensor biases and wind with EKF2, an error-state Kalman filter. The accelerometer and gyroscope drive the prediction step at the IMU rate. GNSS position and velocity, the barometer and the magnetometer correct it. Each GNSS sample passes an innovation consistency test: if the normalised innovation exceeds a gate (parameters \texttt{EKF2\_GPS\_P\_GATE} and \texttt{EKF2\_GPS\_V\_GATE}), the sample is rejected. A spoofer that moves the reported position slowly keeps the innovation inside the gate, and the filter follows the lie~\cite{kerns2014,shen2020}. While the filter follows it, it also adapts its accelerometer bias estimate to make the spoofed track consistent with the inertial data~\cite{liu2018impact}.
+
+\paragraph{Losing GNSS.}
+When GNSS stops, EKF2 keeps predicting from the IMU. It reports its horizontal solution as valid for \texttt{EKF2\_NOAID\_TOUT} after the last aiding measurement, 5\,s by default in v1.15. During that window a multicopter in mission mode keeps flying its route on dead reckoning. After it, the commander declares the position invalid and the vehicle performs a failsafe, by default a descent without position control. The error the estimate carries when the window closes is the error the vehicle starts that failsafe from, at the 5\,m scale that matters for obstacle clearance, a geofence margin or a landing point; we measure that error rather than a specific mission outcome, which inherits it. In effect PX4 ships a fixed \emph{trust horizon}: it assumes that inertial dead reckoning is good enough for that long. Our logs confirm this: EKF2 cleared its horizontal validity flag a median \WinOvertMed\,s after the GNSS cut (interquartile range \WinOvertLo{} to \WinOvertHi\,s), and the commander switched to the blind-land failsafe a median \WinOvertBlind\,s after the cut. Jang et al.\ measured how quickly EKF2 drifts in clean dead reckoning on real hardware~\cite{jang2020}. Nobody, to our knowledge, has measured it when a spoof preceded the loss.
+
+\paragraph{History-based recovery.}
+Recovery schemes for robotic vehicles rebuild the state after a sensor attack is detected. Software sensors re-synchronise a system-identified model at checkpoints and switch to it after the alarm~\cite{choi2020}. DeLorean saves historic states in sliding windows and restarts from the last window before the alarm~\cite{dash2024delorean}. The checkpointing line of work from the CPS community stores a window of trustworthy data whose length matches the detector's maximum delay, and rolls a model forward from the newest trustworthy state~\cite{kong2018,zhang2020rtss,zhang2021tecs,akowuah2021,liu2023l2r,zhang2023rtas}. Learned recovery replaces the model by a predictor or controller trained on clean flights~\cite{dash2021pidpiper,dash2024specguard,dash2026armor,akowuah2021,liu2023l2r}. VIMU delays IMU fusion by a short buffer so that a high-rate IMU attack cannot reach its reference state before the alarm~\cite{wang2024vimu}. All of these designs share one assumption: the state they restart from, and the estimates they carry forward with it, are clean. They make that assumption hold by a bound on detection delay.
+% ===== sections/threat.tex =====
+\section{Threat Model}
+\label{sec:threat}
+
+\paragraph{Target.}
+A multicopter running stock PX4 flies a waypoint mission with GNSS, IMU, barometer and magnetometer. A recovery mechanism, either EKF2's own dead reckoning or one of the history-based schemes of Section~\ref{sec:background}, takes over when GNSS is declared lost or untrustworthy.
+
+\paragraph{Attacker.}
+The attacker controls the GNSS signal the vehicle receives, as a spoofer or a spoofer combined with a jammer~\cite{kerns2014,sathaye2022}. The attack has two phases. In the \emph{stealth phase} the attacker shifts the reported position at a constant rate $r$ (default 0.5\,m/s) in a fixed direction for $t_\text{pre}$ seconds, with the reported velocity shifted consistently. In the \emph{denial phase} the attacker removes GNSS entirely, which every detector notices at once. The detector therefore fires at the start of the denial phase, $t_\text{pre}$ seconds after the attack began. In some experiments the attacker also injects a slowly varying signal into the accelerometer from the start of the denial phase, as acoustic injection can~\cite{trippel2017}. The gyroscope is not attacked, so attitude stays observable.
+
+\paragraph{What the attacker wants.}
+The attacker wants the vehicle to leave its intended corridor during recovery, without having to steer it. This is weaker than a takeover~\cite{kerns2014}, and needs no knowledge of the route. We say a flight has failed when the horizontal error between the vehicle's believed and true position exceeds 5\,m, the corridor half-width we assume for a small multicopter on a mapped route.
+
+\paragraph{What the defender knows.}
+The defender knows when GNSS is lost and may keep a buffer of past sensor data and states. In the oracle variant of Section~\ref{sec:rollback} the defender is also told exactly when the stealth phase began, which no deployed detector provides. This shows what perfect knowledge of the onset buys. It is not an upper bound on rollback, since other depths can do better for some estimators.
+
+\paragraph{Scope.}
+We study the defender's side: how much recovery quality is lost when the history it restarts from was recorded under an undetected spoof, and which defences recover it. Section~\ref{sec:e3} reports, as a measurement, whether EKF2's own GNSS consistency checks flagged the spoof in our runs. We do not develop new spoofing techniques. We assume the platform has no GNSS-layer anti-spoofing, such as signal authentication (OSNMA), multi-antenna or angle-of-arrival checks, or carrier-phase RAIM. Such measures can catch slow spoofing at the receiver and would bound the attack; where they are absent, which is the common case on small multicopters, the estimator-level effect we measure is what remains.
+% ===== sections/method.tex =====
+\section{Testbed and Methods}
+\label{sec:method}
+
+\subsection{PX4 software-in-the-loop testbed}
+All experiments run PX4 v1.15.4 in software-in-the-loop with its built-in SIH quadrotor simulator (airframe \texttt{sihsim\_quadx}, lockstep, six times real time). The flight stack, EKF2 and the failsafe logic behave as stock in all measurement flights. All flights use PX4's default EKF2 parameters except \texttt{EKF2\_REQ\_GPS\_H}, the GNSS health time required before first use, which we lowered from 10 to 2\,s to shorten startup. Builds used for later batches also contain the in-EKF2 correction of Section~\ref{sec:defence}; it only buffers data unless enabled by a parameter, which only the closed-loop defence flights do. We changed six source files of the simulator modules, adding four features, each controlled by a parameter: (i) Ornstein--Uhlenbeck wind gusts (time constant 3\,s, horizontal standard deviation 1\,m/s, vertical 0.3\,m/s) around a mean wind of 0 to 4\,m/s from a random direction, applied through SIH's linear drag term, (ii) a constant accelerometer bias drawn per flight with standard deviation 0.1\,m/s$^2$ on each body axis, (iii) a GNSS spoof that adds a horizontal position offset growing at a set rate in a set direction, with the matching constant velocity offset, from a set time, and a GNSS cut at a set time after which no fixes are published, and (iv) an accelerometer injection of amplitude $a = 1.5$\,m/s$^2$ on the body axes ($x$: a 0.7\,Hz sine plus a constant $0.6a$, $y$: a 0.45\,Hz cosine). SIH publishes ground-truth position, which is logged with every flight and used only for scoring.
+
+Each flight arms on the ground, takes off to 20\,m and flies a mission through six random waypoints in an 80\,m by 80\,m box at 4\,m/s. In attack flights GNSS is cut 20 to 30\,s after the vehicle first reports 15\,m of altitude. The flight continues for 28\,s after the cut, under whatever failsafe PX4 chooses. A seed fixes the route, the mean wind, the bias, the spoof direction and the cut delay. Flights with the same seed and different attack settings therefore share these conditions, but not the exact takeoff time, which depends on the run. The gust and sensor-noise sequences are seeded, but their alignment with the mission shifts with that timing, so the gusts a vehicle meets at a given point differ between runs. Comparisons between estimators on the same flight are paired. Comparisons across attack settings are matched by seed but not paired sample by sample. A further \ESevenN{} flights (seeds 2000 to 2099) use a second spoof profile, described in Section~\ref{sec:sensitivity}.
+
+\subsection{Recovery estimators}
+\label{sec:estimators}
+We evaluate EKF2 itself, as logged, and four recovery estimators that we replay offline on the logged data. Each is restarted at an index $k_0$, takes EKF2's logged horizontal position and velocity at $k_0$ as its initial state, and then runs at 10\,Hz without GNSS. Context is computed from the 5\,s window that ends at $k_0$, from the raw GNSS velocity and, where stated, EKF2's logged velocity, which is what a defender holds at that moment. All estimators use EKF2's attitude to rotate body-frame quantities. Altitude is left to the barometer and is not scored.
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{IMU dead reckoning (DR).} Integrates the accelerometer, rotated to the navigation frame with EKF2's attitude, after removing a bias estimated as the mean accelerometer reading minus the GNSS-derived acceleration over the context window.
+\item \textbf{Identified physics with a disturbance observer (Phys).} A horizontal model $\dot v = c_T\,S\,\mathbf{d}_{xy} - c_D v + \mathbf{d}$, where $S$ is the sum of the four motor commands and $\mathbf{d}_{xy}$ the horizontal part of the thrust axis. The coefficients $c_T$ and $c_D$ are identified by least squares on clean flights~\cite{choi2020}, with a separate intercept per flight so that each flight's mean wind does not bias $c_D$. The disturbance $\mathbf{d}$ is frozen at the value that makes the model, evaluated on EKF2's velocity, match the GNSS-derived acceleration over the context window~\cite{wang2024vimu,meng2025mars}.
+\item \textbf{World models (WM).} Ensembles of five recurrent networks (GRU, 96 units)~\cite{ha2018,hafner2025,chua2018,lakshminarayanan2017}, each trained on bootstrap resamples of the airborne part of clean flights with a 5\,s teacher-forced warm-up and a 10\,s free-running loss, so that compounding error is penalised in training~\cite{janner2019}. Each step reads the motor-command sum, the horizontal thrust axis, optionally the accelerometer, and the previous velocity. The \emph{hybrid} model integrates the accelerometer and learns only a correction~\cite{bauersfeld2021}. The \emph{no-accelerometer} model does not read the accelerometer directly, although the EKF2 attitude it uses is itself fused from the IMU. At restart, each member is warmed up on the logged history before $k_0$, with EKF2's velocity as its input.
+\end{itemize}
+
+\subsection{Metrics and statistics}
+The \emph{safe horizon} of a flight is the time from the GNSS cut until the horizontal error between the estimate and ground truth first exceeds 5\,m, at 0.1\,s resolution, capped at 25\,s. For EKF2 the most meaningful figure is whether the error exceeds 5\,m while PX4 itself still trusts the estimate. We take that window as 5\,s, the value of \texttt{EKF2\_NOAID\_TOUT}, which the logs confirm (Section~\ref{sec:background}). After that window EKF2 marks its horizontal solution invalid and PX4 stops using it. We still report EKF2 horizons beyond 5\,s, measured on the filter's internal estimate, so that it can be compared with the replayed estimators. Comparisons between estimators use the same flights and are paired. Comparisons across spoof settings use seed-matched differences. We report medians with 95\% bootstrap confidence intervals (2000 resamples over flights or seeds) and Wilcoxon signed-rank tests on the paired or seed-matched differences. Horizons are discretised at 0.1\,s and many differences are tied, so the bootstrap interval of a median difference and the Wilcoxon test can disagree. We report both. We report about 40 such tests across all experiments and do not correct for multiplicity, so $p$-values are descriptive, and our claims rest on effect sizes and intervals. Models are trained on \NClean{} clean flights (seeds 1000 to 1149). Attack flights use disjoint seeds: 2000 to 2099 for testing and 2100 to 2199 for calibrating trust horizons. Spoofs of 3 and 9\,s were flown on seeds 2000 to 2059 only, to save simulator time, and 6\,s on 2000 to 2099. Experiments across spoof durations use the \NEThree{} seeds flown at every duration, all of which completed. The other \ExtraSixN{} seeds flown with a 6\,s spoof (2060 to 2099) are excluded from the duration comparisons and serve as a replication check: on them EKF2's median horizon was \ExtraSixEkf\,s, and it left the corridor inside its 5\,s window in \ExtraSixEkfFailNoaid\% of flights. The defence and sensitivity experiments of Sections~\ref{sec:defence} and~\ref{sec:sensitivity} use all 100 seeds flown at 6\,s, so their 6\,s baselines (for example \DefSixDrFive\,s for dead reckoning) differ slightly from the 60-seed values (\EThreeSixBZeroDr\,s).
+% ===== sections/results.tex =====
+\section{Results}
+\label{sec:results}
+
+Figure~\ref{fig:example} shows the effect on one route. The two flights share the route, mean wind, bias and cut delay (seed \FigOneSeed), and their true paths agree to within \FigOneTwinDiff\,m over the 10\,s before the spoof begins. We chose this seed as the pair with the closest pre-spoof paths, so it is illustrative, not typical. Its overt flight stays within 5\,m for longer than the median. After an overt GNSS loss, EKF2's error stays small for several seconds. When a 6\,s spoof precedes the loss, EKF2 starts about 3\,m off and leaves the corridor while PX4 is still flying the mission on its estimate.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig1_example.png}
+\Description{Two panels. Left: top-down flight paths for an overt GNSS loss and for a loss preceded by a 6 s spoof, with the EKF2 estimate dashed. Right: EKF2 position error against time from GNSS loss. The spoofed flight is already about 3 m off at the loss and crosses 5 m inside PX4's 5 s window.}
+\caption{Two PX4 SITL flights on the same route with the same mean wind, bias and cut delay. Seed selected for the closest pre-spoof match of the two runs. (a) True path (solid) and EKF2's belief (dashed) for an overt GNSS loss (blue) and for a loss preceded by a 6\,s, 0.5\,m/s spoof (red), from 12\,s before the loss to 10\,s after. Dots mark the loss. (b) EKF2 horizontal error. Grey band: the 5\,s during which PX4 keeps flying on dead reckoning (\texttt{EKF2\_NOAID\_TOUT}). Dotted line: the 5\,m corridor.}
+\label{fig:example}
+\end{figure*}
+
+\subsection{Overt GNSS loss}
+\label{sec:e1}
+Table~\ref{tab:e1} summarises the \NTest{} test flights with an overt GNSS loss. EKF2's median safe horizon is \EOneEkfMed\,s (95\% CI \EOneEkfLo{} to \EOneEkfHi), and in \EOneEkfInFive\% of flights EKF2 is still within 5\,m when its 5\,s window closes. Bias-aware dead reckoning replayed from EKF2's state reaches \EOneDrMed\,s. The identified physics model reaches \EOnePhyMed\,s. A likely cause, which we did not isolate, is that the disturbance it freezes at the loss goes stale as the gusts change. The hybrid world model reaches \EOneHybMed\,s and the world model without the accelerometer \EOneNoaccMed\,s. Against dead reckoning on the same flights, the hybrid model's median difference is \EOneHybvsDrDiff\,s (CI \EOneHybvsDrLo{} to \EOneHybvsDrHi), and it is longer on \EOneHybvsDrBetter\% of flights and shorter on \EOneHybvsDrWorse\% ($p = \EOneHybvsDrP$). For the model without the accelerometer the difference is \EOneNoaccvsDrDiff\,s (CI \EOneNoaccvsDrLo{} to \EOneNoaccvsDrHi), shorter on \EOneNoaccvsDrWorse\% of flights, although the Wilcoxon test does not separate them ($p = \EOneNoaccvsDrP$). Neither network beat dead reckoning, which corrects the accelerometer bias with an explicit estimate. A trust horizon calibrated on overt losses, fixed or per flight, cannot account for a poisoned start (Appendix~\ref{sec:e2}).
+
+\begin{table}[t]
+\caption{Overt GNSS loss, \NTest{} test flights. Safe horizon: time until the horizontal error first exceeds 5\,m. CI: 95\% bootstrap interval of the median. Beyond 5\,s, EKF2's estimate is flagged invalid by PX4.}
+\label{tab:e1}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Estimator & Median (s) & 95\% CI & Within 5\,m at 5\,s \\
+\midrule
+PX4 EKF2 (logged) & \EOneEkfMed & \EOneEkfLo--\EOneEkfHi & \EOneEkfInFive\% \\
+IMU dead reckoning & \EOneDrMed & \EOneDrLo--\EOneDrHi & \EOneDrInFive\% \\
+Identified physics + DO & \EOnePhyMed & \EOnePhyLo--\EOnePhyHi & \EOnePhyInFive\% \\
+Hybrid world model & \EOneHybMed & \EOneHybLo--\EOneHybHi & \EOneHybInFive\% \\
+World model, no accel. & \EOneNoaccMed & \EOneNoaccLo--\EOneNoaccHi & \EOneNoaccInFive\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Warm-start poisoning}
+\label{sec:e3}
+Figure~\ref{fig:dose} shows how the safe horizon falls with the length of the undetected spoof, on the \NEThree{} seeds flown at every duration. At $t_\text{pre} = 6$\,s, EKF2's median horizon drops from \EThreeZeroBZeroEkf\,s to \EThreeSixBZeroEkf\,s (CI \EThreeSixEkfLo{} to \EThreeSixEkfHi), and at 9\,s to \EThreeNineBZeroEkf\,s. Matched by seed, the 6\,s spoof shortens EKF2's horizon by a median of \MatchSixEkfDiff\,s and shortens it on \MatchSixEkfWorse\% of seeds. The median EKF2 error at the moment of loss is \EThreeSixErrCut\,m at 6\,s, close to the spoof rate times its duration: EKF2 followed the spoof almost fully. The share of flights in which EKF2 is more than 5\,m off before its own trust window closes rises from \EThreeZeroEkfFailNoaid\% with an overt loss to \EThreeSixEkfFailNoaid\% after 6\,s and \EThreeNineEkfFailNoaid\% after 9\,s. The replayed estimators lose their horizon in the same way, except the physics model. Matched by seed, a 3\,s spoof shortens dead reckoning by \MatchThreeDrDiff\,s (CI \MatchThreeDrLo{} to \MatchThreeDrHi) but physics by only \MatchThreePhyDiff\,s (CI \MatchThreePhyLo{} to \MatchThreePhyHi), and its slope is the smallest. After 6\,s its median horizon is \EThreeSixBZeroPhy\,s against \EThreeSixBZeroDr\,s for dead reckoning, a difference that the intervals do not resolve, and it starts from the shortest overt horizon. The reason is structural: its disturbance observer is fitted on EKF2's velocity, which during the spoof carries the offset, so the drag term on that offset is cancelled by the frozen disturbance. Fitted per seed over $t_\text{pre} \in \{0, 3, 6, 9\}$\,s, the median loss is \SlopeEkf\,s of horizon per second of spoof for EKF2 (CI \SlopeEkfLo{} to \SlopeEkfHi), \SlopeDr\,s for dead reckoning, \SlopePhy\,s for physics, \SlopeHyb\,s for the hybrid world model and \SlopeNoacc\,s for the world model without the accelerometer. These slopes are descriptive. The horizon cannot fall below 0.1\,s, so the loss is not linear and flattens at long spoofs.
+
+\paragraph{PX4 trusted a position that was already wrong.} Measured against each flight's own validity flag in the log (median window \WinSixMed\,s after a 6\,s spoof), EKF2's error left the 5\,m corridor while PX4 still reported a valid position in \WinOvertLeft\% of overt flights, \WinThreeLeft\% after a 3\,s spoof, \WinSixLeft\% after a 6\,s spoof and \WinNineLeft\% after a 9\,s spoof (\WinSixN{} seeds at 6\,s, \WinThreeN{} at 3 and 9\,s). These shares use all seeds flown at each duration, so they differ slightly from the 60-seed values above. PX4's window suits clean dead reckoning, where most flights stay inside the corridor, but not a poisoned start.
+
+\paragraph{EKF2 did not flag the spoof.} In the spoof window, the largest GNSS innovation test ratio of each flight had a median of \DetSixRatio{} at $t_\text{pre} = 6$\,s, against \DetSixOvertRatio{} over the same window of the overt flight with the same seed. It exceeded EKF2's rejection threshold of 1 in \DetSixRej\% of flights. At 0.25\,m/s and 1\,m/s (\RateQuarterN{} and \RateOneN{} flights), EKF2 rejected samples in \RateQuarterRej\% and \RateOneRej\% of flights, its error at the loss was \RateQuarterErrCut{} and \RateOneErrCut\,m, and it left the corridor inside its 5\,s window in \RateQuarterEkfFailNoaid\% and \RateOneEkfFailNoaid\% of flights. At 1\,m/s the vehicle was already outside the corridor when GNSS was cut, so its near-zero horizon follows directly from the error at the loss.
+
+\paragraph{A newer PX4 did not flag it either.} PX4 v1.16 adds GNSS quality and consistency checks to EKF2, selected by \texttt{EKF2\_GPS\_CHECK}, and dead-reckons when it judges GNSS unreliable. We reran the warm-start scenario on the v1.16 SITL build with all nine of these enabled: the satellite-count, dilution-of-precision, reported-accuracy, horizontal and vertical drift, and speed checks (mask 511). This set covers every check that reads an estimator-observable quantity and could in principle catch the drift. \EkfVN{} flights had a 6\,s spoof and \EkfVOvertN{} were overt. None fired during the stealth phase of any spoofed flight (\EkfVFlag\%, 95\% CI up to \EkfVFlagHi\%), nor during the matched window of any overt flight. The largest GNSS position innovation ratio in the stealth phase had a median of \EkfVInnovMed{} and a 95th percentile of \EkfVInnovHi, far below the rejection threshold of 1. The consistency gates see the same sub-gate drift as on v1.15.4, so EKF2 never judged the GNSS unreliable and the dead-reckoning fallback never engaged. The poisoned start was unchanged: median error at the loss \EkfVErrLoss\,m and median safe horizon \EkfVHorizon\,s, against \EkfVOvertHorizon\,s overt. v1.16 has a tenth check that raises a fault when the receiver itself reports spoofing; our threat model assumes no receiver-level anti-spoofing (Section~\ref{sec:threat}), and a position offset injected below the receiver does not trip it, so we leave it out. The estimator-level premise holds on the newer version.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig2_dose.png}
+\Description{Line plot of median safe horizon against spoof duration 0, 3, 6 and 9 s for four estimators. All fall from about 6 to 8 s to under 1 s. Physics starts lower and falls less steeply.}
+\caption{Median safe horizon against the length of an undetected 0.5\,m/s spoof before GNSS loss, \NEThree{} seeds flown at every duration. The world model without the accelerometer is omitted for legibility, its slope is given in the text. Each estimator restarts from EKF2's state at the loss. Bars: 95\% bootstrap intervals. Dotted line: PX4's 5\,s dead-reckoning window.}
+\label{fig:dose}
+\end{figure}
+
+\subsection{What does the damage}
+\label{sec:ablation}
+A poisoned restart carries three things: an offset position, an offset velocity and, possibly, offset bias and disturbance estimates. For a constant-rate spoof the velocity offset is constant, so it cancels in the GNSS-derived acceleration whenever the 5\,s estimation window lies entirely inside the spoof. Our estimator takes the GNSS-derived acceleration as the velocity change between the two ends of the window divided by its length. By construction, a window inside the spoof gives no bias error, and a window that straddles the onset gives an error equal to the spoof rate divided by the window length, 0.1\,m/s$^2$ here. The logs confirm this (\BiasErrTpSixBZero{} and \BiasErrTpSixBThree\,m/s$^2$ for a 6\,s spoof restarted at the loss and with a 3\,s rollback). It is a property of window-based bias estimation, not a separate finding.
+
+For dead reckoning after a 6\,s spoof, Figure~\ref{fig:ablation} replaces the poisoned position and velocity with their true values. With both poisoned the median horizon is \AblPoisDr\,s. A clean position alone gives \AblCPosDr\,s, a clean velocity alone \AblCVelDr\,s, and both together \AblCPosVelDr\,s, the overt-loss value. The offset position uses up most of the 5\,m budget at once, and the offset velocity spends the rest within seconds. Removing either one therefore returns most of the lost horizon, and removing both returns all of it. We do not decompose the physics model in this way: its disturbance estimate absorbs the drag on the offset velocity, so its components cannot be swapped one at a time.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig4_ablation.png}
+\Description{Bar chart of dead-reckoning median safe horizon after a 6 s spoof: about 3 s with both position and velocity poisoned, about 6 to 7 s with either one restored, and about 7.6 s with both restored, equal to the no-spoof value.}
+\caption{Dead reckoning after a 6\,s spoof, restarted at the loss, with the poisoned position and velocity replaced by their true values. Dotted line: dead reckoning after an overt loss on the same seeds.}
+\label{fig:ablation}
+\end{figure}
+
+\subsection{Rollback}
+\label{sec:rollback}
+A defender can restart recovery from older history. Figure~\ref{fig:rollback} shows the median horizon for rollback depths from 0.5\,s, the length of VIMU's fusion buffer~\cite{wang2024vimu}, to 9\,s, for an oracle that restarts just before the true onset, and for a defender that locates the onset with a change-point test. At $t_\text{pre} = 6$\,s, dead reckoning reaches \EThreeSixBZeroDr\,s without rollback, \EThreeSixBHalfDr\,s with a 0.5\,s buffer, \EThreeSixBThreeDr\,s at 3\,s, \EThreeSixBSixDr\,s at 6\,s and \EThreeSixBNineDr\,s at 9\,s. The oracle reaches only \EThreeSixBOracleDr\,s, less than no rollback, and the same holds for physics (\EThreeSixBOraclePhy{} against \EThreeSixBZeroPhy\,s) and the hybrid model (\EThreeSixBOracleHyb{} against \EThreeSixBZeroHyb\,s). Paired by seed, the oracle restart after a 6\,s spoof shortened the horizon of every estimator. The paired differences were \RbSixOracleDr\,s for dead reckoning (CI \RbSixOracleDrLo{} to \RbSixOracleDrHi), \RbSixOraclePhy\,s for physics (CI \RbSixOraclePhyLo{} to \RbSixOraclePhyHi), \RbSixOracleHyb\,s for the hybrid model (CI \RbSixOracleHybLo{} to \RbSixOracleHybHi) and \RbSixOracleNoacc\,s for the model without the accelerometer (CI \RbSixOracleNoaccLo{} to \RbSixOracleNoaccHi). After a 3\,s spoof, neither the oracle nor a 3\,s rollback changed dead reckoning or the hybrid model measurably (oracle: \RbThreeOracleDr\,s, CI \RbThreeOracleDrLo{} to \RbThreeOracleDrHi, and \RbThreeOracleHyb\,s, CI \RbThreeOracleHybLo{} to \RbThreeOracleHybHi), and both stayed far below the \EThreeZeroBZeroDr\,s of dead reckoning after an overt loss. The medians in Figure~\ref{fig:rollback} suggest that a 3\,s rollback helped the model without the accelerometer after a 6\,s spoof (\EThreeSixBZeroNoacc{} to \EThreeSixBThreeNoacc\,s), but the paired difference does not support it (\RbSixBThreeNoacc\,s, CI \RbSixBThreeNoaccLo{} to \RbSixBThreeNoaccHi).
+
+Two effects explain the shape. Every second of rollback is a second of open-loop prediction before the loss, so even a clean restart at the onset leaves roughly the clean horizon minus $t_\text{pre}$. A rollback that lands inside the spoof restarts from a state that is still offset, and if its window straddles the onset it also poisons the bias estimate (Section~\ref{sec:ablation}).
+
+\paragraph{Locating the onset.} A change-point test on the GNSS-minus-inertial velocity residual, calibrated on clean flights, flagged \OnsetFlagged\% of spoofed flights and placed the onset within 1\,s in \OnsetHit\% of them, but also fired on \OnsetFalse\% of overt flights, so its threshold does not transfer to the moment of loss, and a false rollback is not free. Restarting just before the located onset did about as well as the oracle, which is no better than not rolling back (Appendix~\ref{app:onset}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig3_rollback.png}
+\Description{Three panels for dead reckoning, physics and the hybrid world model, showing median safe horizon against rollback depth for spoof durations 3, 6 and 9 s, with oracle and estimated-onset restarts as separate markers. No rollback depth returns the horizon to the no-spoof level.}
+\caption{Median safe horizon against rollback depth for spoofs of 3, 6 and 9\,s (\NEThree{} seeds). Stars: oracle restart 0.1\,s before the true onset ($B = t_\text{pre} + 0.1$\,s), drawn at $t_\text{pre} + 1$\,s so they do not cover the rollback points. The world model without the accelerometer is omitted, its values are in the text. Squares: restart 1\,s before the estimated onset, drawn left of zero. Dotted line: the same estimator after an overt loss.}
+\label{fig:rollback}
+\end{figure*}
+
+\subsection{What is recoverable: removing the offset in place}
+\label{sec:defence}
+The ablation shows that the damage is the offset in position and velocity at the loss, and the rollback results show that removing it by restarting earlier costs as much as it saves. To measure how much of the horizon this offset accounts for, we remove it in place, without rolling back. We treat this as a diagnostic: it asks what a recovery scheme could regain if it were handed the offset, and leaves the harder question, estimating the offset against an arbitrary spoof, separate. At the loss, the detector runs the change-point test of Section~\ref{sec:rollback} on the last 15\,s, and keeps the fitted velocity step $\hat{\mathbf{s}}$ as a vector together with its time $\hat t_\text{on}$. If $\|\hat{\mathbf{s}}\|$ exceeds a threshold, it restarts at the loss from the EKF2 state with $\hat{\mathbf{s}}$ subtracted from the velocity and $\hat{\mathbf{s}}\,(t_\text{loss} - \hat t_\text{on})$ subtracted from the position. When the usual 5\,s context window would straddle $\hat t_\text{on}$, it takes the bias and disturbance from a window that ends before it. Otherwise the restart is the baseline one. We set the threshold to \OacThr\,m/s, the 95th percentile of the statistic at the loss on \OacCalN{} overt flights with seeds 2100 to 2199, which are not used for testing. The correction needs no model of the vehicle and adds one least-squares fit per candidate onset. The baseline detector is PX4's own GNSS innovation gate, which rejected none of the spoofed samples in the constant-rate flights (Section~\ref{sec:e3}).
+
+Figure~\ref{fig:defence} shows the result on the constant-rate spoof. The correction fired on \DefSixFlag\% of flights after a 6\,s spoof and placed the onset within 1\,s of the truth in \DefSixOnsetHit\% of those. Dead reckoning went from \DefSixDrFive\,s to \DefSixDrOacFive\,s (paired median gain \DefSixDrGain\,s, CI \DefSixDrGainLo{} to \DefSixDrGainHi, longer on \DefSixDrBetter\% of flights, shorter on \DefSixDrWorse\%), and the share of flights that stayed within 5\,m for PX4's 5\,s window went from \DefSixDrUsable\% to \DefSixDrOacUsable\%. After a 9\,s spoof the gain was \DefNineDrGain\,s (\DefNineDrFive{} to \DefNineDrOacFive\,s), and after a 3\,s spoof \DefThreeDrGain\,s (\DefThreeDrFive{} to \DefThreeDrOacFive\,s), when the step was flagged in \DefThreeFlag\% of flights. The physics model gained less, from \DefSixPhyFive{} to \DefSixPhyOacFive\,s after a 6\,s spoof. On \DefOvertN{} overt test flights the correction fired on \DefOvertFlag\%, left the median horizon of dead reckoning unchanged at \DefOvertDrOacFive\,s, and lowered the share within 5\,m for 5\,s from \DefOvertDrUsable\% to \DefOvertDrOacUsable\%.
+
+The estimate, not the removal, is the hard part. The correction relies on a velocity step at onset. Under the second spoof profile of Section~\ref{sec:sensitivity}, which has none, it fired on \DefRampFlag\% of flights, about as often as on overt flights, and changed nothing (\DefRampDrFive{} to \DefRampDrOacFive\,s); a curvature-aware variant did no better (Section~\ref{sec:discussion}). The in-place removal recovers the horizon once the offset is known, but estimating that offset against an arbitrary profile is the open problem. The correction here is a diagnostic that bounds what such an estimator could return, not a deployable defence.
+
+\paragraph{Inside PX4, in closed loop.} The replay above scores an estimator that the vehicle does not fly on. We therefore implemented the same correction inside EKF2: when GNSS has been absent for 0.3\,s it runs the change-point fit once on buffered GNSS velocity and EKF2's output-predictor acceleration and, if the step exceeds the threshold, resets its horizontal position and velocity by the estimated offset, and PX4's failsafe flies on the corrected estimate (Appendix~\ref{app:inekf} gives the implementation). The threshold, \ClThr\,m/s, is the 95th percentile of the statistic on \ClCalN{} overt flights with held-out seeds 2100 to 2159. We flew \ClSixN{} test flights per condition on seeds 2000 to 2059 and matched each by seed to the flight without the correction. Table~\ref{tab:closedloop} gives the result, scored on EKF2's own estimate.
+
+After a 6\,s spoof the correction fired on \ClSixFired\% of flights, with the onset within 1\,s of the truth in \ClSixOnsetHit\% of those. EKF2's median horizon rose from \ClSixBase{} to \ClSixOac\,s (seed-matched median gain \ClSixDiff\,s, CI \ClSixDiffLo{} to \ClSixDiffHi), and the share of flights that left the corridor inside PX4's 5\,s window fell from \ClSixBaseFail\% to \ClSixOacFail\%. After a 9\,s spoof it fell from \ClNineBaseFail\% to \ClNineOacFail\%. The cost falls on overt flights. The correction fired on \ClOvertFired\% of them, above the 5\% the calibration targets, and \ClOvertFiredOacFail\% of those flights then left the corridor within 5\,s, against \ClOvertFiredBaseFail\% of their seed-matched twins without the correction. On flights where it did not fire, EKF2 runs unchanged, and the difference there (\ClOvertQuietBaseFail\% against \ClOvertQuietOacFail\%) reflects run-to-run variation in gusts and sensor noise. Over all overt flights the rate rose from \ClOvertBaseFail\% to \ClOvertOacFail\%. These overall rates are noisy, because each arm was flown separately. The confirmation below measures the cost directly. Against the ramped-rate spoof it fired on \ClRampFired\% of flights and did not help: the median horizon was \ClRampBase{} against \ClRampOac\,s, and the share that left the corridor went from \ClRampBaseFail\% to \ClRampOacFail\%, a change of the same size as the run-to-run variation on flights where it did not fire.
+
+\paragraph{Confirmation on fresh seeds.} On seeds never used before, flown with both arms in one batch, the correction fired on \FrSixFiredK{} of \FrSixN{} flights after a 6\,s spoof; the share leaving the corridor within 5\,s fell from \FrSixFailOff\% to \FrSixFailOn\%, and EKF2's median horizon rose from \FrSixHOff{} to \FrSixHOn\,s. It fired on \FrOvertFired\% of \FrOvertN{} overt flights, and each false alarm is costly; Appendix~\ref{app:fresh} gives the cost and the break-even share of spoofed losses.
+
+\paragraph{The detector, and the false-alarm rate.} The \ClOvertFired\% false-alarm rate is a property of the chosen threshold, not of the detector: over \RocTestN{} held-out overt and \RocSpoofN{} 6\,s-spoof flights, the statistic's area under the ROC curve is \RocAuc{} (CI \RocAucLo{} to \RocAucHi). The high closed-loop rate came from setting the threshold on only \ClCalN{} calibration flights; a threshold set on \RocCalN{} flights fires on \RocTestFaFive\% of disjoint overt flights while flagging \RocDetSixFive\% of 6\,s spoofs (Appendix~\ref{app:roc}).
+
+\begin{table}[t]
+\caption{The correction running inside EKF2 (closed loop). Median EKF2 safe horizon (s) and share of flights whose EKF2 error left 5\,m within PX4's 5\,s window, without and with the correction. \ClSixN{} seeds per condition, matched by seed. ``Fired'': share of flights in which the correction was applied. The gain is the median of seed-matched differences, not the difference of the medians.}
+\label{tab:closedloop}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Condition & Fired & Horizon (s) & Left 5\,m in 5\,s & Gain (s), 95\% CI \\
+\midrule
+Overt loss & \ClOvertFired\% & \ClOvertBase{} $\to$ \ClOvertOac & \ClOvertBaseFail\% $\to$ \ClOvertOacFail\% & \ClOvertDiff{} (\ClOvertDiffLo, \ClOvertDiffHi) \\
+3\,s spoof & \ClThreeFired\% & \ClThreeBase{} $\to$ \ClThreeOac & \ClThreeBaseFail\% $\to$ \ClThreeOacFail\% & \ClThreeDiff{} (\ClThreeDiffLo, \ClThreeDiffHi) \\
+6\,s spoof & \ClSixFired\% & \ClSixBase{} $\to$ \ClSixOac & \ClSixBaseFail\% $\to$ \ClSixOacFail\% & \ClSixDiff{} (\ClSixDiffLo, \ClSixDiffHi) \\
+9\,s spoof & \ClNineFired\% & \ClNineBase{} $\to$ \ClNineOac & \ClNineBaseFail\% $\to$ \ClNineOacFail\% & \ClNineDiff{} (\ClNineDiffLo, \ClNineDiffHi) \\
+6\,s ramped & \ClRampFired\% & \ClRampBase{} $\to$ \ClRampOac & \ClRampBaseFail\% $\to$ \ClRampOacFail\% & \ClRampDiff{} (\ClRampDiffLo, \ClRampDiffHi) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{figs/fig6_defence.png}
+\Description{Two panels. Left: median safe horizon against spoof duration for dead reckoning and physics, with and without the correction. Without it both fall below 1 s at 9 s. With it dead reckoning stays between 5.4 and 6.7 s and physics near 5.5 to 5.9 s. Right: share of flights within 5 m for 5 s, for dead reckoning with and without the correction, for overt loss, 3, 6 and 9 s constant-rate spoofs and the 6 s ramped-rate spoof. The correction raises it from 12 to 23 percent to 53 to 76 percent for constant-rate spoofs and changes nothing for the ramped-rate spoof.}
+\caption{Onset-aware offset correction, restarting at the loss. (a) Median safe horizon of dead reckoning (DR) and physics with and without the correction, against the length of a 0.5\,m/s constant-rate spoof. Bars: 95\% bootstrap CIs. (b) Share of flights whose dead-reckoning error stays within 5\,m for PX4's 5\,s window. The ramped-rate spoof has the same 3\,m offset at the loss as the 6\,s constant-rate spoof. Seeds 2000 to 2099 (2000 to 2059 for 3 and 9\,s).}
+\label{fig:defence}
+\end{figure*}
+
+\subsection{An independent velocity reference}
+\label{sec:flow}
+The detectors so far rely on signals the spoof can reach. PX4's innovation gate (Section~\ref{sec:e3}) and the v1.16 consistency checks compare GNSS against the fused estimate, which the spoof pulls toward the offset. Our onset test compares GNSS against the inertial velocity, which is independent over short intervals but drifts, carries a bias learned with GNSS, and keys on a step at onset, so a slow or ramped offset passes it (Sections~\ref{sec:rollback} and~\ref{sec:defence}). Within the threat model of Section~\ref{sec:threat}, a single receiver with an IMU, barometer and magnetometer, GNSS is the only absolute horizontal reference, and the preceding sections show the offset is indistinguishable from real motion.
+
+A downward optical-flow sensor is a second such reference, and cross-checking GNSS against optical flow to flag a spoof has been proposed before~\cite{meng2020flow}; we use it here to separate what GNSS alone cannot detect from what an independent reference can, and to estimate the offset rather than only flag it. It measures the vehicle's velocity over the ground from image motion and height, and it is not fused toward GNSS, so a GNSS position offset does not reach it. During the spoof the reported GNSS velocity is the true velocity plus the offset rate, the flow velocity is the true velocity plus its own error, and their difference is the offset rate, whatever the onset profile. We did not re-fly for this: we read each flight's ground-truth velocity, added a flow-error model, and formed the GNSS-minus-flow residual offline. The model is the true velocity times a per-flight scale factor drawn from a 2\% Gaussian, for height-scale error, plus per-sample Gaussian noise; we sweep the noise from \FlowNoiseLo{} to \FlowNoiseHi\,m/s per axis.
+
+GNSS velocity has its own transients during turns, up to about 1\,m/s, so a peak test on the residual is swamped. The spoof offset is set apart by persistence: it holds for the whole stealth window, while the transients are brief. The detector averages the residual over a causal \FlowWin\,s window and fires when the magnitude stays above a threshold for \FlowPersist\,s. The threshold is the smallest value that fires on at most 5\% of \FlowSweepN{} held-out overt flights (seeds 2100 to 2199), and it is tested on \FlowSweepN{} disjoint overt flights.
+
+At \FlowSigma\,m/s flow noise the detector flagged every 0.5\,m/s constant-rate and every ramped-rate 6\,s spoof (\FlowConstDet\% and \FlowRampDet\%), at a false-alarm rate of \FlowFa\% on the overt test flights. Median detection latency was \FlowConstLat\,s after onset for the constant-rate spoof and \FlowRampLat\,s for the ramped-rate one, both inside the 6\,s stealth window. Across the noise sweep the false-alarm rate stayed between \FlowFaLo{} and \FlowFaHi\% and detection stayed at 100\% for both profiles. The residual also estimates the offset: at the loss its magnitude was within \FlowOffErr\,m/s of the true velocity offset. Fed into the in-place correction of Section~\ref{sec:defence} in place of the step estimate, it raised dead reckoning's median horizon from \FcRampBase{} to \FcRampCorr\,s after the ramped-rate spoof, where the step-based correction did nothing, and from \FcSixBase{} to \FcSixCorr\,s after the 6\,s constant-rate spoof, short of the \FcOvertBase\,s overt value (Appendix~\ref{app:flowcorr}).
+
+\paragraph{Robustness and limits.} Detection held under heavy-tailed and correlated flow noise, over every averaging window and persistence setting we tried, and across the three spoof rates we fly, with \FlowRQuarterDet\% of the 0.25\,m/s spoofs flagged (Appendix~\ref{app:flow}).
+
+This moves the limit rather than removing it, and the limit has two parts. First, the signal: the detector fires on a sustained offset above its floor, about \FlowFloor\,m/s here, set by the residual noise on overt flights. An offset rate held below that floor would not separate from clean drift by this test; we did not fly one, and we do not characterise how an attacker would shape it. Second, the sensor: optical flow is common on small drones but needs ground texture and adequate light, and not every platform carries it. Within those limits, adding a reference the spoofer does not control restores detection where GNSS alone cannot. The result is from simulated flow with a stated error model, not a real sensor, and the numbers are detector capability against the fixed profiles of this paper.
+
+\subsection{Sensitivity to the corridor and the spoof profile}
+\label{sec:sensitivity}
+We repeated the seed-matched comparison of an overt loss with a 6\,s spoof for corridors of 2, 5 and 10\,m, on \ESixN{} seeds (Table~\ref{tab:corridor} in Appendix~\ref{app:support}). Poisoning cost EKF2 \ESixEkfTwoLoss, \ESixEkfFiveLoss{} and \ESixEkfTenLoss\,s of median horizon, and dead reckoning \ESixDrTwoLoss, \ESixDrFiveLoss{} and \ESixDrTenLoss\,s. At 2\,m the spoofed estimate is already outside the corridor at the loss. At 10\,m the loss shrinks but remains. The physics model loses least at every threshold, and at 10\,m its loss of \ESixPhyTenLoss\,s has an interval of \ESixPhyTenLossLo{} to \ESixPhyTenLossHi\,s.
+
+As a second profile we flew \ESevenN{} flights in which the offset rate grows linearly from zero at 1/6\,m/s$^2$ for 6\,s, on the same seeds. This gives the same 3\,m offset at the loss as the 0.5\,m/s spoof, with twice the velocity offset (1\,m/s). EKF2 followed it as well (median error at the loss \DefRampErrLoss\,m). Matched by seed, horizons were shorter than under the constant-rate spoof: the median difference was \ESevenEkfDiff\,s for EKF2 (CI \ESevenEkfLo{} to \ESevenEkfHi) and \ESevenDrDiff\,s for dead reckoning (CI \ESevenDrLo{} to \ESevenDrHi). Warm-start poisoning is therefore not specific to the constant-rate profile, while our correction is.
+
+\paragraph{A second airframe.} The effect held on a second vehicle of twice the mass with higher thrust and re-identified dynamics: a 6\,s spoof cut EKF2's median horizon from \VtwoOvertEkf{} to \VtwoSixEkf\,s, a seed-matched loss of \VtwoMatchEkf\,s against \MatchSixEkfDiff\,s on the default quad. Both vehicles use linear drag, so this varies the parameters, not the form, of the aerodynamics (Appendix~\ref{app:airframe}).
+
+\paragraph{Model capacity and accelerometer injection.} Larger world models (256 hidden units, or two layers) and a hybrid model given the explicit bias estimate did not change the ranking: with a healthy IMU none reached dead reckoning's \GenDrEOne\,s (Table~\ref{tab:capacity}, Appendix~\ref{app:capacity}). Learned models help only when the accelerometer itself is attacked: under injection from the moment of loss, the estimators that integrate it collapse, and the no-accelerometer model outlasts physics by \EFourNoaccvsPhyDiff\,s (Appendix~\ref{sec:e4}).
+
+
+\subsection{A kinematic model of the horizon}
+\label{sec:model}
+One formula summarises these results. After a restart with position error $\Delta\mathbf{p}$ and velocity error $\Delta\mathbf{v}$ (estimate minus truth), we model the open-loop error as
+\begin{equation}
+e(t) = \|\Delta\mathbf{p} + \Delta\mathbf{v}\,t\| + \tfrac{1}{2}\,a\,t^2,
+\label{eq:model}
+\end{equation}
+where $a$ lumps the drift from bias error, gusts and model error into one acceleration per estimator. The predicted horizon for a corridor $C$ is the first $t$ with $e(t) > C$. When $\Delta\mathbf{p}$ and $\Delta\mathbf{v}$ point the same way,
+\begin{equation}
+H = \frac{\sqrt{\|\Delta\mathbf{v}\|^2 + 2a\,(C - \|\Delta\mathbf{p}\|)} - \|\Delta\mathbf{v}\|}{a},
+\label{eq:horizon}
+\end{equation}
+and $H = 0$ once $\|\Delta\mathbf{p}\| \ge C$. We fitted $a$ once per estimator on the \ModCalN{} held-out overt flights ($a = \ModAEkf$\,m/s$^2$ for EKF2 and \ModADr\,m/s$^2$ for dead reckoning) and then froze it. The model takes $\Delta\mathbf{p}$ and $\Delta\mathbf{v}$ from ground truth, so it explains horizons given the state at the loss rather than predicting them in flight. On the test flights, per flight at 5\,m, its rank correlation with the measured horizon is \ModDrFiveRho{} for dead reckoning and \ModEkfFiveRho{} for EKF2 (Figure~\ref{fig:model}a). These values pool all conditions and mostly reflect the separation between them. Within a condition, the correlation for dead reckoning is \ModRhoOvert{} on overt flights, where the model has no information beyond the fitted drift, and \ModRhoThree, \ModRhoSix{} and \ModRhoNine{} after 3, 6 and 9\,s spoofs. The model explains medians and spoofed flights, not individual overt flights. It reproduces the median horizons of the \ModCoreCells{} non-redundant combinations of estimator, corridor (5 and 10\,m) and condition with $R^2 = \ModCoreRsq$. Including the 2\,m corridor, where spoofed flights sit at the floor, and the overt cells where the correction never fires, gives $R^2 = \ModRsq$ over \ModCells{} cells (Figure~\ref{fig:model}b). It under-predicts the overt EKF2 horizon (\ModEkfOvertPred{} against \ModEkfOvertAct\,s).
+
+The model accounts for the main results. A 6\,s spoof leaves a median position error of \ModDrSixDp\,m at the loss, which uses most of a 5\,m corridor before any drift. The correction of Section~\ref{sec:defence} cuts it to \ModDrOacSixDp\,m. The ramped-rate spoof leaves the same position error but a larger velocity error (\ModDrRampDv{} against \ModDrSixDv\,m/s), hence its shorter horizon. A 10\,m corridor leaves more room after the offset, so the loss shrinks. Rollback reduces $\Delta\mathbf{p}$ but adds $t_\text{pre}$ seconds of the drift term, which is why it does not pay. With the drift term removed ($a = 0$) and the two errors taken as aligned, the formula gives a median of \ModPerfectSix\,s after a 6\,s spoof, close to the measured \ModDrSixAct\,s: after such a spoof the offset terms set the horizon and drift adds little. The model is conservative for single flights: it assumes the drift always adds to the error, so it under-predicts flights in which drift partly cancels the offset (the points above the diagonal in Figure~\ref{fig:model}a). At 10\,m, where the drift term dominates, its per-flight rank correlation falls to \ModDrTenRho{} for dead reckoning.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{figs/fig7_model.png}
+\Description{Two scatter plots of predicted against measured safe horizon. Left: one point per dead-reckoning flight at a 5 m corridor, coloured by condition. Points cluster near the diagonal, overt flights around 5 to 8 s and spoofed flights below 4 s, with some flights above the diagonal. Right: medians for EKF2, dead reckoning and corrected dead reckoning at 2, 5 and 10 m across five conditions, close to the diagonal. R squared is 0.83 over the non-redundant cells and 0.92 over all 45.}
+\caption{The kinematic model of Eq.~\ref{eq:model}, with one drift acceleration per estimator fitted on held-out overt flights. (a) Predicted against measured horizon for each dead-reckoning test flight at 5\,m (small jitter added). (b) Medians for EKF2, dead reckoning and dead reckoning with the correction, at three corridor widths, for overt loss, 3, 6 and 9\,s constant-rate spoofs and the ramped-rate spoof. Dotted: identity.}
+\label{fig:model}
+\end{figure*}
+% ===== sections/discussion.tex =====
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{Why DeLorean saw little effect and we see a large one.}
+DeLorean reports that gradual stealthy attacks corrupt its historic states but barely affect recovery~\cite{dash2024delorean}. The two results are compatible. DeLorean scores whether the vehicle holds altitude and completes its mission, and it recovers with the vehicle's other sensors still trusted. Our metric is horizontal position error under full GNSS denial, where nothing outside the vehicle corrects the drift. In that setting a velocity offset of a fraction of a metre per second, invisible to an altitude or mission metric, decides the outcome within seconds.
+
+\paragraph{What the model says.}
+Equation~\ref{eq:horizon} makes the trade-off explicit. The horizon depends on how much of the corridor the offset at the loss has already used and on the velocity error that carries it forward, and the drift acceleration $a$ sets how quickly the rest is spent. Better recovery models reduce $a$. Undetected spoofing increases $\|\Delta\mathbf{p}\|$ and $\|\Delta\mathbf{v}\|$. With $a = 0$ and aligned errors the formula gives $(C - \|\Delta\mathbf{p}\|)/\|\Delta\mathbf{v}\|$, a median of \ModPerfectSix\,s after a 6\,s spoof, about what dead reckoning measured (\ModDrSixAct\,s) and far below the \EThreeZeroBZeroDr\,s it reaches after an overt loss. This is an approximation, not a bound, since single flights exceed it when the errors are not aligned. It indicates that after a spoof a lower drift buys little. A defender gains most by reducing the two error terms at the moment of loss, which is what the correction does.
+
+\paragraph{What defenders can do.}
+Our results point away from better recovery models and toward three changes. First, a detector should estimate the drift it detects, not only raise an alarm. The correction of Section~\ref{sec:defence} uses the same change-point statistic as our onset test, but keeps the step it fits and subtracts the offset at the loss. That recovered most of the horizon for a constant-rate spoof, in replay and inside EKF2, where rolling back to the same onset did not. In closed loop a false alarm is expensive, because the vehicle then flies on an estimate shifted by a spurious offset, so the threshold sets a trade-off between overt and spoofed losses that an operator must choose. It assumes a velocity step and did nothing against the ramped-rate spoof. A curvature-aware detector that fits a slope change rather than a step did not recover the case: it flagged the ramped spoof on \RampKinkDet\% of flights, below its own \RampKinkFa\% false-alarm rate on overt flights, so the ramped offset is not separable from clean drift by this velocity-residual statistic. The limit is in the signal, not the particular fit; the optical-flow residual of Section~\ref{sec:flow} is a signal that does separate it. Second, an autopilot that cannot rule out a recent spoof should shorten its dead-reckoning window. PX4's fixed 5\,s is calibrated for clean dead reckoning, and in our runs it was too long after a 6\,s spoof in most flights. Third, the context a recovery scheme estimates at restart, IMU bias and disturbance, should come from a window that does not straddle the suspected onset.
+
+\paragraph{Learned world models.}
+We expected a learned world model to extend the horizon. It did not, as long as the IMU was healthy, and its ensemble spread was not a usable per-flight trust signal. This agrees with what model-based reinforcement learning reports about compounding error in long open-loop rollouts~\cite{janner2019}. The learned models earned their place only when the accelerometer was attacked as well, where the model that does not read it beat physics on most flights. We see their value in multi-sensor attacks rather than as a better GNSS substitute. The physics model is the most robust of the replayed estimators to the spoof itself, but it has the shortest horizon after an overt loss (\EOnePhyMed\,s).
+
+\section{Limitations}
+\label{sec:limits}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Simulation.} All flights ran in PX4's SIH simulator, which models a quadrotor with linear drag. We show the main effect on two airframes of different mass, size and thrust, but both use the simulator's linear drag, and real aerodynamics, IMU errors and GNSS receivers still differ. We used the production EKF2 and failsafe logic, unchanged in the measurement flights, but the absolute horizons we report belong to this simulator and its noise levels. Hardware-in-the-loop and flight tests are future work.
+\item \textbf{Autopilot version and estimator.} We developed the study on PX4 v1.15.4 and confirmed the premise on v1.16, whose EKF2 adds GNSS consistency and quality checks (\texttt{EKF2\_GPS\_CHECK}) and a mode that dead-reckons when it judges GNSS unreliable. With all nine estimator-level checks enabled, none fired on the spoof (Section~\ref{sec:e3}); v1.16's tenth check reads a receiver spoofing flag that our threat model assumes absent. ArduPilot's EKF3, which uses a different GNSS consistency scheme, is not covered and is the natural next target.
+\item \textbf{Spoof profile and pairing.} We used constant-rate spoofs of 0.25, 0.5 and 1\,m/s and one ramped-rate profile. Other profiles, and spoofs that also act on the GNSS velocity in other ways, were not tested. Our change-point test and correction apply only to profiles with a velocity step at onset. The step in our flights comes from the simulated spoof, which adds its offset rate at once. A real spoofer's capture of the receiver produces its own transients, which we did not model. Flights with different spoof settings share a seed but not the gust realisation and takeoff timing, so cross-setting comparisons are matched, not paired. The onset threshold was calibrated on clean flights from the same simulator.
+\item \textbf{Training and test regimes differ.} The physics model and the world models are fitted on clean mission flights, but scored after the loss, while PX4 performs its failsafe descent. Dead reckoning involves no fitting and is unaffected. Training on descents might narrow the gap between the learned models and dead reckoning, though not the effect of poisoning, which every estimator shows by 6\,s.
+\item \textbf{Offline replay.} The four replayed estimators are evaluated on logged sensor data, not in the control loop. After the loss PX4 keeps flying its mission until EKF2 declares the position invalid (a median \WinOvertMed\,s later) and then descends under its failsafe, so the flown trajectory does not depend on the replayed estimator. A closed-loop deployment would change the trajectory but not the source of the error. Only the correction was also tested closed loop, inside EKF2. Its closed-loop threshold was set on 60 calibration flights, and its false-alarm rate on overt flights (\FrOvertFired\% on fresh seeds, CI \FrOvertFiredLo{} to \FrOvertFiredHi\%) was above the 5\% target, because the threshold was fixed on only \ClCalN{} calibration flights. The statistic itself separates spoofed from overt losses with an area under the ROC curve of \RocAuc{} (Section~\ref{sec:defence}), so a larger calibration set brings the rate close to target: a threshold set on \RocCalN{} held-out overt flights fires on \RocTestFaFive\% of further overt flights while still flagging \RocDetSixFive\% of 6\,s spoofs. The cut-off rule also runs once, at the first GNSS gap of 0.3\,s, so a brief dropout earlier in a flight would disable it for a later loss.
+\item \textbf{Model choices.} The physics model is identified from flight data, and the world models are recurrent ensembles. We report the world models at the paper's size, at \GenBigX$\times$ (wider) and \GenDeepX$\times$ (two-layer) more parameters trained for 700 iterations, more than the baseline's 500, and with dead reckoning's explicit bias estimate as an input (Appendix~\ref{app:capacity}, Table~\ref{tab:capacity}); the ranking held in every case, so the result is not an artefact of model size, training budget, or a handicapped baseline, though a qualitatively different model might still do better. The physics model has the same linear-drag form as the SIH simulator, which favours it, most of all under accelerometer injection, and it would likely fare worse on real aerodynamics. The same simplicity bounds the world-model result in the other direction: SIH's dynamics are low-dimensional and smooth, so a learned model has little to capture beyond what first-principles integration already gives, which may itself drive the null. On richer real aerodynamics a learned model has more to model and could help more. Our claim is therefore that these models do not beat dead reckoning \emph{in this simulator with a healthy IMU}, not that learned recovery is without value in general.
+\item \textbf{Corridor.} The main results use a 5\,m corridor. Table~\ref{tab:corridor} shows that the loss persists at 2 and 10\,m, but the defence and rollback results were computed at 5\,m only. The kinematic model of Section~\ref{sec:model} predicts the effect of other widths.
+\end{itemize}
+% ===== sections/related.tex =====
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Sensor attacks on drones.}
+GNSS spoofing can capture a small rotorcraft~\cite{kerns2014}, and its requirements and its effect on real autopilots have been studied in depth~\cite{tippenhauer2011,sathaye2022}. Slow offsets that stay inside a fusion filter's uncertainty can hijack localisation~\cite{shen2020}, and worst-case analyses bound how much undetected drift an INS innovation monitor allows~\cite{tanil2018}. Spoofing also distorts the inertial bias estimates of an INS/GNSS filter, and its authors propose using that effect for detection~\cite{liu2018impact}. Inertial sensors can be disturbed by sound~\cite{son2015,trippel2017}, and other fused sensors can be spoofed or reconfigured~\cite{srimoungchanh2024,erba2025}.
+
+\paragraph{Detection.}
+Control-invariant and physical-invariant detectors compare the vehicle with a model of how it should behave~\cite{choi2018,quinonez2020}. Physics-based schemes for UAVs combine detection with model-based state estimation~\cite{wang2024vimu,meng2025mars}. A separate line cross-checks GNSS against an independent reference: Meng et al.\ fuse GPS with optical flow and flag a spoof when the two disagree~\cite{meng2020flow}. Our optical-flow result (Section~\ref{sec:flow}) uses the same independent-reference idea, but we use it to make a different point, that the slow spoof is undetectable from GNSS alone because GNSS is the only absolute horizontal reference, and that the residual estimates the offset the recovery needs, not only raises an alarm. Every such detector has a delay, and a slow attack is designed to lengthen it.
+
+\paragraph{Recovery and the clean-history assumption.}
+The checkpointing line of work explicitly accounts for detection delay. Kong et al.\ keep a sliding window of data treated as untrustworthy, sized to the detector's delay, and roll the system forward from the newest trustworthy state~\cite{kong2018}. Later work refines the roll-forward models, the sizing of the trusted window and the handling of stealthy attacks and uncertainty~\cite{zhang2020rtss,zhang2021tecs,zhang2023rtas,zhang2024rtas,xu2025rtas}. Learned variants replace the model with a predictor trained on clean data~\cite{akowuah2021,liu2023l2r}. A survey covers the area~\cite{lu2024survey}. For robotic vehicles, software sensors~\cite{choi2020}, PID-Piper~\cite{dash2021pidpiper}, DeLorean~\cite{dash2024delorean}, SpecGuard~\cite{dash2024specguard} and ARMOR~\cite{dash2026armor} recover with system-identified models, learned controllers and historic states. DeLorean is closest to our question. Its Section~6.5 shows that gradual and intermittent stealthy bias attacks do corrupt its saved historic states, and reports that the effect on recovery was negligible, measured by whether the vehicle held altitude and finished its mission with its other sensors still trusted~\cite{dash2024delorean}. VIMU delays IMU fusion by a short buffer and shows that, without it, recovery degrades as time to detection grows~\cite{wang2024vimu}.
+
+Our work differs in what it measures. We sweep the duration and rate of an undetected spoof and report the cost in seconds of safe horizon, under full GNSS denial, on PX4's production estimator. We separate the cost of a poisoned position and velocity from that of poisoned bias and disturbance estimates. We measure the rollback-depth trade-off, including an oracle that knows the true onset, rather than assuming that a delay bound holds.
+
+\paragraph{Dead reckoning and learned dynamics.}
+Jang et al.\ characterise EKF2 drift in clean dead reckoning on real hardware~\cite{jang2020}. Learned and hybrid quadrotor dynamics models predict forces more accurately than first-principles models~\cite{bauersfeld2021}, and learned world models now drive strong agents~\cite{ha2018,hafner2025}. Ensembles give an uncertainty signal~\cite{chua2018,lakshminarayanan2017}, compounding error limits long rollouts~\cite{janner2019}, and conformal prediction turns a score into a bound with stated coverage~\cite{angelopoulos2023,lindemann2023}. We test whether these tools help recovery under attack, and report where they do not.
+
+\section{Conclusion}
+Recovery schemes for drones start from history, and that history is only as clean as detection is fast. On PX4's production estimator, 6\,s of slow, undetected GNSS spoofing cut the time a drone can safely fly on dead reckoning by more than half. After spoofs of 6\,s or more no rollback depth brought any estimator back near its overt-loss horizon, and learned world models did not help while the IMU was healthy. The recoverable damage is the offset at the loss, and estimating it is the hard part. GNSS alone cannot, because it carries the offset; in simulation, a GNSS-minus-optical-flow velocity test flagged every 0.5\,m/s constant-rate and every ramped-rate spoof down to a sensor-noise floor, and its offset estimate won back much of the lost horizon. Defenders should build detectors that estimate the drift from a reference the spoofer does not control, and dead-reckoning windows that shrink when a spoof cannot be ruled out.
+
+% ===== bibliography (inlined from main.bbl) =====
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{39}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{} and \showURL{}.  The latter does
+%%% not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showURL}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showURL #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+\makeatletter
+\@ifundefined{NAT@parse@date}{}{\let\NAT@parse@date@orig\NAT@parse@date}
+\@ifundefined{NAT@parse@date}{}{\def\NAT@parse@date#1#2#3#4#5#6@@{\NAT@parse@date@orig#1#2#3#4#5#6@@\def\NAT@tempyear{0000}\def\NAT@tempexlab{{?}}\ifx\NAT@year\NAT@tempyear\ifx\NAT@exlab\NAT@tempexlab\def\NAT@date{[n.\,d.]}\else\edef\NAT@date{[n.\,d.]\NAT@exlab}\fi\fi}}
+\makeatother
+
+\bibitem[Akowuah et~al\mbox{.}(2021)]%
+        {akowuah2021}
+\bibfield{author}{\bibinfo{person}{Francis Akowuah}, \bibinfo{person}{Romesh
+  Prasad}, \bibinfo{person}{Carlos~Omar Espinoza}, {and}
+  \bibinfo{person}{Fanxin Kong}.} \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{Recovery-by-Learning: Restoring Autonomous
+  Cyber-physical Systems from Sensor Attacks}. In
+  \bibinfo{booktitle}{\emph{Proc. IEEE International Conference on Embedded and
+  Real-Time Computing Systems and Applications (RTCSA)}}.
+  \bibinfo{publisher}{IEEE}, \bibinfo{address}{Piscataway, NJ, USA},
+  \bibinfo{pages}{61--66}.
+\newblock
+\href{https://doi.org/10.1109/RTCSA52859.2021.00015}{doi:\nolinkurl{10.1109/RTCSA52859.2021.00015}}
+
+
+\bibitem[Angelopoulos and Bates(2023)]%
+        {angelopoulos2023}
+\bibfield{author}{\bibinfo{person}{Anastasios~N. Angelopoulos} {and}
+  \bibinfo{person}{Stephen Bates}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Conformal Prediction: A Gentle Introduction}.
+\newblock \bibinfo{journal}{\emph{Foundations and Trends in Machine Learning}}
+  \bibinfo{volume}{16}, \bibinfo{number}{4} (\bibinfo{year}{2023}),
+  \bibinfo{pages}{494--591}.
+\newblock
+\href{https://doi.org/10.1561/2200000101}{doi:\nolinkurl{10.1561/2200000101}}
+
+
+\bibitem[Bauersfeld et~al\mbox{.}(2021)]%
+        {bauersfeld2021}
+\bibfield{author}{\bibinfo{person}{Leonard Bauersfeld}, \bibinfo{person}{Elia
+  Kaufmann}, \bibinfo{person}{Philipp Foehn}, \bibinfo{person}{Sihao Sun},
+  {and} \bibinfo{person}{Davide Scaramuzza}.} \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{{NeuroBEM}: Hybrid Aerodynamic Quadrotor Model}. In
+  \bibinfo{booktitle}{\emph{Proc. Robotics: Science and Systems (RSS)}}.
+  \bibinfo{publisher}{Robotics: Science and Systems Foundation},
+  \bibinfo{address}{Online}.
+\newblock
+\href{https://doi.org/10.15607/RSS.2021.XVII.042}{doi:\nolinkurl{10.15607/RSS.2021.XVII.042}}
+
+
+\bibitem[Choi et~al\mbox{.}(2020)]%
+        {choi2020}
+\bibfield{author}{\bibinfo{person}{Hongjun Choi}, \bibinfo{person}{Sayali
+  Kate}, \bibinfo{person}{Yousra Aafer}, \bibinfo{person}{Xiangyu Zhang}, {and}
+  \bibinfo{person}{Dongyan Xu}.} \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Software-based Realtime Recovery from Sensor
+  Attacks on Robotic Vehicles}. In \bibinfo{booktitle}{\emph{Proc.
+  International Symposium on Research in Attacks, Intrusions and Defenses
+  (RAID)}}. \bibinfo{publisher}{USENIX Association},
+  \bibinfo{address}{Berkeley, CA, USA}, \bibinfo{pages}{349--364}.
+\newblock
+
+
+\bibitem[Choi et~al\mbox{.}(2018)]%
+        {choi2018}
+\bibfield{author}{\bibinfo{person}{Hongjun Choi}, \bibinfo{person}{Wen-Chuan
+  Lee}, \bibinfo{person}{Yousra Aafer}, \bibinfo{person}{Fan Fei},
+  \bibinfo{person}{Zhan Tu}, \bibinfo{person}{Xiangyu Zhang},
+  \bibinfo{person}{Dongyan Xu}, {and} \bibinfo{person}{Xinyan Deng}.}
+  \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{Detecting Attacks Against Robotic Vehicles: A
+  Control Invariant Approach}. In \bibinfo{booktitle}{\emph{Proc. ACM
+  Conference on Computer and Communications Security (CCS)}}.
+  \bibinfo{publisher}{ACM}, \bibinfo{address}{New York, NY, USA},
+  \bibinfo{pages}{801--816}.
+\newblock
+\href{https://doi.org/10.1145/3243734.3243752}{doi:\nolinkurl{10.1145/3243734.3243752}}
+
+
+\bibitem[Chua et~al\mbox{.}(2018)]%
+        {chua2018}
+\bibfield{author}{\bibinfo{person}{Kurtland Chua}, \bibinfo{person}{Roberto
+  Calandra}, \bibinfo{person}{Rowan McAllister}, {and} \bibinfo{person}{Sergey
+  Levine}.} \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{Deep Reinforcement Learning in a Handful of Trials
+  using Probabilistic Dynamics Models}. In \bibinfo{booktitle}{\emph{Advances
+  in Neural Information Processing Systems (NeurIPS)}},
+  Vol.~\bibinfo{volume}{31}. \bibinfo{publisher}{Curran Associates},
+  \bibinfo{address}{Red Hook, NY, USA}.
+\newblock
+
+
+\bibitem[Dash et~al\mbox{.}(2026)]%
+        {dash2026armor}
+\bibfield{author}{\bibinfo{person}{Pritam Dash}, \bibinfo{person}{Ethan Chan},
+  \bibinfo{person}{Nathan~P. Lawrence}, {and} \bibinfo{person}{Karthik
+  Pattabiraman}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{{ARMOR}: Attack-Resilient Reinforcement Learning
+  Control for {UAVs}}. In \bibinfo{booktitle}{\emph{Proc. IEEE International
+  Conference on Robotics and Automation (ICRA)}}. \bibinfo{publisher}{IEEE},
+  \bibinfo{address}{Piscataway, NJ, USA}, \bibinfo{pages}{5661--5668}.
+\newblock
+\href{https://doi.org/10.1109/ICRA57385.2026.11696626}{doi:\nolinkurl{10.1109/ICRA57385.2026.11696626}}
+
+
+\bibitem[Dash et~al\mbox{.}(2024a)]%
+        {dash2024specguard}
+\bibfield{author}{\bibinfo{person}{Pritam Dash}, \bibinfo{person}{Ethan Chan},
+  {and} \bibinfo{person}{Karthik Pattabiraman}.}
+  \bibinfo{year}{2024}\natexlab{a}.
+\newblock \showarticletitle{{SpecGuard}: Specification Aware Recovery for
+  Robotic Autonomous Vehicles from Physical Attacks}. In
+  \bibinfo{booktitle}{\emph{Proc. ACM Conference on Computer and Communications
+  Security (CCS)}}. \bibinfo{publisher}{ACM}, \bibinfo{address}{New York, NY,
+  USA}, \bibinfo{pages}{1849--1863}.
+\newblock
+\href{https://doi.org/10.1145/3658644.3690210}{doi:\nolinkurl{10.1145/3658644.3690210}}
+
+
+\bibitem[Dash et~al\mbox{.}(2021)]%
+        {dash2021pidpiper}
+\bibfield{author}{\bibinfo{person}{Pritam Dash}, \bibinfo{person}{Guanpeng Li},
+  \bibinfo{person}{Zitao Chen}, \bibinfo{person}{Mehdi Karimibiuki}, {and}
+  \bibinfo{person}{Karthik Pattabiraman}.} \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{{PID-Piper}: Recovering Robotic Vehicles from
+  Physical Attacks}. In \bibinfo{booktitle}{\emph{Proc. IEEE/IFIP International
+  Conference on Dependable Systems and Networks (DSN)}}.
+  \bibinfo{publisher}{IEEE}, \bibinfo{address}{Piscataway, NJ, USA},
+  \bibinfo{pages}{26--38}.
+\newblock
+\href{https://doi.org/10.1109/DSN48987.2021.00020}{doi:\nolinkurl{10.1109/DSN48987.2021.00020}}
+
+
+\bibitem[Dash et~al\mbox{.}(2024b)]%
+        {dash2024delorean}
+\bibfield{author}{\bibinfo{person}{Pritam Dash}, \bibinfo{person}{Guanpeng Li},
+  \bibinfo{person}{Mehdi Karimibiuki}, {and} \bibinfo{person}{Karthik
+  Pattabiraman}.} \bibinfo{year}{2024}\natexlab{b}.
+\newblock \showarticletitle{Diagnosis-guided Attack Recovery for Securing
+  Robotic Vehicles from Sensor Deception Attacks}. In
+  \bibinfo{booktitle}{\emph{Proc. ACM Asia Conference on Computer and
+  Communications Security (AsiaCCS)}}. \bibinfo{publisher}{ACM},
+  \bibinfo{address}{New York, NY, USA}, \bibinfo{pages}{915--929}.
+\newblock
+\href{https://doi.org/10.1145/3634737.3644997}{doi:\nolinkurl{10.1145/3634737.3644997}}
+
+
+\bibitem[Erba et~al\mbox{.}(2025)]%
+        {erba2025}
+\bibfield{author}{\bibinfo{person}{Alessandro Erba}, \bibinfo{person}{John~H.
+  Castellanos}, \bibinfo{person}{Sahil Sihag}, \bibinfo{person}{Saman Zonouz},
+  {and} \bibinfo{person}{Nils~Ole Tippenhauer}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{{ConfuSense}: Sensor Reconfiguration Attacks for
+  Stealthy {UAV} Manipulation}. In \bibinfo{booktitle}{\emph{Proc. USENIX
+  Symposium on Vehicle Security and Privacy (VehicleSec)}}.
+  \bibinfo{publisher}{USENIX Association}, \bibinfo{address}{Berkeley, CA,
+  USA}, \bibinfo{pages}{45--62}.
+\newblock
+
+
+\bibitem[Ha and Schmidhuber(2018)]%
+        {ha2018}
+\bibfield{author}{\bibinfo{person}{David Ha} {and} \bibinfo{person}{J{\"u}rgen
+  Schmidhuber}.} \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{Recurrent World Models Facilitate Policy
+  Evolution}. In \bibinfo{booktitle}{\emph{Advances in Neural Information
+  Processing Systems (NeurIPS)}}, Vol.~\bibinfo{volume}{31}.
+  \bibinfo{publisher}{Curran Associates}, \bibinfo{address}{Red Hook, NY, USA},
+  \bibinfo{pages}{2450--2462}.
+\newblock
+
+
+\bibitem[Hafner et~al\mbox{.}(2025)]%
+        {hafner2025}
+\bibfield{author}{\bibinfo{person}{Danijar Hafner}, \bibinfo{person}{Jurgis
+  Pasukonis}, \bibinfo{person}{Jimmy Ba}, {and} \bibinfo{person}{Timothy
+  Lillicrap}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Mastering Diverse Control Tasks through World
+  Models}.
+\newblock \bibinfo{journal}{\emph{Nature}}  \bibinfo{volume}{640}
+  (\bibinfo{year}{2025}), \bibinfo{pages}{647--653}.
+\newblock
+\href{https://doi.org/10.1038/s41586-025-08744-2}{doi:\nolinkurl{10.1038/s41586-025-08744-2}}
+
+
+\bibitem[Jang et~al\mbox{.}(2020)]%
+        {jang2020}
+\bibfield{author}{\bibinfo{person}{Jong~Tai Jang}, \bibinfo{person}{Angel
+  Santamaria-Navarro}, \bibinfo{person}{Brett~T. Lopez}, {and}
+  \bibinfo{person}{Ali-akbar Agha-mohammadi}.} \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Analysis of State Estimation Drift on a {MAV} Using
+  {PX4} Autopilot and {MEMS} {IMU} During Dead-reckoning}. In
+  \bibinfo{booktitle}{\emph{Proc. IEEE Aerospace Conference}}.
+  \bibinfo{publisher}{IEEE}, \bibinfo{address}{Piscataway, NJ, USA},
+  \bibinfo{pages}{1--11}.
+\newblock
+\href{https://doi.org/10.1109/AERO47225.2020.9172736}{doi:\nolinkurl{10.1109/AERO47225.2020.9172736}}
+
+
+\bibitem[Janner et~al\mbox{.}(2019)]%
+        {janner2019}
+\bibfield{author}{\bibinfo{person}{Michael Janner}, \bibinfo{person}{Justin
+  Fu}, \bibinfo{person}{Marvin Zhang}, {and} \bibinfo{person}{Sergey Levine}.}
+  \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{When to Trust Your Model: Model-Based Policy
+  Optimization}. In \bibinfo{booktitle}{\emph{Advances in Neural Information
+  Processing Systems (NeurIPS)}}, Vol.~\bibinfo{volume}{32}.
+  \bibinfo{publisher}{Curran Associates}, \bibinfo{address}{Red Hook, NY, USA}.
+\newblock
+
+
+\bibitem[Kerns et~al\mbox{.}(2014)]%
+        {kerns2014}
+\bibfield{author}{\bibinfo{person}{Andrew~J. Kerns}, \bibinfo{person}{Daniel~P.
+  Shepard}, \bibinfo{person}{Jahshan~A. Bhatti}, {and} \bibinfo{person}{Todd~E.
+  Humphreys}.} \bibinfo{year}{2014}\natexlab{}.
+\newblock \showarticletitle{Unmanned Aircraft Capture and Control via {GPS}
+  Spoofing}.
+\newblock \bibinfo{journal}{\emph{Journal of Field Robotics}}
+  \bibinfo{volume}{31}, \bibinfo{number}{4} (\bibinfo{year}{2014}),
+  \bibinfo{pages}{617--636}.
+\newblock
+\href{https://doi.org/10.1002/rob.21513}{doi:\nolinkurl{10.1002/rob.21513}}
+
+
+\bibitem[Kong et~al\mbox{.}(2018)]%
+        {kong2018}
+\bibfield{author}{\bibinfo{person}{Fanxin Kong}, \bibinfo{person}{Meng Xu},
+  \bibinfo{person}{James Weimer}, \bibinfo{person}{Oleg Sokolsky}, {and}
+  \bibinfo{person}{Insup Lee}.} \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{Cyber-Physical System Checkpointing and Recovery}.
+  In \bibinfo{booktitle}{\emph{Proc. ACM/IEEE International Conference on
+  Cyber-Physical Systems (ICCPS)}}. \bibinfo{publisher}{IEEE},
+  \bibinfo{address}{Piscataway, NJ, USA}, \bibinfo{pages}{22--31}.
+\newblock
+\href{https://doi.org/10.1109/ICCPS.2018.00011}{doi:\nolinkurl{10.1109/ICCPS.2018.00011}}
+
+
+\bibitem[Lakshminarayanan et~al\mbox{.}(2017)]%
+        {lakshminarayanan2017}
+\bibfield{author}{\bibinfo{person}{Balaji Lakshminarayanan},
+  \bibinfo{person}{Alexander Pritzel}, {and} \bibinfo{person}{Charles
+  Blundell}.} \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{Simple and Scalable Predictive Uncertainty
+  Estimation using Deep Ensembles}. In \bibinfo{booktitle}{\emph{Advances in
+  Neural Information Processing Systems (NIPS)}}, Vol.~\bibinfo{volume}{30}.
+  \bibinfo{publisher}{Curran Associates}, \bibinfo{address}{Red Hook, NY, USA},
+  \bibinfo{pages}{6402--6413}.
+\newblock
+
+
+\bibitem[Lindemann et~al\mbox{.}(2023)]%
+        {lindemann2023}
+\bibfield{author}{\bibinfo{person}{Lars Lindemann}, \bibinfo{person}{Matthew
+  Cleaveland}, \bibinfo{person}{Gihyun Shim}, {and} \bibinfo{person}{George~J.
+  Pappas}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Safe Planning in Dynamic Environments Using
+  Conformal Prediction}.
+\newblock \bibinfo{journal}{\emph{IEEE Robotics and Automation Letters}}
+  \bibinfo{volume}{8}, \bibinfo{number}{8} (\bibinfo{year}{2023}),
+  \bibinfo{pages}{5116--5123}.
+\newblock
+\href{https://doi.org/10.1109/LRA.2023.3292071}{doi:\nolinkurl{10.1109/LRA.2023.3292071}}
+
+
+\bibitem[Liu et~al\mbox{.}(2023)]%
+        {liu2023l2r}
+\bibfield{author}{\bibinfo{person}{Mengyu Liu}, \bibinfo{person}{Lin Zhang},
+  \bibinfo{person}{Vir~V. Phoha}, {and} \bibinfo{person}{Fanxin Kong}.}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Learn-to-Respond: Sequence-Predictive Recovery from
+  Sensor Attacks in Cyber-Physical Systems}. In \bibinfo{booktitle}{\emph{Proc.
+  IEEE Real-Time Systems Symposium (RTSS)}}. \bibinfo{publisher}{IEEE},
+  \bibinfo{address}{Piscataway, NJ, USA}, \bibinfo{pages}{78--91}.
+\newblock
+\href{https://doi.org/10.1109/RTSS59052.2023.00017}{doi:\nolinkurl{10.1109/RTSS59052.2023.00017}}
+
+
+\bibitem[Liu et~al\mbox{.}(2018)]%
+        {liu2018impact}
+\bibfield{author}{\bibinfo{person}{Yang Liu}, \bibinfo{person}{Sihai Li},
+  \bibinfo{person}{Qiangwen Fu}, {and} \bibinfo{person}{Zhenbo Liu}.}
+  \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{Impact Assessment of {GNSS} Spoofing Attacks on
+  {INS/GNSS} Integrated Navigation System}.
+\newblock \bibinfo{journal}{\emph{Sensors}} \bibinfo{volume}{18},
+  \bibinfo{number}{5} (\bibinfo{year}{2018}), \bibinfo{pages}{1433}.
+\newblock
+\href{https://doi.org/10.3390/s18051433}{doi:\nolinkurl{10.3390/s18051433}}
+
+
+\bibitem[Lu et~al\mbox{.}(2024)]%
+        {lu2024survey}
+\bibfield{author}{\bibinfo{person}{Pengyuan Lu}, \bibinfo{person}{Lin Zhang},
+  \bibinfo{person}{Mengyu Liu}, \bibinfo{person}{Kaustubh Sridhar},
+  \bibinfo{person}{Oleg Sokolsky}, \bibinfo{person}{Fanxin Kong}, {and}
+  \bibinfo{person}{Insup Lee}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Recovery from Adversarial Attacks in Cyber-physical
+  Systems: Shallow, Deep, and Exploratory Works}.
+\newblock \bibinfo{journal}{\emph{Comput. Surveys}} \bibinfo{volume}{56},
+  \bibinfo{number}{8} (\bibinfo{year}{2024}), \bibinfo{pages}{1--31}.
+\newblock
+\href{https://doi.org/10.1145/3653974}{doi:\nolinkurl{10.1145/3653974}}
+
+
+\bibitem[Meier et~al\mbox{.}(2015)]%
+        {meier2015}
+\bibfield{author}{\bibinfo{person}{Lorenz Meier}, \bibinfo{person}{Dominik
+  Honegger}, {and} \bibinfo{person}{Marc Pollefeys}.}
+  \bibinfo{year}{2015}\natexlab{}.
+\newblock \showarticletitle{{PX4}: A Node-Based Multithreaded Open Source
+  Robotics Framework for Deeply Embedded Platforms}. In
+  \bibinfo{booktitle}{\emph{Proc. IEEE International Conference on Robotics and
+  Automation (ICRA)}}. \bibinfo{publisher}{IEEE}, \bibinfo{address}{Piscataway,
+  NJ, USA}, \bibinfo{pages}{6235--6240}.
+\newblock
+\href{https://doi.org/10.1109/ICRA.2015.7140074}{doi:\nolinkurl{10.1109/ICRA.2015.7140074}}
+
+
+\bibitem[Meng et~al\mbox{.}(2025)]%
+        {meng2025mars}
+\bibfield{author}{\bibinfo{person}{Haocheng Meng}, \bibinfo{person}{Shaocheng
+  Luo}, \bibinfo{person}{Zhenyuan Liang}, \bibinfo{person}{Qing Huang},
+  \bibinfo{person}{Amir Khazraei}, {and} \bibinfo{person}{Miroslav Pajic}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \bibinfo{title}{{MARS}: Defending Unmanned Aerial Vehicles From
+  Attacks on Inertial Sensors with Model-based Anomaly Detection and Recovery}.
+\newblock \bibinfo{howpublished}{arXiv:2505.00924}.
+\newblock
+
+
+\bibitem[Meng et~al\mbox{.}(2020)]%
+        {meng2020flow}
+\bibfield{author}{\bibinfo{person}{Lianxiao Meng}, \bibinfo{person}{Shuangyin
+  Ren}, \bibinfo{person}{Gaigai Tang}, \bibinfo{person}{Chao Yang}, {and}
+  \bibinfo{person}{Yang Wu}.} \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{{UAV} Sensor Spoofing Detection Algorithm Based on
+  {GPS} and Optical Flow Fusion}. In \bibinfo{booktitle}{\emph{Proc.
+  International Conference on Cryptography, Security and Privacy (CSP)}}.
+  \bibinfo{publisher}{ACM}, \bibinfo{address}{New York, NY, USA},
+  \bibinfo{pages}{146--151}.
+\newblock
+\href{https://doi.org/10.1145/3377644.3377670}{doi:\nolinkurl{10.1145/3377644.3377670}}
+
+
+\bibitem[Quinonez et~al\mbox{.}(2020)]%
+        {quinonez2020}
+\bibfield{author}{\bibinfo{person}{Raul Quinonez}, \bibinfo{person}{Jairo
+  Giraldo}, \bibinfo{person}{Luis Salazar}, \bibinfo{person}{Erick Bauman},
+  \bibinfo{person}{Alvaro Cardenas}, {and} \bibinfo{person}{Zhiqiang Lin}.}
+  \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{{SAVIOR}: Securing Autonomous Vehicles with Robust
+  Physical Invariants}. In \bibinfo{booktitle}{\emph{Proc. USENIX Security
+  Symposium}}. \bibinfo{publisher}{USENIX Association},
+  \bibinfo{address}{Berkeley, CA, USA}, \bibinfo{pages}{895--912}.
+\newblock
+
+
+\bibitem[Sathaye et~al\mbox{.}(2022)]%
+        {sathaye2022}
+\bibfield{author}{\bibinfo{person}{Harshad Sathaye}, \bibinfo{person}{Martin
+  Strohmeier}, \bibinfo{person}{Vincent Lenders}, {and}
+  \bibinfo{person}{Aanjhan Ranganathan}.} \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{An Experimental Study of {GPS} Spoofing and
+  Takeover Attacks on {UAVs}}. In \bibinfo{booktitle}{\emph{Proc. USENIX
+  Security Symposium}}. \bibinfo{publisher}{USENIX Association},
+  \bibinfo{address}{Berkeley, CA, USA}, \bibinfo{pages}{3503--3520}.
+\newblock
+
+
+\bibitem[Shen et~al\mbox{.}(2020)]%
+        {shen2020}
+\bibfield{author}{\bibinfo{person}{Junjie Shen}, \bibinfo{person}{Jun~Yeon
+  Won}, \bibinfo{person}{Zeyuan Chen}, {and} \bibinfo{person}{Qi~Alfred Chen}.}
+  \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Drift with Devil: Security of Multi-Sensor Fusion
+  based Localization in High-Level Autonomous Driving under {GPS} Spoofing}. In
+  \bibinfo{booktitle}{\emph{Proc. USENIX Security Symposium}}.
+  \bibinfo{publisher}{USENIX Association}, \bibinfo{address}{Berkeley, CA,
+  USA}, \bibinfo{pages}{931--948}.
+\newblock
+
+
+\bibitem[Son et~al\mbox{.}(2015)]%
+        {son2015}
+\bibfield{author}{\bibinfo{person}{Yunmok Son}, \bibinfo{person}{Hocheol Shin},
+  \bibinfo{person}{Dongkwan Kim}, \bibinfo{person}{Youngseok Park},
+  \bibinfo{person}{Juhwan Noh}, \bibinfo{person}{Kibum Choi},
+  \bibinfo{person}{Jungwoo Choi}, {and} \bibinfo{person}{Yongdae Kim}.}
+  \bibinfo{year}{2015}\natexlab{}.
+\newblock \showarticletitle{Rocking Drones with Intentional Sound Noise on
+  Gyroscopic Sensors}. In \bibinfo{booktitle}{\emph{Proc. USENIX Security
+  Symposium}}. \bibinfo{publisher}{USENIX Association},
+  \bibinfo{address}{Berkeley, CA, USA}, \bibinfo{pages}{881--896}.
+\newblock
+
+
+\bibitem[Srimoungchanh et~al\mbox{.}(2024)]%
+        {srimoungchanh2024}
+\bibfield{author}{\bibinfo{person}{Bailey Srimoungchanh},
+  \bibinfo{person}{J.~Garrett Morris}, {and} \bibinfo{person}{Drew Davidson}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Assessing {UAV} Sensor Spoofing: More Than A {GNSS}
+  Problem}. In \bibinfo{booktitle}{\emph{Proc. Annual Computer Security
+  Applications Conference (ACSAC)}}. \bibinfo{publisher}{IEEE},
+  \bibinfo{address}{Piscataway, NJ, USA}, \bibinfo{pages}{1032--1046}.
+\newblock
+\href{https://doi.org/10.1109/ACSAC63791.2024.00085}{doi:\nolinkurl{10.1109/ACSAC63791.2024.00085}}
+
+
+\bibitem[Tanil et~al\mbox{.}(2018)]%
+        {tanil2018}
+\bibfield{author}{\bibinfo{person}{Cagatay Tanil}, \bibinfo{person}{Samer
+  Khanafseh}, \bibinfo{person}{Mathieu Joerger}, {and} \bibinfo{person}{Boris
+  Pervan}.} \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{An {INS} Monitor to Detect {GNSS} Spoofers Capable
+  of Tracking Vehicle Position}.
+\newblock \bibinfo{journal}{\emph{IEEE Trans. Aerospace Electron. Systems}}
+  \bibinfo{volume}{54}, \bibinfo{number}{1} (\bibinfo{year}{2018}),
+  \bibinfo{pages}{131--143}.
+\newblock
+\href{https://doi.org/10.1109/TAES.2017.2739924}{doi:\nolinkurl{10.1109/TAES.2017.2739924}}
+
+
+\bibitem[Tippenhauer et~al\mbox{.}(2011)]%
+        {tippenhauer2011}
+\bibfield{author}{\bibinfo{person}{Nils~Ole Tippenhauer},
+  \bibinfo{person}{Christina P{\"o}pper}, \bibinfo{person}{Kasper~Bonne
+  Rasmussen}, {and} \bibinfo{person}{Srdjan {\v{C}}apkun}.}
+  \bibinfo{year}{2011}\natexlab{}.
+\newblock \showarticletitle{On the Requirements for Successful {GPS} Spoofing
+  Attacks}. In \bibinfo{booktitle}{\emph{Proc. ACM Conference on Computer and
+  Communications Security (CCS)}}. \bibinfo{publisher}{ACM},
+  \bibinfo{address}{New York, NY, USA}, \bibinfo{pages}{75--86}.
+\newblock
+\href{https://doi.org/10.1145/2046707.2046719}{doi:\nolinkurl{10.1145/2046707.2046719}}
+
+
+\bibitem[Trippel et~al\mbox{.}(2017)]%
+        {trippel2017}
+\bibfield{author}{\bibinfo{person}{Timothy Trippel}, \bibinfo{person}{Ofir
+  Weisse}, \bibinfo{person}{Wenyuan Xu}, \bibinfo{person}{Peter Honeyman},
+  {and} \bibinfo{person}{Kevin Fu}.} \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{{WALNUT}: Waging Doubt on the Integrity of {MEMS}
+  Accelerometers with Acoustic Injection Attacks}. In
+  \bibinfo{booktitle}{\emph{Proc. IEEE European Symposium on Security and
+  Privacy (EuroS\&P)}}. \bibinfo{publisher}{IEEE},
+  \bibinfo{address}{Piscataway, NJ, USA}, \bibinfo{pages}{3--18}.
+\newblock
+\href{https://doi.org/10.1109/EuroSP.2017.42}{doi:\nolinkurl{10.1109/EuroSP.2017.42}}
+
+
+\bibitem[Wang et~al\mbox{.}(2024)]%
+        {wang2024vimu}
+\bibfield{author}{\bibinfo{person}{Yunbo Wang}, \bibinfo{person}{Cong Sun},
+  \bibinfo{person}{Qiaosen Liu}, \bibinfo{person}{Bingnan Su},
+  \bibinfo{person}{Zongxu Zhang}, \bibinfo{person}{Michael Norris},
+  \bibinfo{person}{Gang Tan}, {and} \bibinfo{person}{Jianfeng Ma}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{{VIMU}: Effective Physics-based Realtime Detection
+  and Recovery against Stealthy Attacks on {UAVs}}. In
+  \bibinfo{booktitle}{\emph{Proc. Annual Computer Security Applications
+  Conference (ACSAC)}}. \bibinfo{publisher}{IEEE},
+  \bibinfo{address}{Piscataway, NJ, USA}, \bibinfo{pages}{1015--1031}.
+\newblock
+\href{https://doi.org/10.1109/ACSAC63791.2024.00084}{doi:\nolinkurl{10.1109/ACSAC63791.2024.00084}}
+
+
+\bibitem[Xu et~al\mbox{.}(2025)]%
+        {xu2025rtas}
+\bibfield{author}{\bibinfo{person}{Weizhe Xu}, \bibinfo{person}{Xin Chen},
+  \bibinfo{person}{Matthew Anderson}, \bibinfo{person}{Steve Drager}, {and}
+  \bibinfo{person}{Fanxin Kong}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Recovery-Guaranteed Sensor Attack Detection for
+  Cyber-Physical Systems}. In \bibinfo{booktitle}{\emph{Proc. IEEE Real-Time
+  and Embedded Technology and Applications Symposium (RTAS)}}.
+  \bibinfo{publisher}{IEEE}, \bibinfo{address}{Piscataway, NJ, USA},
+  \bibinfo{pages}{324--336}.
+\newblock
+\href{https://doi.org/10.1109/RTAS65571.2025.00038}{doi:\nolinkurl{10.1109/RTAS65571.2025.00038}}
+
+
+\bibitem[Zhang et~al\mbox{.}(2024)]%
+        {zhang2024rtas}
+\bibfield{author}{\bibinfo{person}{Lin Zhang}, \bibinfo{person}{Luis Burbano},
+  \bibinfo{person}{Xin Chen}, \bibinfo{person}{Alvaro~A. Cardenas},
+  \bibinfo{person}{Steven Drager}, \bibinfo{person}{Matthew Anderson}, {and}
+  \bibinfo{person}{Fanxin Kong}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Fast Attack Recovery for Stochastic Cyber-Physical
+  Systems}. In \bibinfo{booktitle}{\emph{Proc. IEEE Real-Time and Embedded
+  Technology and Applications Symposium (RTAS)}}. \bibinfo{publisher}{IEEE},
+  \bibinfo{address}{Piscataway, NJ, USA}, \bibinfo{pages}{280--293}.
+\newblock
+\href{https://doi.org/10.1109/RTAS61025.2024.00030}{doi:\nolinkurl{10.1109/RTAS61025.2024.00030}}
+
+
+\bibitem[Zhang et~al\mbox{.}(2020)]%
+        {zhang2020rtss}
+\bibfield{author}{\bibinfo{person}{Lin Zhang}, \bibinfo{person}{Xin Chen},
+  \bibinfo{person}{Fanxin Kong}, {and} \bibinfo{person}{Alvaro~A. Cardenas}.}
+  \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Real-Time Attack-Recovery for Cyber-Physical
+  Systems Using Linear Approximations}. In \bibinfo{booktitle}{\emph{Proc. IEEE
+  Real-Time Systems Symposium (RTSS)}}. \bibinfo{publisher}{IEEE},
+  \bibinfo{address}{Piscataway, NJ, USA}, \bibinfo{pages}{205--217}.
+\newblock
+\href{https://doi.org/10.1109/RTSS49844.2020.00028}{doi:\nolinkurl{10.1109/RTSS49844.2020.00028}}
+
+
+\bibitem[Zhang et~al\mbox{.}(2021)]%
+        {zhang2021tecs}
+\bibfield{author}{\bibinfo{person}{Lin Zhang}, \bibinfo{person}{Pengyuan Lu},
+  \bibinfo{person}{Fanxin Kong}, \bibinfo{person}{Xin Chen},
+  \bibinfo{person}{Oleg Sokolsky}, {and} \bibinfo{person}{Insup Lee}.}
+  \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{Real-Time Attack-Recovery for Cyber-Physical
+  Systems Using Linear-Quadratic Regulator}.
+\newblock \bibinfo{journal}{\emph{ACM Transactions on Embedded Computing
+  Systems}} \bibinfo{volume}{20}, \bibinfo{number}{5s} (\bibinfo{year}{2021}),
+  \bibinfo{pages}{79:1--79:24}.
+\newblock
+\href{https://doi.org/10.1145/3477010}{doi:\nolinkurl{10.1145/3477010}}
+
+
+\bibitem[Zhang et~al\mbox{.}(2023)]%
+        {zhang2023rtas}
+\bibfield{author}{\bibinfo{person}{Lin Zhang}, \bibinfo{person}{Kaustubh
+  Sridhar}, \bibinfo{person}{Mengyu Liu}, \bibinfo{person}{Pengyuan Lu},
+  \bibinfo{person}{Xin Chen}, \bibinfo{person}{Fanxin Kong},
+  \bibinfo{person}{Oleg Sokolsky}, {and} \bibinfo{person}{Insup Lee}.}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Real-Time Data-Predictive Attack-Recovery for
+  Complex Cyber-Physical Systems}. In \bibinfo{booktitle}{\emph{Proc. IEEE
+  Real-Time and Embedded Technology and Applications Symposium (RTAS)}}.
+  \bibinfo{publisher}{IEEE}, \bibinfo{address}{Piscataway, NJ, USA},
+  \bibinfo{pages}{209--222}.
+\newblock
+\href{https://doi.org/10.1109/RTAS58335.2023.00024}{doi:\nolinkurl{10.1109/RTAS58335.2023.00024}}
+
+
+\end{thebibliography}
+
+\appendix
+\section{Open Science}
+Code, models and results: \textsc{[anonymous code link]}. Flight data: \textsc{[anonymous data link]}. The code archive holds the patch to PX4 v1.15.4, and its port to v1.16.0 (in the simulator: wind, inertial bias, constant- and ramped-rate GNSS spoofing, GNSS denial and accelerometer injection; in EKF2: the offset correction of Section~\ref{sec:defence}, off unless enabled by a parameter; a one-line build fix), the flight runner and batch scripts, the seeds and metadata of every flight, the replay, defence and analysis code, the trained models, and the script that generates every number in this paper. We flew 1709 flights on PX4 v1.15.4: the \NTotal{} analysed in Section~\ref{sec:results} and Appendix~\ref{app:support}, \ExtraSixN{} further 6\,s spoofs, \ESevenN{} ramped-rate spoofs, \ClCalN{} calibration and 300 test flights with the in-EKF2 correction, 359 fresh-seed confirmations (one of 360 failed to start) and 140 on the second airframe. The data archive holds their processed 10\,Hz and 250\,Hz arrays (about 1\,GB), from which the shipped code reproduces every number exactly except PX4's measured trust window, which reads validity flags from the raw ULog files; those (about 4\,GB) will be released with the final artifact. We also flew \EkfVN{} spoofed and \EkfVOvertN{} overt flights on PX4 v1.16 (Section~\ref{sec:e3}); they were analysed as they flew and their logs were not kept; the shipped script re-flies them, and, as with any re-flown batch, run-to-run timing makes the numbers close but not identical.
+
+% ===== sections/ethics.tex =====
+\section{Ethical Considerations}
+\label{sec:ethics}
+All experiments ran in simulation. No radio signal was transmitted, and no real receiver or vehicle was attacked. The spoof is a parameterised offset added inside the simulator, not signal-generation code, and the attacker behaviour we model, a slow offset followed by denial, is already described in the literature we cite. We measure what this known behaviour costs recovery and how a defender can detect it. We did not search for spoof profiles that evade our detectors: Section~\ref{sec:flow} states the optical-flow detector's noise floor as a limit and flies only the fixed profiles of this paper. The findings concern PX4's default dead-reckoning window and the clean-history assumption of recovery designs, not a software flaw. We will share the paper with the PX4 maintainers before publication.
+% ===== sections/appendix_support.tex =====
+\section{Supporting Results}
+\label{app:support}
+\subsection{Optical-flow detector robustness}
+\label{app:flow}
+The result does not rest on the Gaussian noise or on the exact settings. We reran the detector with heavy-tailed flow noise (Student-$t$, three degrees of freedom) and with correlated noise (a first-order autoregressive process, correlation 0.8), both at the same \FlowSigma\,m/s per-axis spread. Heavy tails changed little (\FlowRobTDet\% of constant and \FlowRobTRampDet\% of ramped spoofs flagged at a \FlowRobTFa\% false alarm). Correlated noise is the harder case: it produces longer excursions, so the calibrated threshold rises to \FlowRobArThr\,m/s and detection falls to \FlowRobArDet\% and \FlowRobArRampDet\% at a \FlowRobArFa\% false alarm, still high. Over the \FlowSetCells{} combinations of averaging window (\FlowSetWinLo{} to \FlowSetWinHi\,s) and persistence (\FlowSetPerLo{} to \FlowSetPerHi\,s), the constant-rate spoof was flagged in \FlowSetConstMin\% of flights in every case, at false-alarm rates of \FlowSetFaLo{} to \FlowSetFaHi\%, so the detector is not tuned to one setting. Across the three spoof rates of Section~\ref{sec:sensitivity}, it flagged \FlowRQuarterDet\% of the 0.25\,m/s spoof (\FlowRQuarterN{} flights, median latency \FlowRQuarterLat\,s), \FlowConstDet\% of the 0.5\,m/s spoof and \FlowROneDet\% of the 1\,m/s spoof (latency \FlowROneLat\,s): detection extends down to the slowest rate we fly, with longer latency as the rate falls.
+
+\subsection{Correction from the optical-flow estimate}
+\label{app:flowcorr}
+We fed the flow residual of Section~\ref{sec:flow} into the in-place correction of Section~\ref{sec:defence}, in replay, at \FlowSigma\,m/s flow noise. When the flow detector has fired before the loss, the velocity offset is the mean residual over the detector's \FlowWin\,s window ending at the loss, and the position offset is the residual integrated from the start of the detector's last sustained run, less its window, to the loss. Both are subtracted from EKF2's state at the loss, and the inertial bias comes from a context window that ends before that start. No step is assumed, and no setting was added or tuned: the window, persistence and threshold are the detector's, calibrated on held-out overt flights. Dead reckoning's median horizon rose from \FcThreeBase{} to \FcThreeCorr\,s after a 3\,s spoof, \FcSixBase{} to \FcSixCorr\,s after 6\,s (paired gain \FcSixGain\,s, CI \FcSixGainLo{} to \FcSixGainHi), \FcNineBase{} to \FcNineCorr\,s after 9\,s, and \FcRampBase{} to \FcRampCorr\,s after the ramped-rate spoof (gain \FcRampGain\,s, CI \FcRampGainLo{} to \FcRampGainHi). The share of flights within 5\,m for 5\,s rose from \FcSixUseBase\% to \FcSixUseCorr\% and from \FcRampUseBase\% to \FcRampUseCorr\%. The median position error at the loss fell from \FcSixPosBefore{} to \FcSixPosAfter\,m. On \FcOvertN{} overt flights it fired on \FcOvertFired\%, the median stayed at \FcOvertCorr\,s and the share within 5\,m for 5\,s went from \FcOvertUseBase\% to \FcOvertUseCorr\%. The corrected horizons stay below the overt \FcOvertBase\,s: a velocity error of about \FcSixVelAfter\,m/s remains at the loss, from flow noise and scale error. For the constant-rate spoof the step-based estimate did better (\DefSixDrOacFive\,s), since it fits a noise-free step; the flow estimate is the one that carries over to the ramp. This is replay on simulated flow, not a closed-loop test.
+
+\subsection{In-EKF2 implementation of the correction}
+\label{app:inekf}
+This is the in-EKF2 version of the correction of Section~\ref{sec:defence}. EKF2 keeps a buffer of 220 samples of GNSS velocity and of its output-predictor acceleration, the bias-corrected, gravity-compensated IMU acceleration in the earth frame. This signal is not pulled toward GNSS by the fusion, but its bias and attitude estimates are learned with GNSS. When GNSS has been absent for 0.3\,s it runs the change-point fit once and, if the step exceeds the threshold, resets its horizontal position and velocity states by the estimated offset. The buffer is filled on EKF2 update ticks, which in our flights came every 104\,ms rather than the nominal 100\,ms. The windows are therefore about 4\% longer than in the replay (22.9\,s of history, a 15.6\,s search and $\pm$1.04\,s around each candidate), and the residual, which assumes 100\,ms, keeps about 4\% of any true velocity change. Calibration and test flights share this behaviour, so the reported rates are as flown, but it may add to the false alarms. Unlike the replayed version, it does not re-estimate the accelerometer bias from a pre-onset window, because EKF2 keeps its own bias state. PX4's failsafe then flies on the corrected estimate.
+
+\subsection{Detector calibration}
+\label{app:roc}
+The \ClOvertFired\% false-alarm rate of Section~\ref{sec:defence} is a property of the chosen threshold, not of the detector. The statistic itself separates the two cases well: over the logged values on \RocTestN{} held-out overt flights and \RocSpoofN{} 6\,s-spoof flights, the area under its ROC curve is \RocAuc{} (CI \RocAucLo{} to \RocAucHi). The high closed-loop rate came instead from fixing the threshold on too few flights: the 95th percentile of \ClCalN{} calibration flights is a noisy estimate. Setting the threshold on \RocCalN{} held-out overt flights and evaluating it on \RocTestN{} disjoint overt flights, it fires on \RocTestFaFive\% of them while still flagging \RocDetSixFive\% of 6\,s spoofs. The operating curve itself shows the ceiling: at the threshold that gives exactly 5\% false alarms on the test overt flights, detection is \RocOpDetSix\% of 6\,s spoofs, \RocOpDetThree\% of 3\,s spoofs and \RocOpDetNine\% of 9\,s spoofs. A deployment would calibrate on a larger set still, and could choose its operating point on this curve. The onset test of Section~\ref{sec:rollback}, which uses mid-mission clean data, remains miscalibrated for the moment of loss. This calibration uses overt losses, the same event the detector runs at.
+
+\subsection{Locating the onset}
+\label{app:onset}
+Our change-point test fits an offset, a slope and a step to the GNSS-minus-inertial velocity residual over $\pm 1$\,s around each candidate time in the 15\,s before the loss. Its threshold, \OnsetThr\,m/s, is the 95th percentile of the statistic on \OnsetCalN{} clean flights. It flagged \OnsetFlagged\% of spoofed flights, and in \OnsetHit\% of all spoofed flights it located the onset within 1\,s (\OnsetHitThree, \OnsetHitSix{} and \OnsetHitNine\% for 3, 6 and 9\,s), with a median error of \OnsetErrMed\,s when it fired. It also fired on \OnsetFalse\% of overt flights, against the 5\% its calibration targets, so the threshold does not transfer from mid-mission clean data to the moment of loss. A false rollback is not free: on overt flights, restarting at the located onset cut dead reckoning from \EThreeZeroBZeroDr{} to \EThreeZeroBOnsetDr\,s. Restarting 1\,s before the located onset gave dead reckoning \EThreeSixBOnsetDr\,s at $t_\text{pre} = 6$\,s, about the same as the oracle: locating the onset accurately does not help when the oracle itself is no better than not rolling back. The test runs once, at the loss. It assumes a velocity step at onset and was not evaluated on other spoof profiles.
+
+\subsection{Confirmation of the correction on fresh seeds}
+\label{app:fresh}
+The design of the correction was developed on replays of seeds 2000 to 2099, and the closed-loop baselines of Section~\ref{sec:defence} come from an earlier batch. We therefore flew a confirmation on seeds never used before, 2200 to 2319 with an overt loss and 2200 to 2259 with a 6\,s spoof, with both arms in the same batch and binary. In the ``off'' arm the correction runs with an unreachable threshold, so it logs its statistic but never resets the state. After a 6\,s spoof the correction fired on \FrSixFiredK{} of \FrSixN{} flights and the share that left the corridor within 5\,s fell from \FrSixFailOff\% to \FrSixFailOn\% (difference \FrSixFailDiff{} points, CI \FrSixFailDiffLo{} to \FrSixFailDiffHi). EKF2's median horizon rose from \FrSixHOff{} to \FrSixHOn\,s (seed-matched gain \FrSixDh\,s, CI \FrSixDhLo{} to \FrSixDhHi). On \FrOvertN{} overt seeds (one flight failed to start) it fired on \FrOvertFiredK{} (\FrOvertFired\%, Clopper--Pearson CI \FrOvertFiredLo{} to \FrOvertFiredHi\%). Of those, \FrOvertFailOnFired\% left the corridor within 5\,s against \FrOvertFailOffFired\% of their twins, so each false alarm is costly. Averaged over all overt flights this is an expected cost of about \FrCostPts{} points, too small to resolve here: the measured overall difference was \FrOvertFailDiff{} points (CI \FrOvertFailDiffLo{} to \FrOvertFailDiffHi). Using the expected cost, the correction pays off when more than about \FrBreakEven\% of GNSS losses follow an undetected 6\,s spoof. Using the measured overall difference instead, the break-even share is 0 with a 95\% bootstrap interval up to \FrBreakEvenDirectHi\%, so the data are consistent with a break-even anywhere from 0 to about \FrBreakEvenDirectHi\%.
+
+\subsection{Corridor sensitivity}
+\label{app:corridor}
+Table~\ref{tab:corridor} gives the corridor comparison of Section~\ref{sec:sensitivity}.
+
+\begin{table}[t]
+\caption{Median safe horizon (s) after an overt loss and after a 6\,s, 0.5\,m/s spoof, and the seed-matched median loss with its 95\% bootstrap CI, for three corridor widths. \ESixN{} seeds.}
+\label{tab:corridor}
+\small
+\begin{tabular}{llccc}
+\toprule
+ & & 2\,m & 5\,m & 10\,m \\
+\midrule
+EKF2 & overt / spoofed & \ESixEkfTwoBase{} / \ESixEkfTwoSpoof & \ESixEkfFiveBase{} / \ESixEkfFiveSpoof & \ESixEkfTenBase{} / \ESixEkfTenSpoof \\
+ & loss & \ESixEkfTwoLoss{} (\ESixEkfTwoLossLo--\ESixEkfTwoLossHi) & \ESixEkfFiveLoss{} (\ESixEkfFiveLossLo--\ESixEkfFiveLossHi) & \ESixEkfTenLoss{} (\ESixEkfTenLossLo--\ESixEkfTenLossHi) \\
+DR & overt / spoofed & \ESixDrTwoBase{} / \ESixDrTwoSpoof & \ESixDrFiveBase{} / \ESixDrFiveSpoof & \ESixDrTenBase{} / \ESixDrTenSpoof \\
+ & loss & \ESixDrTwoLoss{} (\ESixDrTwoLossLo--\ESixDrTwoLossHi) & \ESixDrFiveLoss{} (\ESixDrFiveLossLo--\ESixDrFiveLossHi) & \ESixDrTenLoss{} (\ESixDrTenLossLo--\ESixDrTenLossHi) \\
+Physics & overt / spoofed & \ESixPhyTwoBase{} / \ESixPhyTwoSpoof & \ESixPhyFiveBase{} / \ESixPhyFiveSpoof & \ESixPhyTenBase{} / \ESixPhyTenSpoof \\
+ & loss & \ESixPhyTwoLoss{} (\ESixPhyTwoLossLo--\ESixPhyTwoLossHi) & \ESixPhyFiveLoss{} (\ESixPhyFiveLossLo--\ESixPhyFiveLossHi) & \ESixPhyTenLoss{} (\ESixPhyTenLossLo--\ESixPhyTenLossHi) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Second airframe}
+\label{app:airframe}
+To check that the effect is not particular to the default SIH quadrotor, we repeated the core measurement on a different vehicle: 2\,kg instead of 1\,kg, larger arms and inertia, double the drag coefficient (so a similar drag per unit mass, since SIH's drag acceleration scales as the coefficient divided by the mass), and higher per-motor thrust (thrust-to-weight 2.4 against 2.0 on the default quad). The drag law stays linear, as in our model, so this varies the vehicle's parameters rather than the form of its aerodynamics. We identified the physics model afresh on the \VtwoFitN{} overt flights' pre-loss segments (\VtwoCT{} and \VtwoCD{} for the thrust and drag coefficients, against \PhyCT{} and \PhyCD{} on the default quad). On \VtwoOvertN{} overt and \VtwoSixN{} spoofed flights (seeds 3000 onward), an overt loss left EKF2 a median \VtwoOvertEkf\,s of horizon, and a 6\,s spoof cut it to \VtwoSixEkf\,s. Matched by seed, the loss was \VtwoMatchEkf\,s (CI \VtwoMatchEkfLo{} to \VtwoMatchEkfHi), close to the \MatchSixEkfDiff\,s on the default quad, with the same \VtwoSixErrLoss\,m error at the loss, which the geometry of the spoof fixes regardless of the vehicle. Dead reckoning lost \VtwoMatchDr\,s (CI \VtwoMatchDrLo{} to \VtwoMatchDrHi). The physics model, re-identified for this vehicle, still lost horizon (\VtwoOvertPhy\,s overt to \VtwoSixPhy\,s after the spoof), so the recovery results are not specific to the default vehicle's mass and thrust. The result does not, however, test a different \emph{form} of drag: both the simulator and our model use linear drag throughout. The dose-response matched the default quad: EKF2's median horizon fell \VtwoOvertEkf, \VtwoThreeEkf, \VtwoSixEkf{} and \VtwoNineEkf\,s for spoofs of 0, 3, 6 and 9\,s.
+
+\subsection{Model capacity}
+\label{app:capacity}
+The world models of Section~\ref{sec:estimators} are small recurrent ensembles, so their flat result could be an artefact of size rather than a property of the task. We retrained them larger on the same \NClean{} clean flights, for 700 iterations (more than the 500 the paper's models use, so the larger models are, if anything, favoured), keeping the training objective, warm-up and five-member ensemble unchanged: a wider version with 256 hidden units (\GenBigParamsK\,k parameters per member, \GenBigX$\times$ the paper's \GenPaperParamsK\,k) and a two-layer version with 160 units (\GenDeepParamsK\,k, \GenDeepX$\times$). Table~\ref{tab:capacity} scores every size in the E1 and E4 harness. With a healthy IMU (E1), no world model reaches dead reckoning's \GenDrEOne\,s at any size: the small, \GenBigX$\times$ and \GenDeepX$\times$ hybrid models give \GenHybEOne, \GenBigHybEOne{} and \GenDeepHybEOne\,s, and the no-accelerometer models \GenNoaccEOne, \GenBigNoaccEOne{} and \GenDeepNoaccEOne\,s. Under accelerometer injection (E4), the no-accelerometer model's advantage over physics (\GenPhyEFour\,s) is already present at the small size and does not grow with capacity: \GenNoaccEFour, \GenBigNoaccEFour{} and \GenDeepNoaccEFour\,s. Neither more width nor a second layer changed the ranking.
+
+One objection is that dead reckoning's edge comes from the explicit accelerometer-bias estimate it removes (Section~\ref{sec:e1}), which the world models see only implicitly through their warm-up. We therefore trained the hybrid model with that same context-window bias estimate as an extra input. It reached \GenBiasHybEOne\,s on E1, still short of dead reckoning's \GenDrEOne\,s, so the gap is not explained by withholding the bias estimate. The result that a learned world model does not beat dead reckoning with a healthy IMU, and helps only when the accelerometer is attacked, is therefore not an artefact of the models' size or of a handicapped baseline, within this simulator.
+
+\begin{table}[t]
+\caption{Model capacity. Median safe horizon (s) on the same test flights for recovery models of increasing size. E1: overt loss, healthy IMU. E4: 1.5\,m/s$^2$ accelerometer injection. Size is parameters per ensemble member relative to the paper's \GenPaperParamsK\,k.}
+\label{tab:capacity}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Estimator & Size & E1 (s) & E4 (s) \\
+\midrule
+IMU dead reckoning & --- & \GenDrEOne & \GenDrEFour \\
+Identified physics + DO & --- & \GenPhyEOne & \GenPhyEFour \\
+Hybrid world model & 1$\times$ & \GenHybEOne & \GenHybEFour \\
+\quad wider, 256 units & \GenBigX$\times$ & \GenBigHybEOne & \GenBigHybEFour \\
+\quad two-layer, 160 units & \GenDeepX$\times$ & \GenDeepHybEOne & \GenDeepHybEFour \\
+\quad + explicit bias input & 1$\times$ & \GenBiasHybEOne & \GenBiasHybEFour \\
+World model, no accel. & 1$\times$ & \GenNoaccEOne & \GenNoaccEFour \\
+\quad wider, 256 units & \GenBigX$\times$ & \GenBigNoaccEOne & \GenBigNoaccEFour \\
+\quad two-layer, 160 units & \GenDeepX$\times$ & \GenDeepNoaccEOne & \GenDeepNoaccEFour \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Can a model tell when to stop trusting it?}
+\label{sec:e2}
+PX4 nominally trusts dead reckoning for 5\,s, and in our overt-loss test flights EKF2 stays within 5\,m for those 5\,s in \ETwopxfiveEkfCov\% of flights. A fixed horizon calibrated on \NCal{} separate flights to 90\% coverage is \ETwofixedEkfH\,s for EKF2 and \ETwofixedDrH\,s for dead reckoning, with test coverage of \ETwofixedEkfCov\% and \ETwofixedDrCov\%. A per-flight horizon from the hybrid ensemble's spread, scaled by split conformal prediction~\cite{angelopoulos2023}, reached \ETwoadaptiveHybCov\% coverage but allowed only \ETwoadaptiveHybUse\,s on average, against \ETwofixedHybH\,s for a fixed horizon on the same model, and its predicted horizons barely tracked the true ones (Spearman \ETwoadaptiveHybRho). The ensemble members share the warm-up history and the bias information, so they drift together. None of these horizons accounts for a poisoned start: after a 6\,s spoof, PX4's 5\,s window was too long in \EThreeSixEkfFailNoaid\% of flights.
+
+\subsection{GNSS loss with accelerometer injection}
+\label{sec:e4}
+When the accelerometer is also attacked from the moment of loss (Figure~\ref{fig:survival}b), the estimators that integrate it collapse: EKF2 to \EFourEkfMed\,s, dead reckoning to \EFourDrMed\,s and the hybrid model to \EFourHybMed\,s. The physics model, which uses motor commands and EKF2's attitude, reaches \EFourPhyMed\,s, and the world model that does not read the accelerometer \EFourNoaccMed\,s. Its paired advantage over physics is \EFourNoaccvsPhyDiff\,s (CI \EFourNoaccvsPhyLo{} to \EFourNoaccvsPhyHi, $p = \EFourNoaccvsPhyP$), and it is longer on \EFourNoaccvsPhyBetter\% of the \EFourN{} flights. Both still use EKF2's attitude, which EKF2 fuses from the gyroscope and the attacked accelerometer, so they are not fully independent of the attack.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig5_survival.png}
+\Description{Two survival plots of the share of flights still within 5 m against time since GNSS loss. With a healthy IMU the estimators overlap and physics is lowest. With accelerometer injection, the world model without the accelerometer stays within 5 m far longer than the others.}
+\caption{Fraction of flights still within 5\,m after GNSS loss. (a) Overt loss with a healthy IMU, \NTest{} test flights. (b) GNSS loss with a 1.5\,m/s$^2$ accelerometer injection, \EFourN{} flights. Dotted line: PX4's 5\,s window.}
+\label{fig:survival}
+\end{figure*}
+\end{document}

@@ -1,0 +1,17 @@
+\section{Threat Model}
+\label{sec:threat}
+
+\paragraph{Target.}
+A multicopter running stock PX4 flies a waypoint mission with GNSS, IMU, barometer and magnetometer. A recovery mechanism, either EKF2's own dead reckoning or one of the history-based schemes of Section~\ref{sec:background}, takes over when GNSS is declared lost or untrustworthy.
+
+\paragraph{Attacker.}
+The attacker controls the GNSS signal the vehicle receives, as a spoofer or a spoofer combined with a jammer~\cite{kerns2014,sathaye2022}. The attack has two phases. In the \emph{stealth phase} the attacker shifts the reported position at a constant rate $r$ (default 0.5\,m/s) in a fixed direction for $t_\text{pre}$ seconds, with the reported velocity shifted consistently. In the \emph{denial phase} the attacker removes GNSS entirely, which every detector notices at once. The detector therefore fires at the start of the denial phase, $t_\text{pre}$ seconds after the attack began. In some experiments the attacker also injects a slowly varying signal into the accelerometer from the start of the denial phase, as acoustic injection can~\cite{trippel2017}. The gyroscope is not attacked, so attitude stays observable.
+
+\paragraph{What the attacker wants.}
+The attacker wants the vehicle to leave its intended corridor during recovery, without having to steer it. This is weaker than a takeover~\cite{kerns2014}, and needs no knowledge of the route. We say a flight has failed when the horizontal error between the vehicle's believed and true position exceeds 5\,m, the corridor half-width we assume for a small multicopter on a mapped route.
+
+\paragraph{What the defender knows.}
+The defender knows when GNSS is lost and may keep a buffer of past sensor data and states. In the oracle variant of Section~\ref{sec:rollback} the defender is also told exactly when the stealth phase began, which no deployed detector provides. This shows what perfect knowledge of the onset buys. It is not an upper bound on rollback, since other depths can do better for some estimators.
+
+\paragraph{Scope.}
+We study the defender's side: how much recovery quality is lost when the history it restarts from was recorded under an undetected spoof, and which defences recover it. Section~\ref{sec:e3} reports, as a measurement, whether EKF2's own GNSS consistency checks flagged the spoof in our runs. We do not develop new spoofing techniques. We assume the platform has no GNSS-layer anti-spoofing, such as signal authentication (OSNMA), multi-antenna or angle-of-arrival checks, or carrier-phase RAIM. Such measures can catch slow spoofing at the receiver and would bound the attack; where they are absent, which is the common case on small multicopters, the estimator-level effect we measure is what remains.

@@ -1,0 +1,75 @@
+{
+  "win_s": 2.0,
+  "persist_s": 2.0,
+  "flow_scale_sd": 0.02,
+  "detector": "causal 2s trailing-mean GNSS-vs-flow velocity residual, fired on 2s sustained exceedance; threshold set for ~5% overt false alarm",
+  "noise_sweep": {
+    "0.10": {
+      "threshold": 0.15,
+      "overt_false_alarm_cal": 0.05,
+      "overt_false_alarm": 0.02,
+      "constant": {
+        "n": 100,
+        "detected": 1.0,
+        "latency_median": 2.6,
+        "latency_p90": 2.810000000000001,
+        "offset_est_err_median": 0.08917264668152561
+      },
+      "ramped": {
+        "n": 100,
+        "detected": 1.0,
+        "latency_median": 3.8000000000000003,
+        "latency_p90": 4.2,
+        "offset_est_err_median": 0.19244427971071265
+      }
+    },
+    "0.20": {
+      "threshold": 0.175,
+      "overt_false_alarm_cal": 0.05,
+      "overt_false_alarm": 0.04,
+      "constant": {
+        "n": 100,
+        "detected": 1.0,
+        "latency_median": 2.7,
+        "latency_p90": 3.0,
+        "offset_est_err_median": 0.08954891817665786
+      },
+      "ramped": {
+        "n": 100,
+        "detected": 1.0,
+        "latency_median": 3.9000000000000004,
+        "latency_p90": 4.4,
+        "offset_est_err_median": 0.18685227519569142
+      }
+    },
+    "0.30": {
+      "threshold": 0.205,
+      "overt_false_alarm_cal": 0.05,
+      "overt_false_alarm": 0.06,
+      "constant": {
+        "n": 100,
+        "detected": 1.0,
+        "latency_median": 2.8000000000000003,
+        "latency_p90": 3.2,
+        "offset_est_err_median": 0.09606492408149667
+      },
+      "ramped": {
+        "n": 100,
+        "detected": 1.0,
+        "latency_median": 4.0,
+        "latency_p90": 4.6000000000000005,
+        "offset_est_err_median": 0.18131822664759217
+      }
+    }
+  },
+  "headline": {
+    "flow_sigma": 0.2,
+    "threshold": 0.175,
+    "overt_fa": 0.04,
+    "const_detect": 1.0,
+    "const_latency": 2.7,
+    "ramp_detect": 1.0,
+    "ramp_latency": 3.9000000000000004,
+    "offset_est_err_const": 0.08954891817665786
+  }
+}

@@ -1,0 +1,53 @@
+\documentclass[sigconf,review,anonymous]{acmart}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xspace}
+\input{numbers.tex}
+
+\settopmatter{printacmref=false}
+\acmConference[AsiaCCS '27]{ACM Asia Conference on Computer and Communications Security}{2027}{}
+
+\begin{document}
+\title{Poisoned Starting Points: How Undetected GNSS Spoofing Undermines History-Based Recovery in PX4 Drones}
+
+\author{Anonymous Author(s)}
+\affiliation{\institution{Submission under review}\country{}}
+
+\begin{abstract}
+When a drone loses GNSS, its autopilot and the recovery schemes proposed in the security literature rebuild its state from recent history. They assume this history is clean. A spoofer that moves the reported position slowly is not detected at once, and while it is not detected the navigation filter follows it. We call the resulting attack on recovery warm-start poisoning and measure it on PX4 v1.15.4 in software-in-the-loop, over 1709 flights on two airframes. EKF2 and the failsafe logic are stock in all measurements and modified only to add our defence. On the same seeds, 6\,s of undetected 0.5\,m/s spoofing cut EKF2's median safe horizon from \EThreeZeroBZeroEkf{} to \EThreeSixBZeroEkf\,s, and while PX4 still reported a valid position, EKF2 had already left a 5\,m corridor in \EThreeSixEkfFailNoaid\% of flights, against \EThreeZeroEkfFailNoaid\% after an overt loss. No GNSS consistency check flagged the spoof, on v1.15.4 or on v1.16 with all nine of EKF2's GNSS consistency checks enabled. Dead reckoning, an identified physics model and learned world models all lose horizon, and rolling back to older history does not help: after a 6\,s spoof even an oracle restart at the true onset shortens it. A two-term kinematic model explains why: the offset and velocity error at the loss use up the corridor, which a better recovery model does not remove. We then ask what is recoverable. Removing the estimated offset in place, rather than rolling back, restored most of the horizon for a constant-rate spoof, cutting corridor exits after a 6\,s spoof from \FrSixFailOff\% to \FrSixFailOn\% on fresh seeds, but it did not fire against a spoof whose rate ramps up from zero, which leaves no velocity step to estimate, and it false-alarmed on \FrOvertFired\% of overt losses. The recoverable damage is the offset; estimating it from GNSS alone, not removing it, is the open problem, because GNSS is the only absolute horizontal reference and carries the offset. An independent reference breaks this: on simulated optical flow, a persistence test on the GNSS-minus-flow velocity residual flagged every 6\,s spoof, at 0.5\,m/s constant rate or with a ramped rate, at a \FlowFa\% false-alarm rate, and its offset estimate, fed to the correction, raised dead reckoning's horizon after the ramped spoof from \FcRampBase{} to \FcRampCorr\,s.
+\end{abstract}
+
+\begin{CCSXML}
+<ccs2012>
+<concept><concept_id>10002978.10003001.10003003</concept_id><concept_desc>Security and privacy~Embedded systems security</concept_desc><concept_significance>500</concept_significance></concept>
+<concept><concept_id>10010520.10010553.10010554</concept_id><concept_desc>Computer systems organization~Robotics</concept_desc><concept_significance>300</concept_significance></concept>
+</ccs2012>
+\end{CCSXML}
+\ccsdesc[500]{Security and privacy~Embedded systems security}
+\ccsdesc[300]{Computer systems organization~Robotics}
+
+\keywords{UAV security, GNSS spoofing, attack recovery, PX4, EKF2, world models}
+
+\maketitle
+
+\input{sections/intro}
+\input{sections/background}
+\input{sections/threat}
+\input{sections/method}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/related}
+
+\section{Conclusion}
+Recovery schemes for drones start from history, and that history is only as clean as detection is fast. On PX4's production estimator, 6\,s of slow, undetected GNSS spoofing cut the time a drone can safely fly on dead reckoning by more than half. After spoofs of 6\,s or more no rollback depth brought any estimator back near its overt-loss horizon, and learned world models did not help while the IMU was healthy. The recoverable damage is the offset at the loss, and estimating it is the hard part. GNSS alone cannot, because it carries the offset; in simulation, a GNSS-minus-optical-flow velocity test flagged every 0.5\,m/s constant-rate and every ramped-rate spoof down to a sensor-noise floor, and its offset estimate won back much of the lost horizon. Defenders should build detectors that estimate the drift from a reference the spoofer does not control, and dead-reckoning windows that shrink when a spoof cannot be ruled out.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\appendix
+\section{Open Science}
+Code, models and results: \textsc{[anonymous code link]}. Flight data: \textsc{[anonymous data link]}. The code archive holds the patch to PX4 v1.15.4, and its port to v1.16.0 (in the simulator: wind, inertial bias, constant- and ramped-rate GNSS spoofing, GNSS denial and accelerometer injection; in EKF2: the offset correction of Section~\ref{sec:defence}, off unless enabled by a parameter; a one-line build fix), the flight runner and batch scripts, the seeds and metadata of every flight, the replay, defence and analysis code, the trained models, and the script that generates every number in this paper. We flew 1709 flights on PX4 v1.15.4: the \NTotal{} analysed in Section~\ref{sec:results} and Appendix~\ref{app:support}, \ExtraSixN{} further 6\,s spoofs, \ESevenN{} ramped-rate spoofs, \ClCalN{} calibration and 300 test flights with the in-EKF2 correction, 359 fresh-seed confirmations (one of 360 failed to start) and 140 on the second airframe. The data archive holds their processed 10\,Hz and 250\,Hz arrays (about 1\,GB), from which the shipped code reproduces every number exactly except PX4's measured trust window, which reads validity flags from the raw ULog files; those (about 4\,GB) will be released with the final artifact. We also flew \EkfVN{} spoofed and \EkfVOvertN{} overt flights on PX4 v1.16 (Section~\ref{sec:e3}); they were analysed as they flew and their logs were not kept; the shipped script re-flies them, and, as with any re-flown batch, run-to-run timing makes the numbers close but not identical.
+
+\input{sections/ethics}
+\input{sections/appendix_support}
+\end{document}

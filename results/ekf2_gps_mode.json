@@ -1,0 +1,42 @@
+{
+  "px4_version": "1.16.0",
+  "gps_check_mask": 511,
+  "spoof": {
+    "n": 40,
+    "flagged_check": {
+      "n": 40,
+      "k": 0,
+      "frac": 0.0,
+      "ci": [
+        0.0,
+        0.08809730287880237
+      ]
+    },
+    "rejected_innov": {
+      "n": 40,
+      "k": 0,
+      "frac": 0.0,
+      "ci": [
+        0.0,
+        0.08809730287880237
+      ]
+    },
+    "max_innov_median": 0.01332828076556325,
+    "max_innov_p95": 0.02226763181388378,
+    "err_at_loss_median": 3.6452446684098483,
+    "horizon_median": 2.25
+  },
+  "overt": {
+    "n": 20,
+    "flagged_check": {
+      "n": 20,
+      "k": 0,
+      "frac": 0.0,
+      "ci": [
+        0.0,
+        0.1684334709830853
+      ]
+    },
+    "horizon_median": 6.35
+  }
+}

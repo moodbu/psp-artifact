@@ -1,0 +1,574 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{39}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{} and \showURL{}.  The latter does
+%%% not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showURL}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showURL #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+\makeatletter
+\@ifundefined{NAT@parse@date}{}{\let\NAT@parse@date@orig\NAT@parse@date}
+\@ifundefined{NAT@parse@date}{}{\def\NAT@parse@date#1#2#3#4#5#6@@{\NAT@parse@date@orig#1#2#3#4#5#6@@\def\NAT@tempyear{0000}\def\NAT@tempexlab{{?}}\ifx\NAT@year\NAT@tempyear\ifx\NAT@exlab\NAT@tempexlab\def\NAT@date{[n.\,d.]}\else\edef\NAT@date{[n.\,d.]\NAT@exlab}\fi\fi}}
+\makeatother
+
+\bibitem[Akowuah et~al\mbox{.}(2021)]%
+        {akowuah2021}
+\bibfield{author}{\bibinfo{person}{Francis Akowuah}, \bibinfo{person}{Romesh
+  Prasad}, \bibinfo{person}{Carlos~Omar Espinoza}, {and}
+  \bibinfo{person}{Fanxin Kong}.} \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{Recovery-by-Learning: Restoring Autonomous
+  Cyber-physical Systems from Sensor Attacks}. In
+  \bibinfo{booktitle}{\emph{Proc. IEEE International Conference on Embedded and
+  Real-Time Computing Systems and Applications (RTCSA)}}.
+  \bibinfo{publisher}{IEEE}, \bibinfo{address}{Piscataway, NJ, USA},
+  \bibinfo{pages}{61--66}.
+\newblock
+\href{https://doi.org/10.1109/RTCSA52859.2021.00015}{doi:\nolinkurl{10.1109/RTCSA52859.2021.00015}}
+
+
+\bibitem[Angelopoulos and Bates(2023)]%
+        {angelopoulos2023}
+\bibfield{author}{\bibinfo{person}{Anastasios~N. Angelopoulos} {and}
+  \bibinfo{person}{Stephen Bates}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Conformal Prediction: A Gentle Introduction}.
+\newblock \bibinfo{journal}{\emph{Foundations and Trends in Machine Learning}}
+  \bibinfo{volume}{16}, \bibinfo{number}{4} (\bibinfo{year}{2023}),
+  \bibinfo{pages}{494--591}.
+\newblock
+\href{https://doi.org/10.1561/2200000101}{doi:\nolinkurl{10.1561/2200000101}}
+
+
+\bibitem[Bauersfeld et~al\mbox{.}(2021)]%
+        {bauersfeld2021}
+\bibfield{author}{\bibinfo{person}{Leonard Bauersfeld}, \bibinfo{person}{Elia
+  Kaufmann}, \bibinfo{person}{Philipp Foehn}, \bibinfo{person}{Sihao Sun},
+  {and} \bibinfo{person}{Davide Scaramuzza}.} \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{{NeuroBEM}: Hybrid Aerodynamic Quadrotor Model}. In
+  \bibinfo{booktitle}{\emph{Proc. Robotics: Science and Systems (RSS)}}.
+  \bibinfo{publisher}{Robotics: Science and Systems Foundation},
+  \bibinfo{address}{Online}.
+\newblock
+\href{https://doi.org/10.15607/RSS.2021.XVII.042}{doi:\nolinkurl{10.15607/RSS.2021.XVII.042}}
+
+
+\bibitem[Choi et~al\mbox{.}(2020)]%
+        {choi2020}
+\bibfield{author}{\bibinfo{person}{Hongjun Choi}, \bibinfo{person}{Sayali
+  Kate}, \bibinfo{person}{Yousra Aafer}, \bibinfo{person}{Xiangyu Zhang}, {and}
+  \bibinfo{person}{Dongyan Xu}.} \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Software-based Realtime Recovery from Sensor
+  Attacks on Robotic Vehicles}. In \bibinfo{booktitle}{\emph{Proc.
+  International Symposium on Research in Attacks, Intrusions and Defenses
+  (RAID)}}. \bibinfo{publisher}{USENIX Association},
+  \bibinfo{address}{Berkeley, CA, USA}, \bibinfo{pages}{349--364}.
+\newblock
+
+
+\bibitem[Choi et~al\mbox{.}(2018)]%
+        {choi2018}
+\bibfield{author}{\bibinfo{person}{Hongjun Choi}, \bibinfo{person}{Wen-Chuan
+  Lee}, \bibinfo{person}{Yousra Aafer}, \bibinfo{person}{Fan Fei},
+  \bibinfo{person}{Zhan Tu}, \bibinfo{person}{Xiangyu Zhang},
+  \bibinfo{person}{Dongyan Xu}, {and} \bibinfo{person}{Xinyan Deng}.}
+  \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{Detecting Attacks Against Robotic Vehicles: A
+  Control Invariant Approach}. In \bibinfo{booktitle}{\emph{Proc. ACM
+  Conference on Computer and Communications Security (CCS)}}.
+  \bibinfo{publisher}{ACM}, \bibinfo{address}{New York, NY, USA},
+  \bibinfo{pages}{801--816}.
+\newblock
+\href{https://doi.org/10.1145/3243734.3243752}{doi:\nolinkurl{10.1145/3243734.3243752}}
+
+
+\bibitem[Chua et~al\mbox{.}(2018)]%
+        {chua2018}
+\bibfield{author}{\bibinfo{person}{Kurtland Chua}, \bibinfo{person}{Roberto
+  Calandra}, \bibinfo{person}{Rowan McAllister}, {and} \bibinfo{person}{Sergey
+  Levine}.} \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{Deep Reinforcement Learning in a Handful of Trials
+  using Probabilistic Dynamics Models}. In \bibinfo{booktitle}{\emph{Advances
+  in Neural Information Processing Systems (NeurIPS)}},
+  Vol.~\bibinfo{volume}{31}. \bibinfo{publisher}{Curran Associates},
+  \bibinfo{address}{Red Hook, NY, USA}.
+\newblock
+
+
+\bibitem[Dash et~al\mbox{.}(2026)]%
+        {dash2026armor}
+\bibfield{author}{\bibinfo{person}{Pritam Dash}, \bibinfo{person}{Ethan Chan},
+  \bibinfo{person}{Nathan~P. Lawrence}, {and} \bibinfo{person}{Karthik
+  Pattabiraman}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{{ARMOR}: Attack-Resilient Reinforcement Learning
+  Control for {UAVs}}. In \bibinfo{booktitle}{\emph{Proc. IEEE International
+  Conference on Robotics and Automation (ICRA)}}. \bibinfo{publisher}{IEEE},
+  \bibinfo{address}{Piscataway, NJ, USA}, \bibinfo{pages}{5661--5668}.
+\newblock
+\href{https://doi.org/10.1109/ICRA57385.2026.11696626}{doi:\nolinkurl{10.1109/ICRA57385.2026.11696626}}
+
+
+\bibitem[Dash et~al\mbox{.}(2024a)]%
+        {dash2024specguard}
+\bibfield{author}{\bibinfo{person}{Pritam Dash}, \bibinfo{person}{Ethan Chan},
+  {and} \bibinfo{person}{Karthik Pattabiraman}.}
+  \bibinfo{year}{2024}\natexlab{a}.
+\newblock \showarticletitle{{SpecGuard}: Specification Aware Recovery for
+  Robotic Autonomous Vehicles from Physical Attacks}. In
+  \bibinfo{booktitle}{\emph{Proc. ACM Conference on Computer and Communications
+  Security (CCS)}}. \bibinfo{publisher}{ACM}, \bibinfo{address}{New York, NY,
+  USA}, \bibinfo{pages}{1849--1863}.
+\newblock
+\href{https://doi.org/10.1145/3658644.3690210}{doi:\nolinkurl{10.1145/3658644.3690210}}
+
+
+\bibitem[Dash et~al\mbox{.}(2021)]%
+        {dash2021pidpiper}
+\bibfield{author}{\bibinfo{person}{Pritam Dash}, \bibinfo{person}{Guanpeng Li},
+  \bibinfo{person}{Zitao Chen}, \bibinfo{person}{Mehdi Karimibiuki}, {and}
+  \bibinfo{person}{Karthik Pattabiraman}.} \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{{PID-Piper}: Recovering Robotic Vehicles from
+  Physical Attacks}. In \bibinfo{booktitle}{\emph{Proc. IEEE/IFIP International
+  Conference on Dependable Systems and Networks (DSN)}}.
+  \bibinfo{publisher}{IEEE}, \bibinfo{address}{Piscataway, NJ, USA},
+  \bibinfo{pages}{26--38}.
+\newblock
+\href{https://doi.org/10.1109/DSN48987.2021.00020}{doi:\nolinkurl{10.1109/DSN48987.2021.00020}}
+
+
+\bibitem[Dash et~al\mbox{.}(2024b)]%
+        {dash2024delorean}
+\bibfield{author}{\bibinfo{person}{Pritam Dash}, \bibinfo{person}{Guanpeng Li},
+  \bibinfo{person}{Mehdi Karimibiuki}, {and} \bibinfo{person}{Karthik
+  Pattabiraman}.} \bibinfo{year}{2024}\natexlab{b}.
+\newblock \showarticletitle{Diagnosis-guided Attack Recovery for Securing
+  Robotic Vehicles from Sensor Deception Attacks}. In
+  \bibinfo{booktitle}{\emph{Proc. ACM Asia Conference on Computer and
+  Communications Security (AsiaCCS)}}. \bibinfo{publisher}{ACM},
+  \bibinfo{address}{New York, NY, USA}, \bibinfo{pages}{915--929}.
+\newblock
+\href{https://doi.org/10.1145/3634737.3644997}{doi:\nolinkurl{10.1145/3634737.3644997}}
+
+
+\bibitem[Erba et~al\mbox{.}(2025)]%
+        {erba2025}
+\bibfield{author}{\bibinfo{person}{Alessandro Erba}, \bibinfo{person}{John~H.
+  Castellanos}, \bibinfo{person}{Sahil Sihag}, \bibinfo{person}{Saman Zonouz},
+  {and} \bibinfo{person}{Nils~Ole Tippenhauer}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{{ConfuSense}: Sensor Reconfiguration Attacks for
+  Stealthy {UAV} Manipulation}. In \bibinfo{booktitle}{\emph{Proc. USENIX
+  Symposium on Vehicle Security and Privacy (VehicleSec)}}.
+  \bibinfo{publisher}{USENIX Association}, \bibinfo{address}{Berkeley, CA,
+  USA}, \bibinfo{pages}{45--62}.
+\newblock
+
+
+\bibitem[Ha and Schmidhuber(2018)]%
+        {ha2018}
+\bibfield{author}{\bibinfo{person}{David Ha} {and} \bibinfo{person}{J{\"u}rgen
+  Schmidhuber}.} \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{Recurrent World Models Facilitate Policy
+  Evolution}. In \bibinfo{booktitle}{\emph{Advances in Neural Information
+  Processing Systems (NeurIPS)}}, Vol.~\bibinfo{volume}{31}.
+  \bibinfo{publisher}{Curran Associates}, \bibinfo{address}{Red Hook, NY, USA},
+  \bibinfo{pages}{2450--2462}.
+\newblock
+
+
+\bibitem[Hafner et~al\mbox{.}(2025)]%
+        {hafner2025}
+\bibfield{author}{\bibinfo{person}{Danijar Hafner}, \bibinfo{person}{Jurgis
+  Pasukonis}, \bibinfo{person}{Jimmy Ba}, {and} \bibinfo{person}{Timothy
+  Lillicrap}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Mastering Diverse Control Tasks through World
+  Models}.
+\newblock \bibinfo{journal}{\emph{Nature}}  \bibinfo{volume}{640}
+  (\bibinfo{year}{2025}), \bibinfo{pages}{647--653}.
+\newblock
+\href{https://doi.org/10.1038/s41586-025-08744-2}{doi:\nolinkurl{10.1038/s41586-025-08744-2}}
+
+
+\bibitem[Jang et~al\mbox{.}(2020)]%
+        {jang2020}
+\bibfield{author}{\bibinfo{person}{Jong~Tai Jang}, \bibinfo{person}{Angel
+  Santamaria-Navarro}, \bibinfo{person}{Brett~T. Lopez}, {and}
+  \bibinfo{person}{Ali-akbar Agha-mohammadi}.} \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Analysis of State Estimation Drift on a {MAV} Using
+  {PX4} Autopilot and {MEMS} {IMU} During Dead-reckoning}. In
+  \bibinfo{booktitle}{\emph{Proc. IEEE Aerospace Conference}}.
+  \bibinfo{publisher}{IEEE}, \bibinfo{address}{Piscataway, NJ, USA},
+  \bibinfo{pages}{1--11}.
+\newblock
+\href{https://doi.org/10.1109/AERO47225.2020.9172736}{doi:\nolinkurl{10.1109/AERO47225.2020.9172736}}
+
+
+\bibitem[Janner et~al\mbox{.}(2019)]%
+        {janner2019}
+\bibfield{author}{\bibinfo{person}{Michael Janner}, \bibinfo{person}{Justin
+  Fu}, \bibinfo{person}{Marvin Zhang}, {and} \bibinfo{person}{Sergey Levine}.}
+  \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{When to Trust Your Model: Model-Based Policy
+  Optimization}. In \bibinfo{booktitle}{\emph{Advances in Neural Information
+  Processing Systems (NeurIPS)}}, Vol.~\bibinfo{volume}{32}.
+  \bibinfo{publisher}{Curran Associates}, \bibinfo{address}{Red Hook, NY, USA}.
+\newblock
+
+
+\bibitem[Kerns et~al\mbox{.}(2014)]%
+        {kerns2014}
+\bibfield{author}{\bibinfo{person}{Andrew~J. Kerns}, \bibinfo{person}{Daniel~P.
+  Shepard}, \bibinfo{person}{Jahshan~A. Bhatti}, {and} \bibinfo{person}{Todd~E.
+  Humphreys}.} \bibinfo{year}{2014}\natexlab{}.
+\newblock \showarticletitle{Unmanned Aircraft Capture and Control via {GPS}
+  Spoofing}.
+\newblock \bibinfo{journal}{\emph{Journal of Field Robotics}}
+  \bibinfo{volume}{31}, \bibinfo{number}{4} (\bibinfo{year}{2014}),
+  \bibinfo{pages}{617--636}.
+\newblock
+\href{https://doi.org/10.1002/rob.21513}{doi:\nolinkurl{10.1002/rob.21513}}
+
+
+\bibitem[Kong et~al\mbox{.}(2018)]%
+        {kong2018}
+\bibfield{author}{\bibinfo{person}{Fanxin Kong}, \bibinfo{person}{Meng Xu},
+  \bibinfo{person}{James Weimer}, \bibinfo{person}{Oleg Sokolsky}, {and}
+  \bibinfo{person}{Insup Lee}.} \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{Cyber-Physical System Checkpointing and Recovery}.
+  In \bibinfo{booktitle}{\emph{Proc. ACM/IEEE International Conference on
+  Cyber-Physical Systems (ICCPS)}}. \bibinfo{publisher}{IEEE},
+  \bibinfo{address}{Piscataway, NJ, USA}, \bibinfo{pages}{22--31}.
+\newblock
+\href{https://doi.org/10.1109/ICCPS.2018.00011}{doi:\nolinkurl{10.1109/ICCPS.2018.00011}}
+
+
+\bibitem[Lakshminarayanan et~al\mbox{.}(2017)]%
+        {lakshminarayanan2017}
+\bibfield{author}{\bibinfo{person}{Balaji Lakshminarayanan},
+  \bibinfo{person}{Alexander Pritzel}, {and} \bibinfo{person}{Charles
+  Blundell}.} \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{Simple and Scalable Predictive Uncertainty
+  Estimation using Deep Ensembles}. In \bibinfo{booktitle}{\emph{Advances in
+  Neural Information Processing Systems (NIPS)}}, Vol.~\bibinfo{volume}{30}.
+  \bibinfo{publisher}{Curran Associates}, \bibinfo{address}{Red Hook, NY, USA},
+  \bibinfo{pages}{6402--6413}.
+\newblock
+
+
+\bibitem[Lindemann et~al\mbox{.}(2023)]%
+        {lindemann2023}
+\bibfield{author}{\bibinfo{person}{Lars Lindemann}, \bibinfo{person}{Matthew
+  Cleaveland}, \bibinfo{person}{Gihyun Shim}, {and} \bibinfo{person}{George~J.
+  Pappas}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Safe Planning in Dynamic Environments Using
+  Conformal Prediction}.
+\newblock \bibinfo{journal}{\emph{IEEE Robotics and Automation Letters}}
+  \bibinfo{volume}{8}, \bibinfo{number}{8} (\bibinfo{year}{2023}),
+  \bibinfo{pages}{5116--5123}.
+\newblock
+\href{https://doi.org/10.1109/LRA.2023.3292071}{doi:\nolinkurl{10.1109/LRA.2023.3292071}}
+
+
+\bibitem[Liu et~al\mbox{.}(2023)]%
+        {liu2023l2r}
+\bibfield{author}{\bibinfo{person}{Mengyu Liu}, \bibinfo{person}{Lin Zhang},
+  \bibinfo{person}{Vir~V. Phoha}, {and} \bibinfo{person}{Fanxin Kong}.}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Learn-to-Respond: Sequence-Predictive Recovery from
+  Sensor Attacks in Cyber-Physical Systems}. In \bibinfo{booktitle}{\emph{Proc.
+  IEEE Real-Time Systems Symposium (RTSS)}}. \bibinfo{publisher}{IEEE},
+  \bibinfo{address}{Piscataway, NJ, USA}, \bibinfo{pages}{78--91}.
+\newblock
+\href{https://doi.org/10.1109/RTSS59052.2023.00017}{doi:\nolinkurl{10.1109/RTSS59052.2023.00017}}
+
+
+\bibitem[Liu et~al\mbox{.}(2018)]%
+        {liu2018impact}
+\bibfield{author}{\bibinfo{person}{Yang Liu}, \bibinfo{person}{Sihai Li},
+  \bibinfo{person}{Qiangwen Fu}, {and} \bibinfo{person}{Zhenbo Liu}.}
+  \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{Impact Assessment of {GNSS} Spoofing Attacks on
+  {INS/GNSS} Integrated Navigation System}.
+\newblock \bibinfo{journal}{\emph{Sensors}} \bibinfo{volume}{18},
+  \bibinfo{number}{5} (\bibinfo{year}{2018}), \bibinfo{pages}{1433}.
+\newblock
+\href{https://doi.org/10.3390/s18051433}{doi:\nolinkurl{10.3390/s18051433}}
+
+
+\bibitem[Lu et~al\mbox{.}(2024)]%
+        {lu2024survey}
+\bibfield{author}{\bibinfo{person}{Pengyuan Lu}, \bibinfo{person}{Lin Zhang},
+  \bibinfo{person}{Mengyu Liu}, \bibinfo{person}{Kaustubh Sridhar},
+  \bibinfo{person}{Oleg Sokolsky}, \bibinfo{person}{Fanxin Kong}, {and}
+  \bibinfo{person}{Insup Lee}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Recovery from Adversarial Attacks in Cyber-physical
+  Systems: Shallow, Deep, and Exploratory Works}.
+\newblock \bibinfo{journal}{\emph{Comput. Surveys}} \bibinfo{volume}{56},
+  \bibinfo{number}{8} (\bibinfo{year}{2024}), \bibinfo{pages}{1--31}.
+\newblock
+\href{https://doi.org/10.1145/3653974}{doi:\nolinkurl{10.1145/3653974}}
+
+
+\bibitem[Meier et~al\mbox{.}(2015)]%
+        {meier2015}
+\bibfield{author}{\bibinfo{person}{Lorenz Meier}, \bibinfo{person}{Dominik
+  Honegger}, {and} \bibinfo{person}{Marc Pollefeys}.}
+  \bibinfo{year}{2015}\natexlab{}.
+\newblock \showarticletitle{{PX4}: A Node-Based Multithreaded Open Source
+  Robotics Framework for Deeply Embedded Platforms}. In
+  \bibinfo{booktitle}{\emph{Proc. IEEE International Conference on Robotics and
+  Automation (ICRA)}}. \bibinfo{publisher}{IEEE}, \bibinfo{address}{Piscataway,
+  NJ, USA}, \bibinfo{pages}{6235--6240}.
+\newblock
+\href{https://doi.org/10.1109/ICRA.2015.7140074}{doi:\nolinkurl{10.1109/ICRA.2015.7140074}}
+
+
+\bibitem[Meng et~al\mbox{.}(2025)]%
+        {meng2025mars}
+\bibfield{author}{\bibinfo{person}{Haocheng Meng}, \bibinfo{person}{Shaocheng
+  Luo}, \bibinfo{person}{Zhenyuan Liang}, \bibinfo{person}{Qing Huang},
+  \bibinfo{person}{Amir Khazraei}, {and} \bibinfo{person}{Miroslav Pajic}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \bibinfo{title}{{MARS}: Defending Unmanned Aerial Vehicles From
+  Attacks on Inertial Sensors with Model-based Anomaly Detection and Recovery}.
+\newblock \bibinfo{howpublished}{arXiv:2505.00924}.
+\newblock
+
+
+\bibitem[Meng et~al\mbox{.}(2020)]%
+        {meng2020flow}
+\bibfield{author}{\bibinfo{person}{Lianxiao Meng}, \bibinfo{person}{Shuangyin
+  Ren}, \bibinfo{person}{Gaigai Tang}, \bibinfo{person}{Chao Yang}, {and}
+  \bibinfo{person}{Yang Wu}.} \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{{UAV} Sensor Spoofing Detection Algorithm Based on
+  {GPS} and Optical Flow Fusion}. In \bibinfo{booktitle}{\emph{Proc.
+  International Conference on Cryptography, Security and Privacy (CSP)}}.
+  \bibinfo{publisher}{ACM}, \bibinfo{address}{New York, NY, USA},
+  \bibinfo{pages}{146--151}.
+\newblock
+\href{https://doi.org/10.1145/3377644.3377670}{doi:\nolinkurl{10.1145/3377644.3377670}}
+
+
+\bibitem[Quinonez et~al\mbox{.}(2020)]%
+        {quinonez2020}
+\bibfield{author}{\bibinfo{person}{Raul Quinonez}, \bibinfo{person}{Jairo
+  Giraldo}, \bibinfo{person}{Luis Salazar}, \bibinfo{person}{Erick Bauman},
+  \bibinfo{person}{Alvaro Cardenas}, {and} \bibinfo{person}{Zhiqiang Lin}.}
+  \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{{SAVIOR}: Securing Autonomous Vehicles with Robust
+  Physical Invariants}. In \bibinfo{booktitle}{\emph{Proc. USENIX Security
+  Symposium}}. \bibinfo{publisher}{USENIX Association},
+  \bibinfo{address}{Berkeley, CA, USA}, \bibinfo{pages}{895--912}.
+\newblock
+
+
+\bibitem[Sathaye et~al\mbox{.}(2022)]%
+        {sathaye2022}
+\bibfield{author}{\bibinfo{person}{Harshad Sathaye}, \bibinfo{person}{Martin
+  Strohmeier}, \bibinfo{person}{Vincent Lenders}, {and}
+  \bibinfo{person}{Aanjhan Ranganathan}.} \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{An Experimental Study of {GPS} Spoofing and
+  Takeover Attacks on {UAVs}}. In \bibinfo{booktitle}{\emph{Proc. USENIX
+  Security Symposium}}. \bibinfo{publisher}{USENIX Association},
+  \bibinfo{address}{Berkeley, CA, USA}, \bibinfo{pages}{3503--3520}.
+\newblock
+
+
+\bibitem[Shen et~al\mbox{.}(2020)]%
+        {shen2020}
+\bibfield{author}{\bibinfo{person}{Junjie Shen}, \bibinfo{person}{Jun~Yeon
+  Won}, \bibinfo{person}{Zeyuan Chen}, {and} \bibinfo{person}{Qi~Alfred Chen}.}
+  \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Drift with Devil: Security of Multi-Sensor Fusion
+  based Localization in High-Level Autonomous Driving under {GPS} Spoofing}. In
+  \bibinfo{booktitle}{\emph{Proc. USENIX Security Symposium}}.
+  \bibinfo{publisher}{USENIX Association}, \bibinfo{address}{Berkeley, CA,
+  USA}, \bibinfo{pages}{931--948}.
+\newblock
+
+
+\bibitem[Son et~al\mbox{.}(2015)]%
+        {son2015}
+\bibfield{author}{\bibinfo{person}{Yunmok Son}, \bibinfo{person}{Hocheol Shin},
+  \bibinfo{person}{Dongkwan Kim}, \bibinfo{person}{Youngseok Park},
+  \bibinfo{person}{Juhwan Noh}, \bibinfo{person}{Kibum Choi},
+  \bibinfo{person}{Jungwoo Choi}, {and} \bibinfo{person}{Yongdae Kim}.}
+  \bibinfo{year}{2015}\natexlab{}.
+\newblock \showarticletitle{Rocking Drones with Intentional Sound Noise on
+  Gyroscopic Sensors}. In \bibinfo{booktitle}{\emph{Proc. USENIX Security
+  Symposium}}. \bibinfo{publisher}{USENIX Association},
+  \bibinfo{address}{Berkeley, CA, USA}, \bibinfo{pages}{881--896}.
+\newblock
+
+
+\bibitem[Srimoungchanh et~al\mbox{.}(2024)]%
+        {srimoungchanh2024}
+\bibfield{author}{\bibinfo{person}{Bailey Srimoungchanh},
+  \bibinfo{person}{J.~Garrett Morris}, {and} \bibinfo{person}{Drew Davidson}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Assessing {UAV} Sensor Spoofing: More Than A {GNSS}
+  Problem}. In \bibinfo{booktitle}{\emph{Proc. Annual Computer Security
+  Applications Conference (ACSAC)}}. \bibinfo{publisher}{IEEE},
+  \bibinfo{address}{Piscataway, NJ, USA}, \bibinfo{pages}{1032--1046}.
+\newblock
+\href{https://doi.org/10.1109/ACSAC63791.2024.00085}{doi:\nolinkurl{10.1109/ACSAC63791.2024.00085}}
+
+
+\bibitem[Tanil et~al\mbox{.}(2018)]%
+        {tanil2018}
+\bibfield{author}{\bibinfo{person}{Cagatay Tanil}, \bibinfo{person}{Samer
+  Khanafseh}, \bibinfo{person}{Mathieu Joerger}, {and} \bibinfo{person}{Boris
+  Pervan}.} \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{An {INS} Monitor to Detect {GNSS} Spoofers Capable
+  of Tracking Vehicle Position}.
+\newblock \bibinfo{journal}{\emph{IEEE Trans. Aerospace Electron. Systems}}
+  \bibinfo{volume}{54}, \bibinfo{number}{1} (\bibinfo{year}{2018}),
+  \bibinfo{pages}{131--143}.
+\newblock
+\href{https://doi.org/10.1109/TAES.2017.2739924}{doi:\nolinkurl{10.1109/TAES.2017.2739924}}
+
+
+\bibitem[Tippenhauer et~al\mbox{.}(2011)]%
+        {tippenhauer2011}
+\bibfield{author}{\bibinfo{person}{Nils~Ole Tippenhauer},
+  \bibinfo{person}{Christina P{\"o}pper}, \bibinfo{person}{Kasper~Bonne
+  Rasmussen}, {and} \bibinfo{person}{Srdjan {\v{C}}apkun}.}
+  \bibinfo{year}{2011}\natexlab{}.
+\newblock \showarticletitle{On the Requirements for Successful {GPS} Spoofing
+  Attacks}. In \bibinfo{booktitle}{\emph{Proc. ACM Conference on Computer and
+  Communications Security (CCS)}}. \bibinfo{publisher}{ACM},
+  \bibinfo{address}{New York, NY, USA}, \bibinfo{pages}{75--86}.
+\newblock
+\href{https://doi.org/10.1145/2046707.2046719}{doi:\nolinkurl{10.1145/2046707.2046719}}
+
+
+\bibitem[Trippel et~al\mbox{.}(2017)]%
+        {trippel2017}
+\bibfield{author}{\bibinfo{person}{Timothy Trippel}, \bibinfo{person}{Ofir
+  Weisse}, \bibinfo{person}{Wenyuan Xu}, \bibinfo{person}{Peter Honeyman},
+  {and} \bibinfo{person}{Kevin Fu}.} \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{{WALNUT}: Waging Doubt on the Integrity of {MEMS}
+  Accelerometers with Acoustic Injection Attacks}. In
+  \bibinfo{booktitle}{\emph{Proc. IEEE European Symposium on Security and
+  Privacy (EuroS\&P)}}. \bibinfo{publisher}{IEEE},
+  \bibinfo{address}{Piscataway, NJ, USA}, \bibinfo{pages}{3--18}.
+\newblock
+\href{https://doi.org/10.1109/EuroSP.2017.42}{doi:\nolinkurl{10.1109/EuroSP.2017.42}}
+
+
+\bibitem[Wang et~al\mbox{.}(2024)]%
+        {wang2024vimu}
+\bibfield{author}{\bibinfo{person}{Yunbo Wang}, \bibinfo{person}{Cong Sun},
+  \bibinfo{person}{Qiaosen Liu}, \bibinfo{person}{Bingnan Su},
+  \bibinfo{person}{Zongxu Zhang}, \bibinfo{person}{Michael Norris},
+  \bibinfo{person}{Gang Tan}, {and} \bibinfo{person}{Jianfeng Ma}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{{VIMU}: Effective Physics-based Realtime Detection
+  and Recovery against Stealthy Attacks on {UAVs}}. In
+  \bibinfo{booktitle}{\emph{Proc. Annual Computer Security Applications
+  Conference (ACSAC)}}. \bibinfo{publisher}{IEEE},
+  \bibinfo{address}{Piscataway, NJ, USA}, \bibinfo{pages}{1015--1031}.
+\newblock
+\href{https://doi.org/10.1109/ACSAC63791.2024.00084}{doi:\nolinkurl{10.1109/ACSAC63791.2024.00084}}
+
+
+\bibitem[Xu et~al\mbox{.}(2025)]%
+        {xu2025rtas}
+\bibfield{author}{\bibinfo{person}{Weizhe Xu}, \bibinfo{person}{Xin Chen},
+  \bibinfo{person}{Matthew Anderson}, \bibinfo{person}{Steve Drager}, {and}
+  \bibinfo{person}{Fanxin Kong}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Recovery-Guaranteed Sensor Attack Detection for
+  Cyber-Physical Systems}. In \bibinfo{booktitle}{\emph{Proc. IEEE Real-Time
+  and Embedded Technology and Applications Symposium (RTAS)}}.
+  \bibinfo{publisher}{IEEE}, \bibinfo{address}{Piscataway, NJ, USA},
+  \bibinfo{pages}{324--336}.
+\newblock
+\href{https://doi.org/10.1109/RTAS65571.2025.00038}{doi:\nolinkurl{10.1109/RTAS65571.2025.00038}}
+
+
+\bibitem[Zhang et~al\mbox{.}(2024)]%
+        {zhang2024rtas}
+\bibfield{author}{\bibinfo{person}{Lin Zhang}, \bibinfo{person}{Luis Burbano},
+  \bibinfo{person}{Xin Chen}, \bibinfo{person}{Alvaro~A. Cardenas},
+  \bibinfo{person}{Steven Drager}, \bibinfo{person}{Matthew Anderson}, {and}
+  \bibinfo{person}{Fanxin Kong}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Fast Attack Recovery for Stochastic Cyber-Physical
+  Systems}. In \bibinfo{booktitle}{\emph{Proc. IEEE Real-Time and Embedded
+  Technology and Applications Symposium (RTAS)}}. \bibinfo{publisher}{IEEE},
+  \bibinfo{address}{Piscataway, NJ, USA}, \bibinfo{pages}{280--293}.
+\newblock
+\href{https://doi.org/10.1109/RTAS61025.2024.00030}{doi:\nolinkurl{10.1109/RTAS61025.2024.00030}}
+
+
+\bibitem[Zhang et~al\mbox{.}(2020)]%
+        {zhang2020rtss}
+\bibfield{author}{\bibinfo{person}{Lin Zhang}, \bibinfo{person}{Xin Chen},
+  \bibinfo{person}{Fanxin Kong}, {and} \bibinfo{person}{Alvaro~A. Cardenas}.}
+  \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Real-Time Attack-Recovery for Cyber-Physical
+  Systems Using Linear Approximations}. In \bibinfo{booktitle}{\emph{Proc. IEEE
+  Real-Time Systems Symposium (RTSS)}}. \bibinfo{publisher}{IEEE},
+  \bibinfo{address}{Piscataway, NJ, USA}, \bibinfo{pages}{205--217}.
+\newblock
+\href{https://doi.org/10.1109/RTSS49844.2020.00028}{doi:\nolinkurl{10.1109/RTSS49844.2020.00028}}
+
+
+\bibitem[Zhang et~al\mbox{.}(2021)]%
+        {zhang2021tecs}
+\bibfield{author}{\bibinfo{person}{Lin Zhang}, \bibinfo{person}{Pengyuan Lu},
+  \bibinfo{person}{Fanxin Kong}, \bibinfo{person}{Xin Chen},
+  \bibinfo{person}{Oleg Sokolsky}, {and} \bibinfo{person}{Insup Lee}.}
+  \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{Real-Time Attack-Recovery for Cyber-Physical
+  Systems Using Linear-Quadratic Regulator}.
+\newblock \bibinfo{journal}{\emph{ACM Transactions on Embedded Computing
+  Systems}} \bibinfo{volume}{20}, \bibinfo{number}{5s} (\bibinfo{year}{2021}),
+  \bibinfo{pages}{79:1--79:24}.
+\newblock
+\href{https://doi.org/10.1145/3477010}{doi:\nolinkurl{10.1145/3477010}}
+
+
+\bibitem[Zhang et~al\mbox{.}(2023)]%
+        {zhang2023rtas}
+\bibfield{author}{\bibinfo{person}{Lin Zhang}, \bibinfo{person}{Kaustubh
+  Sridhar}, \bibinfo{person}{Mengyu Liu}, \bibinfo{person}{Pengyuan Lu},
+  \bibinfo{person}{Xin Chen}, \bibinfo{person}{Fanxin Kong},
+  \bibinfo{person}{Oleg Sokolsky}, {and} \bibinfo{person}{Insup Lee}.}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Real-Time Data-Predictive Attack-Recovery for
+  Complex Cyber-Physical Systems}. In \bibinfo{booktitle}{\emph{Proc. IEEE
+  Real-Time and Embedded Technology and Applications Symposium (RTAS)}}.
+  \bibinfo{publisher}{IEEE}, \bibinfo{address}{Piscataway, NJ, USA},
+  \bibinfo{pages}{209--222}.
+\newblock
+\href{https://doi.org/10.1109/RTAS58335.2023.00024}{doi:\nolinkurl{10.1109/RTAS58335.2023.00024}}
+
+
+\end{thebibliography}
